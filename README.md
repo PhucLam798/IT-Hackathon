@@ -4,7 +4,9 @@ Chương trình xếp **càng nhiều bộ rập càng tốt** lên một tấm 
 
 > **Không cần cài gì ngoài Node.js ≥ 20.** Không có thư viện bên ngoài, không cần Python.
 >
-> Muốn xem ngay: mở file [`web/nesting_lab.html`](web/nesting_lab.html) bằng trình duyệt, chọn một file mẫu rồi bấm **Chạy**.
+> **Demo trực tuyến:** https://phuclam798.github.io/IT-Hackathon/ (chọn một file mẫu, đặt 10–30 s rồi bấm **Chạy**).
+>
+> Hoặc chạy trên máy: mở file [`web/nesting_lab.html`](web/nesting_lab.html) bằng trình duyệt. Trang chạy hoàn toàn offline.
 
 ## Mục lục
 
