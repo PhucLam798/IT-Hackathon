@@ -1,0 +1,2106 @@
+[
+ {
+  "file": "set_000004.json",
+  "algo": "bkr",
+  "n": 12,
+  "nValid": 12,
+  "nMax": 17,
+  "nMaxArea": 17,
+  "piecesPerSet": 30,
+  "piecesOnSheet": 360,
+  "setArea": 519344.5799419998,
+  "util": 0.6924594399226663,
+  "WA": 2767865.0406960025,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0009999999992942,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.401780221,
+  "timeToBest": 0.46482463399999996,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 450.25424,
+   "dock": {
+    "ms": 448.69040999999925,
+    "meanGain": 4.1781005859375,
+    "maxGain": 126.046875,
+    "joins": [
+     0,
+     0,
+     15.375
+    ]
+   },
+   "knapsack": {
+    "n": 12,
+    "sequence": [
+     "5",
+     "5",
+     "1",
+     "1R"
+    ],
+    "length": 5628.110665046289
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 484.49162609300345,
+     "util": 0.714624776393701,
+     "attempts": 5,
+     "successes": 3,
+     "timeSpent": 0.46306095400000047
+    },
+    {
+     "k": 2,
+     "length": 967.417240102234,
+     "util": 0.7157815792589031,
+     "attempts": 4,
+     "successes": 1,
+     "timeSpent": 0.6909589190000006
+    },
+    {
+     "k": 3,
+     "length": 1438.6557284899843,
+     "util": 0.7219859062280379,
+     "attempts": 3,
+     "successes": 1,
+     "timeSpent": 0.6908269999999993
+    },
+    {
+     "k": 4,
+     "length": 1883.8448786886443,
+     "util": 0.7351554767128083,
+     "attempts": 5,
+     "successes": 2,
+     "timeSpent": 0.8895765609999998
+    },
+    {
+     "k": 5,
+     "length": 2335.74970508014,
+     "util": 0.74115329910628,
+     "attempts": 4,
+     "successes": 2,
+     "timeSpent": 0.9197918250000002
+    },
+    {
+     "k": 6,
+     "length": 2868.272707798699,
+     "util": 0.7242610906974448,
+     "attempts": 4,
+     "successes": 1,
+     "timeSpent": 0.9299059080000007
+    },
+    {
+     "k": 7,
+     "length": 3330.68965261502,
+     "util": 0.7276595217529463,
+     "attempts": 4,
+     "successes": 0,
+     "timeSpent": 0.9264267400000017
+    },
+    {
+     "k": 8,
+     "length": 3783.023006943901,
+     "util": 0.732175763828692,
+     "attempts": 5,
+     "successes": 0,
+     "timeSpent": 1.1608749120000001
+    }
+   ]
+  },
+  "config": "rule",
+  "seed": 1
+ },
+ {
+  "file": "set_000129.json",
+  "algo": "bkr",
+  "n": 19,
+  "nValid": 19,
+  "nMax": 26,
+  "nMaxArea": 26,
+  "piecesPerSet": 29,
+  "piecesOnSheet": 551,
+  "setArea": 339329.9193779999,
+  "util": 0.7163631631313332,
+  "WA": 2552731.5318180015,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0010009999996328,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.404639899000003,
+  "timeToBest": 11.419581710000001,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 110.427501,
+   "dock": {
+    "ms": 387.37376499999846,
+    "meanGain": 4.2449951171875,
+    "maxGain": 61.0625,
+    "joins": [
+     14.3125,
+     0,
+     11.546875,
+     0,
+     7.984375
+    ]
+   },
+   "knapsack": {
+    "n": 19,
+    "sequence": [
+     "5",
+     "5R",
+     "5",
+     "2R",
+     "1",
+     "1R"
+    ],
+    "length": 5847.414903709531
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 317.980319171444,
+     "util": 0.711427508600084,
+     "attempts": 8,
+     "successes": 7,
+     "timeSpent": 0.46051274499999906
+    },
+    {
+     "k": 2,
+     "length": 638.2157481048519,
+     "util": 0.7089137080172283,
+     "attempts": 4,
+     "successes": 1,
+     "timeSpent": 0.6906017680000005
+    },
+    {
+     "k": 3,
+     "length": 965.1072217699125,
+     "util": 0.7031963117128104,
+     "attempts": 5,
+     "successes": 3,
+     "timeSpent": 0.9194997460000022
+    },
+    {
+     "k": 4,
+     "length": 1280.4117667569683,
+     "util": 0.706709988537424,
+     "attempts": 5,
+     "successes": 2,
+     "timeSpent": 0.9235880789999983
+    },
+    {
+     "k": 5,
+     "length": 1534.0257542539289,
+     "util": 0.7373407702728617,
+     "attempts": 6,
+     "successes": 2,
+     "timeSpent": 0.9221062699999993
+    },
+    {
+     "k": 6,
+     "length": 1875.9401289553282,
+     "util": 0.7235410430011232,
+     "attempts": 6,
+     "successes": 2,
+     "timeSpent": 1.1560760440000004
+    },
+    {
+     "k": 7,
+     "length": 2201.175227069073,
+     "util": 0.7194064353852134,
+     "attempts": 6,
+     "successes": 1,
+     "timeSpent": 1.1539852090000013
+    },
+    {
+     "k": 8,
+     "length": 2516.613939334007,
+     "util": 0.7191248294901091,
+     "attempts": 8,
+     "successes": 4,
+     "timeSpent": 1.21185916
+    }
+   ]
+  },
+  "config": "rule",
+  "seed": 1
+ },
+ {
+  "file": "set_000254.json",
+  "algo": "bkr",
+  "n": 14,
+  "nValid": 14,
+  "nMax": 18,
+  "nMaxArea": 18,
+  "piecesPerSet": 16,
+  "piecesOnSheet": 224,
+  "setArea": 483290.92395299993,
+  "util": 0.7517858817046665,
+  "WA": 2233927.064658001,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0024176269541627,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.401828566,
+  "timeToBest": 12.711101144,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 51.426680000000005,
+   "dock": {
+    "ms": 234.5834959999993,
+    "meanGain": 5.28594970703125,
+    "maxGain": 77.515625,
+    "joins": [
+     16.8125,
+     19.1875,
+     16.8125,
+     19.1875,
+     16.8125,
+     19.1875,
+     16.8125,
+     19.1875,
+     16.8125,
+     19.1875,
+     16.8125,
+     19.1875
+    ]
+   },
+   "knapsack": {
+    "n": 13,
+    "sequence": [
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1"
+    ],
+    "length": 5574.7547423084425
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 1,
+    "fails": 1,
+    "lbf": 0,
+    "gls": 1
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 444.5186716544953,
+     "util": 0.72481533363446,
+     "attempts": 9,
+     "successes": 6,
+     "timeSpent": 0.6902271820000019
+    },
+    {
+     "k": 2,
+     "length": 939.0001296970688,
+     "util": 0.6862489985085372,
+     "attempts": 7,
+     "successes": 4,
+     "timeSpent": 0.6916633050000001
+    },
+    {
+     "k": 3,
+     "length": 1329.9028802946414,
+     "util": 0.726806342198351,
+     "attempts": 9,
+     "successes": 6,
+     "timeSpent": 0.9188345919999992
+    },
+    {
+     "k": 4,
+     "length": 1818.7444262956806,
+     "util": 0.7086074209078996,
+     "attempts": 11,
+     "successes": 7,
+     "timeSpent": 1.150615921999998
+    },
+    {
+     "k": 5,
+     "length": 2271.2816825229484,
+     "util": 0.7092778315019599,
+     "attempts": 8,
+     "successes": 4,
+     "timeSpent": 1.149925275000002
+    },
+    {
+     "k": 6,
+     "length": 2668.372607816213,
+     "util": 0.72447292036703,
+     "attempts": 11,
+     "successes": 6,
+     "timeSpent": 1.2043120430000014
+    },
+    {
+     "k": 7,
+     "length": 3168.245076951504,
+     "util": 0.7118633787270373,
+     "attempts": 10,
+     "successes": 5,
+     "timeSpent": 1.3861809460000014
+    },
+    {
+     "k": 8,
+     "length": 3655.8704027457934,
+     "util": 0.7050445750155949,
+     "attempts": 9,
+     "successes": 5,
+     "timeSpent": 1.3822319210000014
+    }
+   ]
+  },
+  "config": "rule",
+  "seed": 1
+ },
+ {
+  "file": "set_000379.json",
+  "algo": "bkr",
+  "n": 6,
+  "nValid": 6,
+  "nMax": 8,
+  "nMaxArea": 8,
+  "piecesPerSet": 33,
+  "piecesOnSheet": 198,
+  "setArea": 1052025.931283,
+  "util": 0.7013506208553333,
+  "WA": 2687844.4123020004,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0010009999998601,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.423688190999997,
+  "timeToBest": 11.151383254,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 85.45525999999998,
+   "dock": {
+    "ms": 141.8423180000009,
+    "meanGain": 3.4028862847222223,
+    "maxGain": 64.3125,
+    "joins": [
+     53.59375,
+     0,
+     53.59375,
+     0,
+     53.59375
+    ]
+   },
+   "knapsack": {
+    "n": 6,
+    "sequence": [
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R"
+    ],
+    "length": 5660.540150689345
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 969.3860660315572,
+     "util": 0.723499795831088,
+     "attempts": 4,
+     "successes": 3,
+     "timeSpent": 0.5246757040000003
+    },
+    {
+     "k": 2,
+     "length": 1910.5163995530545,
+     "util": 0.7342000529484143,
+     "attempts": 5,
+     "successes": 3,
+     "timeSpent": 0.7890240810000005
+    },
+    {
+     "k": 3,
+     "length": 2887.962963168999,
+     "util": 0.7285591572328187,
+     "attempts": 3,
+     "successes": 2,
+     "timeSpent": 0.7927190090000004
+    },
+    {
+     "k": 4,
+     "length": 3933.3367495142534,
+     "util": 0.7132373000526299,
+     "attempts": 8,
+     "successes": 5,
+     "timeSpent": 1.059085665999998
+    },
+    {
+     "k": 5,
+     "length": 4953.492106181399,
+     "util": 0.7079355390312693,
+     "attempts": 6,
+     "successes": 3,
+     "timeSpent": 1.052348261000001
+    },
+    {
+     "k": 6,
+     "length": 5925.077909649338,
+     "util": 0.7102191379254027,
+     "attempts": 6,
+     "successes": 1,
+     "timeSpent": 1.2421896029999988
+    },
+    {
+     "k": 7,
+     "length": 6946.898231834539,
+     "util": 0.7067117125006225,
+     "attempts": 5,
+     "successes": 1,
+     "timeSpent": 1.3166658129999977
+    }
+   ]
+  },
+  "config": "rule",
+  "seed": 1
+ },
+ {
+  "file": "set_000504.json",
+  "algo": "bkr",
+  "n": 21,
+  "nValid": 21,
+  "nMax": 28,
+  "nMaxArea": 28,
+  "piecesPerSet": 22,
+  "piecesOnSheet": 462,
+  "setArea": 310609.9315915,
+  "util": 0.7247565070468334,
+  "WA": 2477191.4365785,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0011346032523165,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.40374993,
+  "timeToBest": 11.204369047,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 83.32605799999999,
+   "dock": {
+    "ms": 186.59380000000056,
+    "meanGain": 2.48651123046875,
+    "maxGain": 61.578125,
+    "joins": [
+     13.34375,
+     0,
+     13.25,
+     0.59375,
+     13.25,
+     10.828125,
+     13.25
+    ]
+   },
+   "knapsack": {
+    "n": 21,
+    "sequence": [
+     "3",
+     "3R",
+     "3",
+     "2",
+     "3",
+     "2",
+     "2R",
+     "3R"
+    ],
+    "length": 5887.421899901949
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 299.487717573046,
+     "util": 0.6914249753069117,
+     "attempts": 9,
+     "successes": 7,
+     "timeSpent": 0.4610804980000003
+    },
+    {
+     "k": 2,
+     "length": 570.3093394127914,
+     "util": 0.7261788416120835,
+     "attempts": 9,
+     "successes": 6,
+     "timeSpent": 0.6937603740000005
+    },
+    {
+     "k": 3,
+     "length": 846.8005000727143,
+     "util": 0.7336082856938041,
+     "attempts": 5,
+     "successes": 2,
+     "timeSpent": 0.702184553
+    },
+    {
+     "k": 4,
+     "length": 1198.5138866679458,
+     "util": 0.6911001700726638,
+     "attempts": 5,
+     "successes": 1,
+     "timeSpent": 0.9261396609999992
+    },
+    {
+     "k": 5,
+     "length": 1476.1913722477602,
+     "util": 0.7013768391436989,
+     "attempts": 6,
+     "successes": 3,
+     "timeSpent": 0.9219537149999997
+    },
+    {
+     "k": 6,
+     "length": 1718.7659159094114,
+     "util": 0.7228673287418643,
+     "attempts": 7,
+     "successes": 4,
+     "timeSpent": 0.9934258910000008
+    },
+    {
+     "k": 7,
+     "length": 2072.9327912580993,
+     "util": 0.6992571202532485,
+     "attempts": 5,
+     "successes": 2,
+     "timeSpent": 1.1568872300000022
+    },
+    {
+     "k": 8,
+     "length": 2269.8027702666386,
+     "util": 0.7298371133923369,
+     "attempts": 8,
+     "successes": 3,
+     "timeSpent": 1.1604215839999996
+    }
+   ]
+  },
+  "config": "rule",
+  "seed": 1
+ },
+ {
+  "file": "set_000629.json",
+  "algo": "bkr",
+  "n": 12,
+  "nValid": 12,
+  "nMax": 16,
+  "nMaxArea": 17,
+  "piecesPerSet": 22,
+  "piecesOnSheet": 264,
+  "setArea": 521295.79978,
+  "util": 0.6950610663733333,
+  "WA": 2744450.40264,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0015733209317639,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.401387694,
+  "timeToBest": 11.375218275,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 85.86991900000001,
+   "dock": {
+    "ms": 362.7415949999995,
+    "meanGain": 3.57623291015625,
+    "maxGain": 87.265625,
+    "joins": [
+     0.1875,
+     0.1875,
+     0.1875
+    ]
+   },
+   "knapsack": {
+    "n": 12,
+    "sequence": [
+     "3",
+     "3",
+     "3",
+     "3"
+    ],
+    "length": 5750.086588837638
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 528.0448528149255,
+     "util": 0.6581458588868636,
+     "attempts": 7,
+     "successes": 5,
+     "timeSpent": 0.4644355190000006
+    },
+    {
+     "k": 2,
+     "length": 1034.781493367034,
+     "util": 0.6716983931667564,
+     "attempts": 7,
+     "successes": 4,
+     "timeSpent": 0.6903143279999995
+    },
+    {
+     "k": 3,
+     "length": 1436.9115215344093,
+     "util": 0.7255781472520076,
+     "attempts": 6,
+     "successes": 4,
+     "timeSpent": 0.6911568659999994
+    },
+    {
+     "k": 4,
+     "length": 1977.4164095273295,
+     "util": 0.7029991892698785,
+     "attempts": 8,
+     "successes": 4,
+     "timeSpent": 0.9025953529999988
+    },
+    {
+     "k": 5,
+     "length": 2509.1014211084894,
+     "util": 0.6925398277307022,
+     "attempts": 4,
+     "successes": 1,
+     "timeSpent": 0.9224471799999983
+    },
+    {
+     "k": 6,
+     "length": 3017.1975562811904,
+     "util": 0.6910993265187669,
+     "attempts": 5,
+     "successes": 2,
+     "timeSpent": 0.9272474109999994
+    },
+    {
+     "k": 7,
+     "length": 3500.795559168331,
+     "util": 0.6949031130754165,
+     "attempts": 4,
+     "successes": 2,
+     "timeSpent": 0.9258277030000008
+    },
+    {
+     "k": 8,
+     "length": 3977.4121834368625,
+     "util": 0.6990083343816124,
+     "attempts": 5,
+     "successes": 1,
+     "timeSpent": 1.1562144010000002
+    }
+   ]
+  },
+  "config": "rule",
+  "seed": 1
+ },
+ {
+  "file": "set_000754.json",
+  "algo": "bkr",
+  "n": 7,
+  "nValid": 7,
+  "nMax": 9,
+  "nMaxArea": 9,
+  "piecesPerSet": 31,
+  "piecesOnSheet": 217,
+  "setArea": 933599.7294984997,
+  "util": 0.7261331229432775,
+  "WA": 2464801.8935105028,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0010062066198344,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.402881323000003,
+  "timeToBest": 14.316285102,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 58.526072,
+   "dock": {
+    "ms": 240.8130600000004,
+    "meanGain": 5.621527777777778,
+    "maxGain": 47.765625,
+    "joins": [
+     25.984375
+    ]
+   },
+   "knapsack": {
+    "n": 6,
+    "sequence": [
+     "3",
+     "3R"
+    ],
+    "length": 5243.986308103249
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 1,
+    "fails": 1,
+    "lbf": 0,
+    "gls": 1
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 935.4036258927516,
+     "util": 0.6653810210235677,
+     "attempts": 4,
+     "successes": 2,
+     "timeSpent": 0.5277570659999997
+    },
+    {
+     "k": 2,
+     "length": 1784.089054992212,
+     "util": 0.6977228159368798,
+     "attempts": 4,
+     "successes": 2,
+     "timeSpent": 0.7908596109999999
+    },
+    {
+     "k": 3,
+     "length": 2634.484841101624,
+     "util": 0.7087531610985546,
+     "attempts": 9,
+     "successes": 5,
+     "timeSpent": 1.0505888139999997
+    },
+    {
+     "k": 4,
+     "length": 3567.9566873853278,
+     "util": 0.6977661156775689,
+     "attempts": 5,
+     "successes": 2,
+     "timeSpent": 1.056230592
+    },
+    {
+     "k": 5,
+     "length": 4467.069890122205,
+     "util": 0.6966533264253892,
+     "attempts": 6,
+     "successes": 3,
+     "timeSpent": 1.0565232560000004
+    },
+    {
+     "k": 6,
+     "length": 5344.767951006026,
+     "util": 0.6987017869112702,
+     "attempts": 7,
+     "successes": 3,
+     "timeSpent": 1.3254785970000011
+    },
+    {
+     "k": 7,
+     "length": 6150.802446330898,
+     "util": 0.7083301367057562,
+     "attempts": 7,
+     "successes": 4,
+     "timeSpent": 1.3241292389999988
+    }
+   ]
+  },
+  "config": "rule",
+  "seed": 1
+ },
+ {
+  "file": "set_000879.json",
+  "algo": "bkr",
+  "n": 16,
+  "nValid": 16,
+  "nMax": 22,
+  "nMaxArea": 23,
+  "piecesPerSet": 28,
+  "piecesOnSheet": 448,
+  "setArea": 388592.1670285001,
+  "util": 0.690830519161778,
+  "WA": 2782525.327543998,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0010010000000875,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.404142267,
+  "timeToBest": 11.429061498000001,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 69.56727000000001,
+   "dock": {
+    "ms": 391.81849599999987,
+    "meanGain": 5.87225341796875,
+    "maxGain": 64.890625,
+    "joins": [
+     34.765625,
+     0,
+     34.765625
+    ]
+   },
+   "knapsack": {
+    "n": 16,
+    "sequence": [
+     "4",
+     "4R",
+     "4",
+     "4R"
+    ],
+    "length": 5857.710772953638
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 396.04887756612607,
+     "util": 0.6541148311736161,
+     "attempts": 5,
+     "successes": 3,
+     "timeSpent": 0.4608656430000001
+    },
+    {
+     "k": 2,
+     "length": 783.4371106644159,
+     "util": 0.6613458595699211,
+     "attempts": 4,
+     "successes": 2,
+     "timeSpent": 0.6940439099999985
+    },
+    {
+     "k": 3,
+     "length": 1154.1612810214883,
+     "util": 0.6733758503570269,
+     "attempts": 4,
+     "successes": 2,
+     "timeSpent": 0.6905222920000006
+    },
+    {
+     "k": 4,
+     "length": 1481.059755063409,
+     "util": 0.6996650710411761,
+     "attempts": 6,
+     "successes": 3,
+     "timeSpent": 0.7980045799999999
+    },
+    {
+     "k": 5,
+     "length": 1883.321459956536,
+     "util": 0.6877780830141591,
+     "attempts": 7,
+     "successes": 3,
+     "timeSpent": 0.9238574340000023
+    },
+    {
+     "k": 6,
+     "length": 2278.478118348999,
+     "util": 0.6821960042523062,
+     "attempts": 4,
+     "successes": 1,
+     "timeSpent": 0.9244565169999979
+    },
+    {
+     "k": 7,
+     "length": 2578.625994877223,
+     "util": 0.7032544139407121,
+     "attempts": 5,
+     "successes": 1,
+     "timeSpent": 0.9250537789999981
+    },
+    {
+     "k": 8,
+     "length": 2986.4239183770424,
+     "util": 0.6939709880878597,
+     "attempts": 7,
+     "successes": 3,
+     "timeSpent": 1.1578652200000006
+    }
+   ]
+  },
+  "config": "rule",
+  "seed": 1
+ },
+ {
+  "file": "set_000004.json",
+  "algo": "bkr",
+  "n": 13,
+  "nValid": 13,
+  "nMax": 17,
+  "nMaxArea": 17,
+  "piecesPerSet": 30,
+  "piecesOnSheet": 390,
+  "setArea": 519344.5799419998,
+  "util": 0.7501643932495553,
+  "WA": 2248520.4607540024,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0029514542474656,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.403303141000002,
+  "timeToBest": 11.530019559,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 103.38302500000003,
+   "bandit": {
+    "pulls": [
+     14,
+     2,
+     2,
+     3,
+     2,
+     3,
+     2,
+     2
+    ]
+   },
+   "dock": {
+    "ms": 515.5048860000006,
+    "meanGain": 10.96295166015625,
+    "maxGain": 126.046875,
+    "joins": [
+     0.484375,
+     0,
+     0.484375,
+     0,
+     0.484375,
+     0,
+     0.484375,
+     0,
+     0.484375,
+     0,
+     0.03125,
+     0.484375
+    ]
+   },
+   "knapsack": {
+    "n": 13,
+    "sequence": [
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1",
+     "1R"
+    ],
+    "length": 5938.954871948759
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 456.1446431652888,
+     "util": 0.7590349358457187,
+     "attempts": 33,
+     "successes": 20,
+     "timeSpent": 3.1411881659999983
+    },
+    {
+     "k": 2,
+     "length": 983.0765178260268,
+     "util": 0.7043800023359013,
+     "attempts": 2,
+     "successes": 0,
+     "timeSpent": 0.4599564459999983
+    },
+    {
+     "k": 3,
+     "length": 1456.129279949377,
+     "util": 0.7133220753037189,
+     "attempts": 2,
+     "successes": 0,
+     "timeSpent": 0.4674694840000002
+    },
+    {
+     "k": 4,
+     "length": 1898.028389319143,
+     "util": 0.7296618362711257,
+     "attempts": 3,
+     "successes": 1,
+     "timeSpent": 0.6894913119999992
+    },
+    {
+     "k": 5,
+     "length": 2369.751275743998,
+     "util": 0.7305191129238495,
+     "attempts": 2,
+     "successes": 0,
+     "timeSpent": 0.46066303699999933
+    },
+    {
+     "k": 6,
+     "length": 2845.0478275727983,
+     "util": 0.7301734261319175,
+     "attempts": 4,
+     "successes": 1,
+     "timeSpent": 0.6940432649999994
+    },
+    {
+     "k": 7,
+     "length": 3330.68965261502,
+     "util": 0.7276595217529463,
+     "attempts": 2,
+     "successes": 0,
+     "timeSpent": 0.4614273260000009
+    },
+    {
+     "k": 8,
+     "length": 3783.023006943901,
+     "util": 0.732175763828692,
+     "attempts": 2,
+     "successes": 0,
+     "timeSpent": 0.46934003900000065
+    }
+   ]
+  },
+  "config": "bandit",
+  "seed": 1
+ },
+ {
+  "file": "set_000129.json",
+  "algo": "bkr",
+  "n": 20,
+  "nValid": 20,
+  "nMax": 26,
+  "nMaxArea": 26,
+  "piecesPerSet": 29,
+  "piecesOnSheet": 580,
+  "setArea": 339329.9193779999,
+  "util": 0.7540664875066664,
+  "WA": 2213401.612440002,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.001174360934918,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.402336867000002,
+  "timeToBest": 11.309518709,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 63.447451,
+   "bandit": {
+    "pulls": [
+     12,
+     3,
+     11,
+     1,
+     3,
+     1,
+     1,
+     1
+    ]
+   },
+   "dock": {
+    "ms": 295.6534699999993,
+    "meanGain": 9.23736572265625,
+    "maxGain": 166.0625,
+    "joins": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.484375
+    ]
+   },
+   "knapsack": {
+    "n": 20,
+    "sequence": [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1R"
+    ],
+    "length": 5946.984238588372
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 296.64747982441827,
+     "util": 0.7625884648873354,
+     "attempts": 29,
+     "successes": 17,
+     "timeSpent": 2.7721422769999995
+    },
+    {
+     "k": 2,
+     "length": 636.1314256943382,
+     "util": 0.711236505899958,
+     "attempts": 5,
+     "successes": 2,
+     "timeSpent": 0.5667188430000014
+    },
+    {
+     "k": 3,
+     "length": 930.1133498471681,
+     "util": 0.7296528308807889,
+     "attempts": 19,
+     "successes": 11,
+     "timeSpent": 2.5399347399999956
+    },
+    {
+     "k": 4,
+     "length": 1304.8149737799208,
+     "util": 0.6934927964435079,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.23036568799999987
+    },
+    {
+     "k": 5,
+     "length": 1541.9079785482386,
+     "util": 0.7335714886986773,
+     "attempts": 4,
+     "successes": 1,
+     "timeSpent": 0.6935665959999988
+    },
+    {
+     "k": 6,
+     "length": 1892.253888754764,
+     "util": 0.7173031513256456,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.23281132199999957
+    },
+    {
+     "k": 7,
+     "length": 2206.895500305866,
+     "util": 0.7175417338720969,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.23051664300000085
+    },
+    {
+     "k": 8,
+     "length": 2578.966474768952,
+     "util": 0.7017383078537827,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.2312767869999998
+    }
+   ]
+  },
+  "config": "bandit",
+  "seed": 1
+ },
+ {
+  "file": "set_000254.json",
+  "algo": "bkr",
+  "n": 14,
+  "nValid": 14,
+  "nMax": 18,
+  "nMaxArea": 18,
+  "piecesPerSet": 16,
+  "piecesOnSheet": 224,
+  "setArea": 483290.92395299993,
+  "util": 0.7517858817046665,
+  "WA": 2233927.064658001,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.001750237506177,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.403033787000002,
+  "timeToBest": 11.262043286,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 193.60542,
+   "bandit": {
+    "pulls": [
+     9,
+     6,
+     6,
+     11,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "dock": {
+    "ms": 252.20187400000032,
+    "meanGain": 8.8040771484375,
+    "maxGain": 121.578125,
+    "joins": [
+     3.9375,
+     0,
+     3.9375,
+     0,
+     3.9375,
+     0,
+     3.9375,
+     0,
+     3.9375,
+     0,
+     3.9375,
+     0,
+     3.9375
+    ]
+   },
+   "knapsack": {
+    "n": 14,
+    "sequence": [
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R",
+     "1",
+     "1R"
+    ],
+    "length": 5887.348198364124
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 421.56412047600844,
+     "util": 0.7642821901878062,
+     "attempts": 20,
+     "successes": 11,
+     "timeSpent": 2.0746942820000034
+    },
+    {
+     "k": 2,
+     "length": 884.3366188839208,
+     "util": 0.7286681166920931,
+     "attempts": 14,
+     "successes": 9,
+     "timeSpent": 1.3806437180000004
+    },
+    {
+     "k": 3,
+     "length": 1303.9047420589309,
+     "util": 0.7412979006270954,
+     "attempts": 15,
+     "successes": 9,
+     "timeSpent": 1.3838428580000008
+    },
+    {
+     "k": 4,
+     "length": 1789.1996979824246,
+     "util": 0.7203085260193575,
+     "attempts": 21,
+     "successes": 12,
+     "timeSpent": 2.445538873000004
+    },
+    {
+     "k": 5,
+     "length": 2353.1857638632064,
+     "util": 0.6845909792796312,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.23317921600000044
+    },
+    {
+     "k": 6,
+     "length": 2798.195537933802,
+     "util": 0.6908608314197567,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.23013160900000001
+    },
+    {
+     "k": 7,
+     "length": 3265.937274288658,
+     "util": 0.6905697984065634,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.23336823400000048
+    },
+    {
+     "k": 8,
+     "length": 3800.8347481134856,
+     "util": 0.6781540806780266,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.23072045099999922
+    }
+   ]
+  },
+  "config": "bandit",
+  "seed": 1
+ },
+ {
+  "file": "set_000379.json",
+  "algo": "bkr",
+  "n": 6,
+  "nValid": 6,
+  "nMax": 8,
+  "nMaxArea": 8,
+  "piecesPerSet": 33,
+  "piecesOnSheet": 198,
+  "setArea": 1052025.931283,
+  "util": 0.7013506208553333,
+  "WA": 2687844.4123020004,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0011846636662312,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.401340132,
+  "timeToBest": 11.083021217999997,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 74.58080499999778,
+   "bandit": {
+    "pulls": [
+     4,
+     6,
+     9,
+     7,
+     6,
+     1,
+     1
+    ]
+   },
+   "dock": {
+    "ms": 79.2648560000016,
+    "meanGain": 4.197916666666667,
+    "maxGain": 64.5,
+    "joins": [
+     12.40625
+    ]
+   },
+   "knapsack": {
+    "n": 6,
+    "sequence": [
+     "3",
+     "3R"
+    ],
+    "length": 5508.459355645351
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 952.7109495245405,
+     "util": 0.7361630736010214,
+     "attempts": 8,
+     "successes": 4,
+     "timeSpent": 1.049254356999998
+    },
+    {
+     "k": 2,
+     "length": 1859.9775652257629,
+     "util": 0.7541495488631915,
+     "attempts": 13,
+     "successes": 7,
+     "timeSpent": 1.5758959100000027
+    },
+    {
+     "k": 3,
+     "length": 2759.932302372675,
+     "util": 0.7623563305365049,
+     "attempts": 22,
+     "successes": 13,
+     "timeSpent": 2.365016147999999
+    },
+    {
+     "k": 4,
+     "length": 3814.155980890354,
+     "util": 0.7355237954286433,
+     "attempts": 13,
+     "successes": 8,
+     "timeSpent": 1.8430730889999973
+    },
+    {
+     "k": 5,
+     "length": 4774.474962858257,
+     "util": 0.7344793158528443,
+     "attempts": 11,
+     "successes": 7,
+     "timeSpent": 1.4336418099999937
+    },
+    {
+     "k": 6,
+     "length": 5940.705523789207,
+     "util": 0.70835083615589,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.2622939420000002
+    },
+    {
+     "k": 7,
+     "length": 6997.278638129068,
+     "util": 0.7016233881605182,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.26267023999999944
+    }
+   ]
+  },
+  "config": "bandit",
+  "seed": 1
+ },
+ {
+  "file": "set_000504.json",
+  "algo": "bkr",
+  "n": 22,
+  "nValid": 22,
+  "nMax": 28,
+  "nMaxArea": 28,
+  "piecesPerSet": 22,
+  "piecesOnSheet": 484,
+  "setArea": 310609.9315915,
+  "util": 0.7592687216681112,
+  "WA": 2166581.5049869996,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0014168967113024,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.40214898,
+  "timeToBest": 11.160658975000002,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 69.61123399999997,
+   "bandit": {
+    "pulls": [
+     6,
+     10,
+     6,
+     1,
+     7,
+     7,
+     1,
+     1
+    ]
+   },
+   "dock": {
+    "ms": 146.6965909999999,
+    "meanGain": 4.71160888671875,
+    "maxGain": 94.171875,
+    "joins": [
+     4.6875,
+     0,
+     4.6875,
+     0,
+     4.6875,
+     0,
+     4.6875,
+     0,
+     0.671875,
+     4.6875
+    ]
+   },
+   "knapsack": {
+    "n": 22,
+    "sequence": [
+     "2",
+     "2R",
+     "2",
+     "2R",
+     "2",
+     "2R",
+     "2",
+     "2R",
+     "2",
+     "2",
+     "2R"
+    ],
+    "length": 5861.25034124621
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 283.51322154455363,
+     "util": 0.7303831778974916,
+     "attempts": 17,
+     "successes": 11,
+     "timeSpent": 1.381710761999995
+    },
+    {
+     "k": 2,
+     "length": 534.122700658746,
+     "util": 0.7753772212724842,
+     "attempts": 24,
+     "successes": 16,
+     "timeSpent": 2.299102297999987
+    },
+    {
+     "k": 3,
+     "length": 826.6214746071662,
+     "util": 0.7515167247236362,
+     "attempts": 10,
+     "successes": 5,
+     "timeSpent": 1.381382386000001
+    },
+    {
+     "k": 4,
+     "length": 1203.984503255537,
+     "util": 0.6879599767862357,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.23111819299999842
+    },
+    {
+     "k": 5,
+     "length": 1438.6330533229027,
+     "util": 0.7196876481093504,
+     "attempts": 14,
+     "successes": 9,
+     "timeSpent": 1.6119220869999988
+    },
+    {
+     "k": 6,
+     "length": 1664.8695187129256,
+     "util": 0.7462685287952794,
+     "attempts": 14,
+     "successes": 8,
+     "timeSpent": 1.4911762780000024
+    },
+    {
+     "k": 7,
+     "length": 2103.1085291307113,
+     "util": 0.6892240671444575,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.23025038499999936
+    },
+    {
+     "k": 8,
+     "length": 2317.429897540413,
+     "util": 0.7148377189659713,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.23056973500000094
+    }
+   ]
+  },
+  "config": "bandit",
+  "seed": 1
+ },
+ {
+  "file": "set_000629.json",
+  "algo": "bkr",
+  "n": 13,
+  "nValid": 13,
+  "nMax": 16,
+  "nMaxArea": 17,
+  "piecesPerSet": 22,
+  "piecesOnSheet": 286,
+  "setArea": 521295.79978,
+  "util": 0.7529828219044444,
+  "WA": 2223154.60286,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.001774956299058,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.401762921000003,
+  "timeToBest": 13.417025664999997,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 190.0864139999976,
+   "bandit": {
+    "pulls": [
+     5,
+     8,
+     10,
+     1,
+     1,
+     1,
+     11,
+     1
+    ]
+   },
+   "dock": {
+    "ms": 149.53661499999725,
+    "meanGain": 7.7127685546875,
+    "maxGain": 137.890625,
+    "joins": [
+     6.03125,
+     0.015625,
+     6.03125
+    ]
+   },
+   "knapsack": {
+    "n": 12,
+    "sequence": [
+     "3",
+     "3R",
+     "3",
+     "3R"
+    ],
+    "length": 5554.69956983823
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 1,
+    "fails": 1,
+    "lbf": 0,
+    "gls": 1
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 468.31270802653574,
+     "util": 0.742090759508014,
+     "attempts": 18,
+     "successes": 13,
+     "timeSpent": 1.1481136130000014
+    },
+    {
+     "k": 2,
+     "length": 960.5423281147713,
+     "util": 0.7236131568897225,
+     "attempts": 17,
+     "successes": 10,
+     "timeSpent": 1.8371101049999998
+    },
+    {
+     "k": 3,
+     "length": 1390.9436730345572,
+     "util": 0.7495570236035701,
+     "attempts": 30,
+     "successes": 20,
+     "timeSpent": 2.277194017999998
+    },
+    {
+     "k": 4,
+     "length": 2039.7690702045782,
+     "util": 0.6815095654956885,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.22964438599999995
+    },
+    {
+     "k": 5,
+     "length": 2539.5763372555557,
+     "util": 0.684229349770664,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.23011013100000127
+    },
+    {
+     "k": 6,
+     "length": 3075.9908145127406,
+     "util": 0.6778899303866446,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.2300550329999969
+    },
+    {
+     "k": 7,
+     "length": 3338.2148142610317,
+     "util": 0.7287469104486577,
+     "attempts": 19,
+     "successes": 10,
+     "timeSpent": 2.528423748000001
+    },
+    {
+     "k": 8,
+     "length": 4006.257235633423,
+     "util": 0.6939754743566169,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.2302119019999991
+    }
+   ]
+  },
+  "config": "bandit",
+  "seed": 1
+ },
+ {
+  "file": "set_000754.json",
+  "algo": "bkr",
+  "n": 7,
+  "nValid": 7,
+  "nMax": 9,
+  "nMaxArea": 9,
+  "piecesPerSet": 31,
+  "piecesOnSheet": 217,
+  "setArea": 933599.7294984997,
+  "util": 0.7261331229432775,
+  "WA": 2464801.8935105028,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0010860305559852,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.40303544,
+  "timeToBest": 11.122124747,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 157.81879200000185,
+   "bandit": {
+    "pulls": [
+     6,
+     6,
+     8,
+     1,
+     6,
+     5,
+     4
+    ]
+   },
+   "dock": {
+    "ms": 114.12642899999992,
+    "meanGain": 7.140407986111111,
+    "maxGain": 116.359375,
+    "joins": [
+     5.078125,
+     11.734375,
+     1.921875
+    ]
+   },
+   "knapsack": {
+    "n": 7,
+    "sequence": [
+     "2",
+     "2",
+     "2R",
+     "1R"
+    ],
+    "length": 5921.209433077343
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 857.5328602447238,
+     "util": 0.7258028800063069,
+     "attempts": 18,
+     "successes": 12,
+     "timeSpent": 1.5764384040000003
+    },
+    {
+     "k": 2,
+     "length": 1693.1359817108728,
+     "util": 0.7352035824514774,
+     "attempts": 15,
+     "successes": 10,
+     "timeSpent": 1.5761368319999967
+    },
+    {
+     "k": 3,
+     "length": 2562.9401965232278,
+     "util": 0.72853805232364,
+     "attempts": 15,
+     "successes": 8,
+     "timeSpent": 2.1027913390000066
+    },
+    {
+     "k": 4,
+     "length": 3621.1417289227907,
+     "util": 0.687517767884569,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.263529730000002
+    },
+    {
+     "k": 5,
+     "length": 4429.881425108565,
+     "util": 0.7025016698391797,
+     "attempts": 11,
+     "successes": 5,
+     "timeSpent": 1.5785118479999947
+    },
+    {
+     "k": 6,
+     "length": 5207.427492477295,
+     "util": 0.7171293164213521,
+     "attempts": 6,
+     "successes": 3,
+     "timeSpent": 1.3146098109999984
+    },
+    {
+     "k": 7,
+     "length": 6248.211058561157,
+     "util": 0.6972873830326326,
+     "attempts": 4,
+     "successes": 2,
+     "timeSpent": 0.9356722630000041
+    }
+   ]
+  },
+  "config": "bandit",
+  "seed": 1
+ },
+ {
+  "file": "set_000879.json",
+  "algo": "bkr",
+  "n": 18,
+  "nValid": 18,
+  "nMax": 22,
+  "nMaxArea": 23,
+  "piecesPerSet": 28,
+  "piecesOnSheet": 504,
+  "setArea": 388592.1670285001,
+  "util": 0.7771843340570003,
+  "WA": 2005340.9934869977,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0018654671330613,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.40489128,
+  "timeToBest": 11.172791209,
+  "stopReason": "time",
+  "stats": {
+   "prepMs": 115.3574899999985,
+   "bandit": {
+    "pulls": [
+     10,
+     7,
+     9,
+     6,
+     1,
+     3,
+     1,
+     3
+    ]
+   },
+   "dock": {
+    "ms": 165.09660599999916,
+    "meanGain": 4.23486328125,
+    "maxGain": 130.359375,
+    "joins": [
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875,
+     1.171875
+    ]
+   },
+   "knapsack": {
+    "n": 18,
+    "sequence": [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "length": 5979.0477916307345
+   },
+   "refine": {
+    "attempts": 2,
+    "successes": 0,
+    "fails": 2,
+    "lbf": 0,
+    "gls": 0
+   },
+   "blocks": [
+    {
+     "k": 1,
+     "length": 332.3307028517072,
+     "util": 0.7795290728863692,
+     "attempts": 40,
+     "successes": 30,
+     "timeSpent": 2.299216921000007
+    },
+    {
+     "k": 2,
+     "length": 709.5975371793384,
+     "util": 0.7301644414253188,
+     "attempts": 17,
+     "successes": 12,
+     "timeSpent": 1.5147652579999924
+    },
+    {
+     "k": 3,
+     "length": 1055.4086223869563,
+     "util": 0.736382399737542,
+     "attempts": 28,
+     "successes": 21,
+     "timeSpent": 2.0743710670000035
+    },
+    {
+     "k": 4,
+     "length": 1436.4339474681924,
+     "util": 0.7214016214035579,
+     "attempts": 14,
+     "successes": 8,
+     "timeSpent": 1.3811521909999973
+    },
+    {
+     "k": 5,
+     "length": 1942.311774829494,
+     "util": 0.6668894459758102,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.22984697700000106
+    },
+    {
+     "k": 6,
+     "length": 2260.028902814999,
+     "util": 0.6877649512260408,
+     "attempts": 3,
+     "successes": 1,
+     "timeSpent": 0.6907364119999984
+    },
+    {
+     "k": 7,
+     "length": 2589.8431261692995,
+     "util": 0.7002084776779341,
+     "attempts": 1,
+     "successes": 0,
+     "timeSpent": 0.2301564699999981
+    },
+    {
+     "k": 8,
+     "length": 3008.2633798816387,
+     "util": 0.6889328811252149,
+     "attempts": 3,
+     "successes": 1,
+     "timeSpent": 0.6915339999999996
+    }
+   ]
+  },
+  "config": "bandit",
+  "seed": 1
+ }
+]

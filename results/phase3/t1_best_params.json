@@ -1,0 +1,271 @@
+{
+ "params": {
+  "algo": "bkr",
+  "search": {
+   "sepGlobal": 53,
+   "sepLocal": 32,
+   "weightGrow": 1.304,
+   "shrinkInit": 0.0388,
+   "continuousProb": 0.29,
+   "localFine": 0.159
+  },
+  "maxK": 3,
+  "blockFrac": 0.741,
+  "refineSlice": 7.779,
+  "simplify": 18
+ },
+ "flat": {
+  "search.sepGlobal": 53,
+  "search.sepLocal": 32,
+  "search.weightGrow": 1.304,
+  "search.shrinkInit": 0.0388,
+  "search.continuousProb": 0.29,
+  "search.localFine": 0.159,
+  "maxK": 3,
+  "blockFrac": 0.741,
+  "refineSlice": 7.779,
+  "simplify": 18
+ },
+ "sumN": 139,
+ "defaultSumN": 131,
+ "history": [
+  {
+   "rung": 0,
+   "files": 4,
+   "name": "default",
+   "sumN": 74,
+   "sumT": 55.211013928,
+   "invalid": 0,
+   "flat": {}
+  },
+  {
+   "rung": 0,
+   "files": 4,
+   "name": "c1",
+   "sumN": 75,
+   "sumT": 55.213954812,
+   "invalid": 0,
+   "flat": {
+    "search.sepGlobal": 45,
+    "search.sepLocal": 51,
+    "search.weightGrow": 1.21,
+    "search.shrinkInit": 0.0183,
+    "search.continuousProb": 0.16,
+    "search.localFine": 0.2947,
+    "maxK": 7,
+    "blockFrac": 0.556,
+    "refineSlice": 9.245,
+    "simplify": 0
+   }
+  },
+  {
+   "rung": 0,
+   "files": 4,
+   "name": "c2",
+   "sumN": 75,
+   "sumT": 55.21075893599999,
+   "invalid": 0,
+   "flat": {
+    "search.sepGlobal": 49,
+    "search.sepLocal": 50,
+    "search.weightGrow": 1.43,
+    "search.shrinkInit": 0.0051,
+    "search.continuousProb": 0.426,
+    "search.localFine": 0.123,
+    "maxK": 8,
+    "blockFrac": 0.48,
+    "refineSlice": 8.042,
+    "simplify": 18
+   }
+  },
+  {
+   "rung": 0,
+   "files": 4,
+   "name": "c3",
+   "sumN": 77,
+   "sumT": 55.210083252000004,
+   "invalid": 0,
+   "flat": {
+    "search.sepGlobal": 22,
+    "search.sepLocal": 20,
+    "search.weightGrow": 1.497,
+    "search.shrinkInit": 0.0077,
+    "search.continuousProb": 0.291,
+    "search.localFine": 0.0723,
+    "maxK": 5,
+    "blockFrac": 0.796,
+    "refineSlice": 3.964,
+    "simplify": 0
+   }
+  },
+  {
+   "rung": 0,
+   "files": 4,
+   "name": "c4",
+   "sumN": 79,
+   "sumT": 55.207541874,
+   "invalid": 0,
+   "flat": {
+    "search.sepGlobal": 53,
+    "search.sepLocal": 32,
+    "search.weightGrow": 1.304,
+    "search.shrinkInit": 0.0388,
+    "search.continuousProb": 0.29,
+    "search.localFine": 0.159,
+    "maxK": 3,
+    "blockFrac": 0.741,
+    "refineSlice": 7.779,
+    "simplify": 18
+   }
+  },
+  {
+   "rung": 0,
+   "files": 4,
+   "name": "c5",
+   "sumN": 77,
+   "sumT": 55.209537243,
+   "invalid": 0,
+   "flat": {
+    "search.sepGlobal": 36,
+    "search.sepLocal": 53,
+    "search.weightGrow": 1.425,
+    "search.shrinkInit": 0.0067,
+    "search.continuousProb": 0.545,
+    "search.localFine": 0.2821,
+    "maxK": 4,
+    "blockFrac": 0.7,
+    "refineSlice": 6.875,
+    "simplify": 0
+   }
+  },
+  {
+   "rung": 0,
+   "files": 4,
+   "name": "c6",
+   "sumN": 76,
+   "sumT": 55.210381963,
+   "invalid": 0,
+   "flat": {
+    "search.sepGlobal": 57,
+    "search.sepLocal": 34,
+    "search.weightGrow": 1.275,
+    "search.shrinkInit": 0.0308,
+    "search.continuousProb": 0.274,
+    "search.localFine": 0.0845,
+    "maxK": 7,
+    "blockFrac": 0.476,
+    "refineSlice": 9.986,
+    "simplify": 0
+   }
+  },
+  {
+   "rung": 0,
+   "files": 4,
+   "name": "c7",
+   "sumN": 76,
+   "sumT": 55.211210957000006,
+   "invalid": 0,
+   "flat": {
+    "search.sepGlobal": 27,
+    "search.sepLocal": 51,
+    "search.weightGrow": 1.257,
+    "search.shrinkInit": 0.0198,
+    "search.continuousProb": 0.154,
+    "search.localFine": 0.0635,
+    "maxK": 7,
+    "blockFrac": 0.586,
+    "refineSlice": 4.027,
+    "simplify": 18
+   }
+  },
+  {
+   "rung": 0,
+   "files": 4,
+   "name": "c8",
+   "sumN": 77,
+   "sumT": 55.204419382999994,
+   "invalid": 0,
+   "flat": {
+    "search.sepGlobal": 12,
+    "search.sepLocal": 50,
+    "search.weightGrow": 1.577,
+    "search.shrinkInit": 0.009,
+    "search.continuousProb": 0.473,
+    "search.localFine": 0.6506,
+    "maxK": 7,
+    "blockFrac": 0.611,
+    "refineSlice": 9.652,
+    "simplify": 18
+   }
+  },
+  {
+   "rung": 1,
+   "files": 8,
+   "name": "c4",
+   "sumN": 139,
+   "sumT": 110.42384009700001,
+   "invalid": 0,
+   "flat": {
+    "search.sepGlobal": 53,
+    "search.sepLocal": 32,
+    "search.weightGrow": 1.304,
+    "search.shrinkInit": 0.0388,
+    "search.continuousProb": 0.29,
+    "search.localFine": 0.159,
+    "maxK": 3,
+    "blockFrac": 0.741,
+    "refineSlice": 7.779,
+    "simplify": 18
+   }
+  },
+  {
+   "rung": 1,
+   "files": 8,
+   "name": "c8",
+   "sumN": 135,
+   "sumT": 110.42099104399999,
+   "invalid": 0,
+   "flat": {
+    "search.sepGlobal": 12,
+    "search.sepLocal": 50,
+    "search.weightGrow": 1.577,
+    "search.shrinkInit": 0.009,
+    "search.continuousProb": 0.473,
+    "search.localFine": 0.6506,
+    "maxK": 7,
+    "blockFrac": 0.611,
+    "refineSlice": 9.652,
+    "simplify": 18
+   }
+  },
+  {
+   "rung": 1,
+   "files": 8,
+   "name": "c5",
+   "sumN": 136,
+   "sumT": 110.42806769800004,
+   "invalid": 0,
+   "flat": {
+    "search.sepGlobal": 36,
+    "search.sepLocal": 53,
+    "search.weightGrow": 1.425,
+    "search.shrinkInit": 0.0067,
+    "search.continuousProb": 0.545,
+    "search.localFine": 0.2821,
+    "maxK": 4,
+    "blockFrac": 0.7,
+    "refineSlice": 6.875,
+    "simplify": 0
+   }
+  },
+  {
+   "rung": 1,
+   "files": 8,
+   "name": "default",
+   "sumN": 131,
+   "sumT": 110.42143620599998,
+   "invalid": 0,
+   "flat": {}
+  }
+ ]
+}

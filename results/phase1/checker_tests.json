@@ -1,0 +1,77 @@
+[
+ {
+  "name": "nghiệm hợp lệ, khe đúng 1,0001 mm",
+  "ok": true,
+  "detail": "minGap = 1.000100"
+ },
+ {
+  "name": "khe 0,9999 mm bị bắt",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "khe đúng 1 mm − 1e-7 được chấp nhận theo ε = 1e-6",
+  "ok": true,
+  "detail": "hợp lệ nhưng nằm trong vùng an toàn cảnh báo (< 1,0001)"
+ },
+ {
+  "name": "mảnh nằm trọn trong chỗ lõm chữ U, cách 1,5 mm",
+  "ok": true,
+  "detail": "minGap = 1.5000"
+ },
+ {
+  "name": "mảnh lồng hoàn toàn trong mảnh khác (không cạnh nào gần) bị bắt",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "thiếu mảnh → bộ không đủ",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "ra ngoài khổ vải",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "xoay 90° quanh gốc: Q = T + R(θ)·P",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "vertices in ra lệch với rotation/x/y bị bắt",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "id lạ",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "xuất 9 chữ số thập phân và đọc lại vẫn hợp lệ",
+  "ok": true,
+  "detail": "n = 25, lệch đỉnh tối đa 2.33e-9 mm"
+ },
+ {
+  "name": "đổi set_id (không ràng buộc vị trí) vẫn hợp lệ",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "làm hỏng 1 mảnh → chỉ các bộ liên quan bị loại",
+  "ok": true,
+  "detail": "nValid 25 → 24"
+ },
+ {
+  "name": "polysTooClose ≡ (polyDistance < g) trên 20.000 cặp ngẫu nhiên",
+  "ok": true,
+  "detail": "0 lệch, 10947 cặp quá gần"
+ },
+ {
+  "name": "đa giác dạng mảng ↔ phẳng",
+  "ok": true,
+  "detail": ""
+ }
+]

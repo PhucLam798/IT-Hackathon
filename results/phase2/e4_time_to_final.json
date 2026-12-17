@@ -1,0 +1,562 @@
+[
+ {
+  "file": "set_000004.json",
+  "algo": "bkr",
+  "n": 13,
+  "nValid": 13,
+  "nMax": 17,
+  "nMaxArea": 17,
+  "piecesPerSet": 30,
+  "piecesOnSheet": 390,
+  "setArea": 519344.5799419998,
+  "util": 0.7501643932495553,
+  "WA": 2248520.4607540024,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0012615582985798,
+  "violations": 0,
+  "errors": 0,
+  "time": 27.605227136,
+  "timeToBest": 16.871908776,
+  "stopReason": "time",
+  "timeline": [
+   [
+    0.111,
+    12,
+    "baseline"
+   ],
+   [
+    16.872,
+    13,
+    "knapsack"
+   ]
+  ],
+  "config": "no-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000129.json",
+  "algo": "bkr",
+  "n": 19,
+  "nValid": 19,
+  "nMax": 26,
+  "nMaxArea": 26,
+  "piecesPerSet": 29,
+  "piecesOnSheet": 551,
+  "setArea": 339329.9193779999,
+  "util": 0.7163631631313332,
+  "WA": 2552731.5318180015,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.001005156921753,
+  "violations": 0,
+  "errors": 0,
+  "time": 27.605636415,
+  "timeToBest": 16.988284694999997,
+  "stopReason": "time",
+  "timeline": [
+   [
+    0.225,
+    18,
+    "baseline"
+   ],
+   [
+    16.988,
+    19,
+    "knapsack"
+   ]
+  ],
+  "config": "no-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000254.json",
+  "algo": "bkr",
+  "n": 14,
+  "nValid": 14,
+  "nMax": 18,
+  "nMaxArea": 18,
+  "piecesPerSet": 16,
+  "piecesOnSheet": 224,
+  "setArea": 483290.92395299993,
+  "util": 0.7517858817046665,
+  "WA": 2233927.064658001,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0017480390714388,
+  "violations": 0,
+  "errors": 0,
+  "time": 27.605153586,
+  "timeToBest": 16.676002822999997,
+  "stopReason": "time",
+  "timeline": [
+   [
+    0.102,
+    12,
+    "baseline"
+   ],
+   [
+    16.676,
+    14,
+    "knapsack"
+   ]
+  ],
+  "config": "no-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000379.json",
+  "algo": "bkr",
+  "n": 6,
+  "nValid": 6,
+  "nMax": 8,
+  "nMaxArea": 8,
+  "piecesPerSet": 33,
+  "piecesOnSheet": 198,
+  "setArea": 1052025.931283,
+  "util": 0.7013506208553333,
+  "WA": 2687844.4123020004,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.001115635676058,
+  "violations": 0,
+  "errors": 0,
+  "time": 27.601381058999998,
+  "timeToBest": 16.775100286,
+  "stopReason": "time",
+  "timeline": [
+   [
+    0.092,
+    5,
+    "baseline"
+   ],
+   [
+    16.775,
+    6,
+    "knapsack"
+   ]
+  ],
+  "config": "no-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000504.json",
+  "algo": "bkr",
+  "n": 22,
+  "nValid": 22,
+  "nMax": 28,
+  "nMaxArea": 28,
+  "piecesPerSet": 22,
+  "piecesOnSheet": 484,
+  "setArea": 310609.9315915,
+  "util": 0.7592687216681112,
+  "WA": 2166581.5049869996,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0017943307073212,
+  "violations": 0,
+  "errors": 0,
+  "time": 27.625920112,
+  "timeToBest": 16.933476694,
+  "stopReason": "time",
+  "timeline": [
+   [
+    0.101,
+    18,
+    "baseline"
+   ],
+   [
+    16.933,
+    22,
+    "knapsack"
+   ]
+  ],
+  "config": "no-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000629.json",
+  "algo": "bkr",
+  "n": 12,
+  "nValid": 12,
+  "nMax": 16,
+  "nMaxArea": 17,
+  "piecesPerSet": 22,
+  "piecesOnSheet": 264,
+  "setArea": 521295.79978,
+  "util": 0.6950610663733333,
+  "WA": 2744450.40264,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0010010000000875,
+  "violations": 0,
+  "errors": 0,
+  "time": 27.601571335,
+  "timeToBest": 16.799052681000003,
+  "stopReason": "time",
+  "timeline": [
+   [
+    0.114,
+    11,
+    "baseline"
+   ],
+   [
+    16.799,
+    12,
+    "knapsack"
+   ]
+  ],
+  "config": "no-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000754.json",
+  "algo": "bkr",
+  "n": 7,
+  "nValid": 7,
+  "nMax": 9,
+  "nMaxArea": 9,
+  "piecesPerSet": 31,
+  "piecesOnSheet": 217,
+  "setArea": 933599.7294984997,
+  "util": 0.7261331229432775,
+  "WA": 2464801.8935105028,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0010010000000875,
+  "violations": 0,
+  "errors": 0,
+  "time": 27.602894666999997,
+  "timeToBest": 16.736025250999997,
+  "stopReason": "time",
+  "timeline": [
+   [
+    0.063,
+    6,
+    "baseline"
+   ],
+   [
+    16.736,
+    7,
+    "knapsack"
+   ]
+  ],
+  "config": "no-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000879.json",
+  "algo": "bkr",
+  "n": 16,
+  "nValid": 16,
+  "nMax": 22,
+  "nMaxArea": 23,
+  "piecesPerSet": 28,
+  "piecesOnSheet": 448,
+  "setArea": 388592.1670285001,
+  "util": 0.690830519161778,
+  "WA": 2782525.327543998,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0010010000000875,
+  "violations": 0,
+  "errors": 0,
+  "time": 27.60239353,
+  "timeToBest": 16.832378053,
+  "stopReason": "time",
+  "timeline": [
+   [
+    0.097,
+    14,
+    "baseline"
+   ],
+   [
+    16.832,
+    16,
+    "knapsack"
+   ]
+  ],
+  "config": "no-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000004.json",
+  "algo": "bkr",
+  "n": 13,
+  "nValid": 13,
+  "nMax": 17,
+  "nMaxArea": 17,
+  "piecesPerSet": 30,
+  "piecesOnSheet": 390,
+  "setArea": 519344.5799419998,
+  "util": 0.7501643932495553,
+  "WA": 2248520.4607540024,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0011586107617347,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.857987891,
+  "timeToBest": 12.854783751,
+  "stopReason": "stall",
+  "timeline": [
+   [
+    0.091,
+    12,
+    "baseline"
+   ],
+   [
+    12.855,
+    13,
+    "refine-gls"
+   ]
+  ],
+  "config": "rule-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000129.json",
+  "algo": "bkr",
+  "n": 19,
+  "nValid": 19,
+  "nMax": 26,
+  "nMaxArea": 26,
+  "piecesPerSet": 29,
+  "piecesOnSheet": 551,
+  "setArea": 339329.9193779999,
+  "util": 0.7163631631313332,
+  "WA": 2552731.5318180015,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0010048484117189,
+  "violations": 0,
+  "errors": 0,
+  "time": 15.014032041,
+  "timeToBest": 9.009397158000002,
+  "stopReason": "stall",
+  "timeline": [
+   [
+    0.102,
+    18,
+    "baseline"
+   ],
+   [
+    9.009,
+    19,
+    "knapsack"
+   ]
+  ],
+  "config": "rule-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000254.json",
+  "algo": "bkr",
+  "n": 13,
+  "nValid": 13,
+  "nMax": 18,
+  "nMaxArea": 18,
+  "piecesPerSet": 16,
+  "piecesOnSheet": 208,
+  "setArea": 483290.92395299993,
+  "util": 0.6980868901543332,
+  "WA": 2717217.9886110006,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0027461496941084,
+  "violations": 0,
+  "errors": 0,
+  "time": 18.743521443000002,
+  "timeToBest": 7.460595332,
+  "stopReason": "stall",
+  "timeline": [
+   [
+    0.054,
+    12,
+    "baseline"
+   ],
+   [
+    7.461,
+    13,
+    "knapsack"
+   ]
+  ],
+  "config": "rule-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000379.json",
+  "algo": "bkr",
+  "n": 6,
+  "nValid": 6,
+  "nMax": 8,
+  "nMaxArea": 8,
+  "piecesPerSet": 33,
+  "piecesOnSheet": 198,
+  "setArea": 1052025.931283,
+  "util": 0.7013506208553333,
+  "WA": 2687844.4123020004,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0010009999996328,
+  "violations": 0,
+  "errors": 0,
+  "time": 13.645554487,
+  "timeToBest": 7.643899665999999,
+  "stopReason": "stall",
+  "timeline": [
+   [
+    0.064,
+    5,
+    "baseline"
+   ],
+   [
+    7.644,
+    6,
+    "knapsack"
+   ]
+  ],
+  "config": "rule-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000504.json",
+  "algo": "bkr",
+  "n": 21,
+  "nValid": 21,
+  "nMax": 28,
+  "nMaxArea": 28,
+  "piecesPerSet": 22,
+  "piecesOnSheet": 462,
+  "setArea": 310609.9315915,
+  "util": 0.7247565070468334,
+  "WA": 2477191.4365785,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0015609578073055,
+  "violations": 0,
+  "errors": 0,
+  "time": 16.627452874000003,
+  "timeToBest": 10.625732184,
+  "stopReason": "stall",
+  "timeline": [
+   [
+    0.058,
+    18,
+    "baseline"
+   ],
+   [
+    10.626,
+    21,
+    "knapsack"
+   ]
+  ],
+  "config": "rule-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000629.json",
+  "algo": "bkr",
+  "n": 12,
+  "nValid": 12,
+  "nMax": 16,
+  "nMaxArea": 17,
+  "piecesPerSet": 22,
+  "piecesOnSheet": 264,
+  "setArea": 521295.79978,
+  "util": 0.6950610663733333,
+  "WA": 2744450.40264,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0015447200806153,
+  "violations": 0,
+  "errors": 0,
+  "time": 15.149333763,
+  "timeToBest": 9.147177310000004,
+  "stopReason": "stall",
+  "timeline": [
+   [
+    0.093,
+    11,
+    "baseline"
+   ],
+   [
+    9.147,
+    12,
+    "knapsack"
+   ]
+  ],
+  "config": "rule-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000754.json",
+  "algo": "bkr",
+  "n": 7,
+  "nValid": 7,
+  "nMax": 9,
+  "nMaxArea": 9,
+  "piecesPerSet": 31,
+  "piecesOnSheet": 217,
+  "setArea": 933599.7294984997,
+  "util": 0.7261331229432775,
+  "WA": 2464801.8935105028,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.001043504016785,
+  "violations": 0,
+  "errors": 0,
+  "time": 13.470621035999997,
+  "timeToBest": 7.468810138000001,
+  "stopReason": "stall",
+  "timeline": [
+   [
+    0.18,
+    6,
+    "baseline"
+   ],
+   [
+    7.469,
+    7,
+    "refine-gls"
+   ]
+  ],
+  "config": "rule-stop",
+  "seed": 1
+ },
+ {
+  "file": "set_000879.json",
+  "algo": "bkr",
+  "n": 16,
+  "nValid": 16,
+  "nMax": 22,
+  "nMaxArea": 23,
+  "piecesPerSet": 28,
+  "piecesOnSheet": 448,
+  "setArea": 388592.1670285001,
+  "util": 0.690830519161778,
+  "WA": 2782525.327543998,
+  "valid": true,
+  "strictValid": true,
+  "minGap": 1.0010010000005423,
+  "violations": 0,
+  "errors": 0,
+  "time": 14.566256823,
+  "timeToBest": 8.564615776000002,
+  "stopReason": "stall",
+  "timeline": [
+   [
+    0.119,
+    14,
+    "baseline"
+   ],
+   [
+    8.565,
+    16,
+    "knapsack"
+   ]
+  ],
+  "config": "rule-stop",
+  "seed": 1
+ }
+]
