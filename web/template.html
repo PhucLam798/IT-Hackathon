@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Nesting Lab · IT Hackathon 2026 · Xếp rập cắt vải</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f5f6f8; --white: #fff; --line: #dce1e8; --line-soft: #e9edf2;
+    --ink: #182337; --muted: #56657a; --faint: #8592a3;
+    --accent: #174bc6; --accent-light: #edf3ff;
+    --series-1: #257de0; --ref: #8592a3;
+    --good: #0a7d29; --good-bg: #e7f6ec; --bad: #c62828; --bad-bg: #fdecec; --warn: #9a6700; --warn-bg: #fff6dd;
+    --fabric: #fbfbf8; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-size: 14px; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .5; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  h1, h2, h3, p { margin: 0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px;
+    background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; color: #fff; font-weight: 800; }
+  .brand h1 { font-size: 1.02rem; }
+  .brand p { color: var(--muted); font-size: .78rem; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 12px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--white); font-weight: 600; font-size: .85rem; white-space: nowrap; }
+  .btn:hover:not(:disabled) { background: var(--accent-light); border-color: #bccdf3; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: #133da2; }
+  .btn.danger { color: var(--bad); }
+
+  .app { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; padding: 20px 24px 48px; max-width: 1680px; margin: auto; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .card h2 { font-size: .95rem; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card h2 small { color: var(--muted); font-weight: 500; font-size: .78rem; }
+  .sidebar { position: sticky; top: 72px; align-self: start; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 92px); }
+  .sidebar .card { display: flex; flex-direction: column; min-height: 0; }
+  .filter { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; }
+  .files { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; min-height: 120px; max-height: 52vh; }
+  .files li button { width: 100%; text-align: left; border: 0; background: none; padding: 6px 8px; border-radius: 6px; font-family: var(--mono); font-size: .8rem;
+    display: flex; justify-content: space-between; gap: 6px; }
+  .files li button:hover { background: var(--accent-light); }
+  .files li button[aria-current="true"] { background: var(--accent); color: #fff; }
+  .files li button .tag { color: inherit; opacity: .7; font-family: system-ui; }
+  .hint { color: var(--muted); font-size: .78rem; line-height: 1.45; }
+
+  .main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: .78rem; color: var(--muted); font-weight: 600; }
+  .field select, .field input[type=number] { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); min-width: 80px; font-weight: 500; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .seg button { border: 0; background: var(--white); padding: 7px 12px; font-weight: 600; font-size: .84rem; border-right: 1px solid var(--line); }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .range { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 500; }
+  .range output { font-variant-numeric: tabular-nums; min-width: 46px; }
+  details.adv { width: 100%; border-top: 1px dashed var(--line); padding-top: 10px; }
+  details.adv summary { cursor: pointer; color: var(--muted); font-size: .82rem; font-weight: 600; }
+  .adv-grid { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 10px; align-items: end; }
+  .check { display: inline-flex; gap: 6px; align-items: center; font-size: .84rem; color: var(--ink); font-weight: 500; }
+  .run-row { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+
+  .pipeline { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .step { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: var(--white); min-height: 58px; }
+  .step b { display: block; font-size: .8rem; }
+  .step span { display: block; color: var(--muted); font-size: .74rem; margin-top: 3px; line-height: 1.3; }
+  .step[data-state="active"] { border-color: var(--accent); background: var(--accent-light); box-shadow: inset 0 0 0 1px var(--accent); }
+  .step[data-state="active"] b::after { content: " ⟳"; color: var(--accent); }
+  .step[data-state="done"] { border-color: #b8dcc4; background: #f3fbf5; }
+  .step[data-state="done"] b::before { content: "✓ "; color: var(--good); }
+  .step[data-state="skip"] { opacity: .45; }
+
+  .kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .kpi { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  .kpi .label { color: var(--muted); font-size: .74rem; font-weight: 600; }
+  .kpi .value { font-size: 1.45rem; font-weight: 720; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kpi .sub { color: var(--muted); font-size: .74rem; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; font-size: .78rem; font-weight: 700; }
+  .badge.ok { background: var(--good-bg); color: var(--good); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.idle { background: var(--line-soft); color: var(--muted); }
+
+  .fabric-wrap { position: relative; }
+  #fabric { width: 100%; display: block; border-radius: 6px; cursor: grab; touch-action: none; }
+  #fabric.dragging { cursor: grabbing; }
+  .fabric-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; color: var(--muted); font-size: .78rem; flex-wrap: wrap; }
+  .tooltip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: .76rem; padding: 6px 8px; border-radius: 6px; white-space: nowrap; z-index: 3; line-height: 1.4; }
+  .status-line { font-family: var(--mono); font-size: .76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
+  .blocks { display: flex; flex-direction: column; gap: 6px; max-height: 470px; overflow: auto; }
+  .block { display: grid; grid-template-columns: 54px minmax(0, 1fr) 118px; gap: 10px; align-items: center; padding: 5px 6px; border-radius: 8px; border: 1px solid transparent; }
+  .block[data-focus="true"] { border-color: var(--accent); background: var(--accent-light); }
+  .block .k { font-weight: 700; font-size: .84rem; }
+  .block .k small { display: block; color: var(--muted); font-weight: 500; font-size: .72rem; }
+  .block canvas { height: 84px; display: block; max-width: 100%; }
+  .block .meta { font-size: .76rem; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; line-height: 1.35; }
+  .block .meta b { color: var(--ink); }
+  #knap { width: 100%; height: 64px; display: block; }
+  #timeline { width: 100%; height: 200px; display: block; }
+  .chart-wrap { position: relative; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .76rem; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 5px; background: var(--series-1); }
+  .legend i.ref { background: none; border-top: 2px dashed var(--ref); height: 0; }
+  .legend i.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+  .legend i.x { width: 8px; height: 8px; background: none; border: 2px solid var(--bad); border-radius: 50%; }
+  .log { white-space: pre-wrap; font-family: var(--mono); font-size: .74rem; color: var(--muted); max-height: 150px; overflow: auto; margin-top: 10px; border-top: 1px solid var(--line-soft); padding-top: 8px; line-height: 1.5; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+  .piece { border: 1px solid var(--line-soft); border-radius: 8px; padding: 6px; text-align: center; font-size: .72rem; color: var(--muted); }
+  .piece canvas { width: 100%; height: 70px; display: block; }
+  .piece b { color: var(--ink); font-family: var(--mono); }
+
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line-soft); font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: .76rem; }
+  tr.win td { background: #f3fbf5; }
+  .thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .thumbs figure { margin: 0; }
+  .thumbs canvas { width: 100%; height: auto; display: block; border: 1px solid var(--line-soft); border-radius: 6px; }
+  .thumbs figcaption { font-size: .76rem; color: var(--muted); margin-top: 4px; }
+  .summary-line { margin-top: 10px; font-size: .84rem; }
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .grid2 { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .pipeline { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">N</div>
+    <div>
+      <h1>Nesting Lab — Xếp rập cắt vải 2D</h1>
+      <p>IT Hackathon 2026 · Block–Knapsack–Refine + Learned Search Controller · tấm 6000 × 1500 mm, khe ≥ 1 mm</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="open-files">Mở file đề (.json)</button>
+    <button class="btn" id="open-dir">Mở thư mục train</button>
+    <button class="btn" id="open-solution">Kiểm tra file nghiệm</button>
+    <input type="file" id="file-input" accept=".json" multiple hidden>
+    <input type="file" id="dir-input" webkitdirectory multiple hidden>
+    <input type="file" id="sol-input" accept=".json" hidden>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="card">
+      <h2>Đề bài <small id="file-count"></small></h2>
+      <input class="filter" id="filter" placeholder="Lọc tên file…" aria-label="Lọc file">
+      <ul class="files" id="files"></ul>
+    </div>
+    <div class="card hint"><p>
+      <b>Cách dùng.</b> Chọn đề ở trên (có sẵn mẫu train và OOD), chọn thuật toán rồi bấm <b>Chạy</b>. Bố cục tốt nhất cập nhật trực tiếp;
+      khi xong, checker vector độc lập kiểm tra khe ≥ 1 mm và đủ bộ. Lăn chuột để phóng to, kéo để di chuyển, nhấp đúp để về toàn tấm.</p>
+      <p style="margin-top:8px">Điểm thi: tổng <b>WA = L·W − n·A<sub>bộ</sub></b> nhỏ hơn thắng; bằng nhau (&lt; 0,01 mm²) thì chương trình kết thúc sớm hơn thắng.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="card">
+      <div class="controls">
+        <div class="field">Thuật toán
+          <div class="seg" id="algo" role="group" aria-label="Thuật toán">
+            <button data-v="baseline" aria-pressed="false" title="Phương án 0: hộp bao + Shelf">Baseline BBox</button>
+            <button data-v="full" aria-pressed="false" title="Phương án 6: LBF + GLS toàn tấm">GLS toàn tấm</button>
+            <button data-v="bkr" aria-pressed="true" title="Phương án 8 (chốt): Block–Knapsack–Refine">BKR ★</button>
+          </div>
+        </div>
+        <div class="field">Thời gian tối đa
+          <div class="range"><input type="range" id="time" min="5" max="120" step="5" value="30"><output id="time-out">30 s</output></div>
+        </div>
+        <div class="field">Luồng (Web Worker)
+          <select id="threads"></select>
+        </div>
+        <div class="field">Điều phối (T2)
+          <select id="controller"><option value="rule">Quy tắc √k</option><option value="bandit">Bandit UCB1</option></select>
+        </div>
+        <div class="field">Seed <input type="number" id="seed" value="1" min="1" style="width:70px"></div>
+        <div class="run-row">
+          <button class="btn primary" id="run">▶ Chạy</button>
+          <button class="btn danger" id="stop" disabled>■ Dừng</button>
+          <button class="btn" id="compare">So sánh 3 thuật toán</button>
+          <button class="btn" id="batch">Chạy hàng loạt</button>
+          <button class="btn" id="export" disabled>Xuất nghiệm JSON</button>
+        </div>
+        <details class="adv">
+          <summary>Tham số nâng cao (bước 2–5 của pipeline, ngưỡng dừng, rút gọn đa giác)</summary>
+          <div class="adv-grid">
+            <label class="check"><input type="checkbox" id="dock" checked> Ghép khít khối</label>
+            <label class="check"><input type="checkbox" id="dockRotate" checked> Thử xoay khối 180°</label>
+            <label class="check"><input type="checkbox" id="refine" checked> Refine thử n+1</label>
+            <label class="field">K tối đa <input type="number" id="maxK" value="8" min="1" max="16" style="width:64px"></label>
+            <label class="field">Tỉ lệ thời gian khối <input type="number" id="blockFrac" value="0.55" min="0.2" max="0.9" step="0.05" style="width:72px"></label>
+            <label class="field">Rút gọn bao trùm
+              <select id="simplify"><option value="0">Tắt (đa giác gốc)</option><option value="24">≤ 24 đỉnh</option><option value="18">≤ 18 đỉnh</option></select></label>
+            <label class="field">Dừng khi sử dụng n+1 &gt; <input type="number" id="utilStop" value="0.95" min="0.5" max="1" step="0.01" style="width:72px"></label>
+            <label class="field">Góc xoay
+              <select id="rotations"><option value="">Liên tục</option><option value="0,180">0° / 180° (thớ vải)</option><option value="0,90,180,270">Bội 90°</option></select></label>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="pipeline" id="pipeline" aria-label="Pipeline"></section>
+
+    <section class="kpis">
+      <div class="kpi"><div class="label">Số bộ n</div><div class="value" id="k-n">—</div><div class="sub" id="k-nmax">n_max —</div></div>
+      <div class="kpi"><div class="label">Tỉ lệ sử dụng vải</div><div class="value" id="k-util">—</div><div class="sub" id="k-set">A_bộ —</div></div>
+      <div class="kpi"><div class="label">WA (mm²)</div><div class="value" id="k-wa" style="font-size:1.15rem">—</div><div class="sub">L·W − n·A_bộ</div></div>
+      <div class="kpi"><div class="label">Thời gian</div><div class="value" id="k-time">—</div><div class="sub" id="k-ttb">nghiệm cuối lúc —</div></div>
+      <div class="kpi"><div class="label">Checker vector</div><div class="value" id="k-check" style="font-size:1rem;margin-top:6px"><span class="badge idle">chưa chạy</span></div><div class="sub" id="k-gap">khe nhỏ nhất —</div></div>
+      <div class="kpi"><div class="label">Dừng</div><div class="value" id="k-stop" style="font-size:1rem;margin-top:6px">—</div><div class="sub" id="k-pieces">— mảnh trên tấm</div></div>
+    </section>
+
+    <section class="card">
+      <h2>Tấm vải 6000 × 1500 mm <small id="fabric-caption">chưa có bố cục</small></h2>
+      <div class="fabric-wrap">
+        <canvas id="fabric" height="330"></canvas>
+        <div class="tooltip" id="tip" hidden></div>
+      </div>
+      <div class="fabric-bar">
+        <div class="seg" id="colorby" role="group" aria-label="Tô màu">
+          <button data-v="set" aria-pressed="true">Màu theo bộ</button>
+          <button data-v="type" aria-pressed="false">Màu theo loại mảnh</button>
+        </div>
+        <div class="status-line" id="status">Chọn một đề và bấm Chạy.</div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h2>Bước 1 · Thư viện khối k bộ <small>dải rộng 1500 mm, tối thiểu chiều dài ℓₖ</small></h2>
+        <div class="blocks" id="blocks"><p class="hint">Chạy BKR để xem các khối được nén dần.</p></div>
+      </div>
+      <div class="card">
+        <h2>Bước 2–3 · Ghép khít + Knapsack 1D <small id="knap-caption"></small></h2>
+        <canvas id="knap"></canvas>
+        <h2 style="margin-top:14px">Số bộ theo thời gian <small>anytime</small></h2>
+        <div class="chart-wrap"><canvas id="timeline"></canvas><div class="tooltip" id="tip2" hidden></div></div>
+        <div class="legend"><span><i></i>n tốt nhất</span><span><i class="ref"></i>n_max (cận diện tích)</span><span><i class="dot"></i>refine n+1 thành công</span><span><i class="x"></i>refine thất bại</span></div>
+        <div class="log" id="log"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Các loại mảnh của bộ <small id="gallery-caption"></small></h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="card" id="compare-card" hidden>
+      <h2>So sánh thuật toán trên cùng đề <small id="compare-caption"></small></h2>
+      <table><thead><tr><th>Thuật toán</th><th>n</th><th>n_max</th><th>Sử dụng</th><th>WA (mm²)</th><th>Thời gian (s)</th><th>Nghiệm cuối (s)</th><th>Checker</th><th>Hạng (luật thi)</th></tr></thead><tbody id="compare-body"></tbody></table>
+      <div class="thumbs" id="compare-thumbs"></div>
+    </section>
+
+    <section class="card" id="batch-card" hidden>
+      <h2>Chạy hàng loạt <small id="batch-caption"></small></h2>
+      <table><thead><tr><th>File</th><th>n</th><th>n_max</th><th>Sử dụng</th><th>WA (mm²)</th><th>Thời gian (s)</th><th>Checker</th></tr></thead><tbody id="batch-body"></tbody></table>
+      <div class="summary-line" id="batch-summary"></div>
+      <div style="margin-top:8px"><button class="btn" id="batch-csv" disabled>Tải CSV</button></div>
+    </section>
+  </main>
+</div>
+
+<script id="nest-bundle">
+/*__NEST_BUNDLE__*/
+</script>
+<script>
+/*__SAMPLES__*/
+</script>
+<script>
+'use strict';
+if (typeof NEST === 'undefined' || typeof SAMPLES === 'undefined') {
+  document.body.innerHTML = '<div style="font:15px/1.6 system-ui,sans-serif;max-width:640px;margin:60px auto;padding:24px;border:1px solid #ccc;border-radius:8px">'
+    + '<h2 style="margin-top:0">Đây là file khung (template.html)</h2>'
+    + '<p>File này chưa có engine nên không chạy được. Hãy build rồi mở file kết quả:</p>'
+    + '<pre style="background:#f4f4f4;padding:10px;border-radius:6px">node web/build.mjs\n# rồi mở web/nesting_lab.html</pre></div>';
+  throw new Error('template.html chưa được build — mở web/nesting_lab.html');
+}
+const $ = (id) => document.getElementById(id);
+const fmtInt = (x) => (x == null || !Number.isFinite(x) ? '—' : Math.round(x).toLocaleString('vi-VN'));
+const fmt = (x, d = 1) => (x == null || !Number.isFinite(x) ? '—' : x.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d }));
+
+// ---------------- Worker (cùng bundle với trang) ----------------
+function workerMain() {
+  let seq = 0;
+  const pending = new Map();
+  self.onmessage = async (e) => {
+    const m = e.data;
+    try {
+      if (m.type === 'solve') {
+        const env = {
+          runJobs: (jobs, onResult) => new Promise((resolve) => {
+            const id = ++seq;
+            pending.set(id, { resolve, onResult });
+            postMessage({ type: 'jobs', id, jobs });
+          }),
+        };
+        const r = await NEST.solve(m.problem, m.params, (ev) => postMessage({ type: 'event', ev }), env);
+        postMessage({ type: 'done', result: { n: r.n, nMax: r.nMax, items: r.items, timeline: r.timeline, stats: r.stats, stopReason: r.stopReason,
+          totalTime: r.totalTime, timeToBest: r.timeToBest, solution: r.solution } });
+      } else if (m.type === 'block') {
+        const r = NEST.runBlockJob(m.problem, m.job, (p) => postMessage({ type: 'progress', id: m.id, p }));
+        postMessage({ type: 'result', id: m.id, result: r });
+      } else if (m.type === 'jobsResult') {
+        pending.get(m.id)?.resolve(m.results);
+        pending.delete(m.id);
+      } else if (m.type === 'jobPartial') {
+        pending.get(m.id)?.onResult?.(m.result);
+      }
+    } catch (err) {
+      postMessage({ type: 'error', error: String((err && err.stack) || err) });
+    }
+  };
+}
+const WORKER_URL = URL.createObjectURL(new Blob([$('nest-bundle').textContent, `\n(${workerMain.toString()})();`], { type: 'text/javascript' }));
+
+class BlockPool {
+  constructor(n) { this.n = n; this.workers = []; this.idle = []; this.queue = []; this.seq = 0; this.cb = new Map(); }
+  spawn() {
+    const w = new Worker(WORKER_URL);
+    w.onmessage = (e) => {
+      const m = e.data, c = this.cb.get(m.id);
+      if (!c) return;
+      if (m.type === 'progress') c.onProgress?.(m.p);
+      else if (m.type === 'result') { this.cb.delete(m.id); this.idle.push(w); this.pump(); c.resolve(m.result); }
+      else if (m.type === 'error') { this.cb.delete(m.id); this.idle.push(w); this.pump(); c.reject(new Error(m.error)); }
+    };
+    this.workers.push(w); this.idle.push(w);
+  }
+  run(problem, job, onProgress) {
+    return new Promise((resolve, reject) => { this.queue.push({ problem, job, onProgress, resolve, reject }); this.pump(); });
+  }
+  pump() {
+    while (this.queue.length && (this.idle.length || this.workers.length < this.n)) {
+      if (!this.idle.length) this.spawn();
+      const w = this.idle.pop(), t = this.queue.shift(), id = ++this.seq;
+      this.cb.set(id, t);
+      w.postMessage({ type: 'block', id, problem: t.problem, job: t.job });
+    }
+  }
+  terminate() { this.workers.forEach((w) => w.terminate()); this.workers = []; this.idle = []; }
+}
+
+// Chạy một lần giải trong worker. Trả về { promise, cancel }.
+function runSolve(problem, params, { onEvent, onBlockProgress } = {}) {
+  const w = new Worker(WORKER_URL);
+  const pool = params.algo === 'bkr' && params.threads > 1 ? new BlockPool(params.threads) : null;
+  let finish;
+  const promise = new Promise((resolve, reject) => {
+    finish = (v, err) => { w.terminate(); pool?.terminate(); err ? reject(err) : resolve(v); };
+    w.onmessage = (e) => {
+      const m = e.data;
+      if (m.type === 'event') onEvent?.(m.ev);
+      else if (m.type === 'jobs') {
+        Promise.all(m.jobs.map((job) => pool.run(problem, job, onBlockProgress).then((r) => { w.postMessage({ type: 'jobPartial', id: m.id, result: r }); return r; })))
+          .then((results) => w.postMessage({ type: 'jobsResult', id: m.id, results }));
+      } else if (m.type === 'done') finish(m.result);
+      else if (m.type === 'error') finish(null, new Error(m.error));
+    };
+    w.onerror = (e) => finish(null, new Error(e.message));
+  });
+  w.postMessage({ type: 'solve', problem, params });
+  return { promise, cancel: () => finish(null) };
+}
+
+// ---------------- Trạng thái ----------------
+const state = {
+  entries: [], current: null, prep: null, run: null, bestItems: null, solution: null, check: null,
+  colorBy: 'set', algo: 'bkr', blocks: new Map(), timeline: [], refineMarks: [], nMax: 0, view: null, startedAt: 0, focusK: null, knap: null,
+};
+
+function addEntry(name, json, tag = '') {
+  const existing = state.entries.find((e) => e.name === name);
+  if (existing) { existing.json = json; return existing; }
+  const e = { name, json, tag };
+  state.entries.push(e);
+  return e;
+}
+for (const [name, json] of Object.entries(SAMPLES)) addEntry(name, json, name.startsWith('ood/') ? 'OOD' : 'mẫu');
+
+function renderFiles() {
+  const q = $('filter').value.trim().toLowerCase();
+  const list = state.entries.filter((e) => e.name.toLowerCase().includes(q));
+  $('file-count').textContent = `${state.entries.length} file`;
+  $('files').replaceChildren(...list.map((e) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.innerHTML = `<span></span><span class="tag"></span>`;
+    b.firstChild.textContent = e.name.replace(/\.json$/, '');
+    b.lastChild.textContent = e.tag;
+    b.setAttribute('aria-current', String(e === state.current));
+    b.onclick = () => selectEntry(e);
+    li.append(b);
+    return li;
+  }));
+}
+
+function selectEntry(e) {
+  if (state.run) return;
+  state.current = e;
+  try {
+    state.prep = NEST.prepareProblem(e.json);
+  } catch (err) { setStatus('Lỗi đọc đề: ' + err.message); return; }
+  resetRunView();
+  renderFiles();
+  renderGallery();
+  const p = state.prep;
+  $('k-nmax').textContent = `n_max ${p.nMax} (cận diện tích)`;
+  $('k-set').textContent = `A_bộ ${fmtInt(p.setArea)} mm² · ${p.piecesPerSet} mảnh/bộ`;
+  setStatus(`${e.name}: ${p.shapes.length} loại mảnh, ${p.piecesPerSet} mảnh/bộ, bộ chiếm ${fmt((100 * p.setArea) / (p.L * p.W), 2)}% tấm, n_max = ${p.nMax}.`);
+  drawFabric();
+}
+
+function resetRunView() {
+  state.bestItems = null; state.solution = null; state.check = null; state.blocks = new Map(); state.timeline = []; state.refineMarks = [];
+  state.focusK = null; state.knap = null; state.view = null; state.nMax = state.prep?.nMax ?? 0;
+  $('log').textContent = '';
+  ['k-n', 'k-util', 'k-wa', 'k-time', 'k-stop'].forEach((id) => ($(id).textContent = '—'));
+  $('k-ttb').textContent = 'nghiệm cuối lúc —';
+  $('k-check').innerHTML = '<span class="badge idle">chưa chạy</span>';
+  $('k-gap').textContent = 'khe nhỏ nhất —';
+  $('k-pieces').textContent = '— mảnh trên tấm';
+  $('export').disabled = true;
+  $('blocks').innerHTML = '<p class="hint">Chạy BKR để xem các khối được nén dần.</p>';
+  $('knap-caption').textContent = '';
+  renderPipeline();
+  drawKnap();
+  drawTimeline();
+}
+
+function setStatus(t) { $('status').textContent = t; }
+function log(t) {
+  const el = $('log');
+  const s = state.startedAt ? ((performance.now() - state.startedAt) / 1000).toFixed(1).padStart(5) + 's  ' : '';
+  el.textContent += s + t + '\n';
+  el.scrollTop = el.scrollHeight;
+}
+
+// ---------------- Pipeline ----------------
+const STEPS = {
+  bkr: [['0 · Cận & ca biên', 'n_max, mảnh quá khổ'], ['1 · Thư viện khối', 'k bộ/dải, co dải + GLS'], ['2 · Ghép khít', 'dịch nhị phân, xoay 180°'],
+    ['3 · Knapsack 1D', 'Σℓ′ ≤ 6000 → n₀'], ['4 · Refine n+1', 'GLS cửa sổ cuối tấm'], ['5 · Quy tắc dừng', 'n_max · ngưỡng · hết giờ'], ['6 · Hậu kiểm & xuất', 'checker vector, 9 chữ số']],
+  full: [['0 · Cận & ca biên', 'n_max'], ['1 · LBF toàn tấm', 'thả từng bộ'], ['2 · —', ''], ['3 · —', ''], ['4 · GLS toàn tấm', 'thử n+1 trên cả tấm'],
+    ['5 · Quy tắc dừng', 'n_max · hết giờ'], ['6 · Hậu kiểm & xuất', 'checker vector']],
+  baseline: [['0 · Cận & ca biên', 'n_max'], ['1 · Hộp bao xoay', 'góc HCN nhỏ nhất'], ['2 · Shelf', 'xếp hàng theo dải'], ['3 · Tìm nhị phân n', ''],
+    ['4 · —', ''], ['5 · —', ''], ['6 · Hậu kiểm & xuất', 'checker vector']],
+};
+const stepState = new Array(7).fill('');
+function renderPipeline() {
+  const steps = STEPS[state.algo];
+  $('pipeline').replaceChildren(...steps.map(([t, d], i) => {
+    const el = document.createElement('div');
+    el.className = 'step';
+    el.dataset.state = t.endsWith('—') ? 'skip' : stepState[i];
+    el.innerHTML = '<b></b><span></span>';
+    el.firstChild.textContent = t;
+    el.lastChild.textContent = el.dataset.stateText || d;
+    if (stepNotes[i]) el.lastChild.textContent = stepNotes[i];
+    return el;
+  }));
+}
+const stepNotes = new Array(7).fill('');
+function setStep(i, s, note) {
+  for (let j = 0; j < i; j++) if (stepState[j] !== 'done') stepState[j] = 'done';
+  stepState[i] = s;
+  if (note !== undefined) stepNotes[i] = note;
+  renderPipeline();
+}
+function clearSteps() { stepState.fill(''); stepNotes.fill(''); renderPipeline(); }
+
+// ---------------- Vẽ ----------------
+function colorFor(set, type, alpha = 1) {
+  const h = state.colorBy === 'set' ? ((set * 47) % 360) : ((type * 67 + 200) % 360);
+  const l = state.colorBy === 'set' ? 58 + ((set * 7) % 3) * 6 : 60 + (type % 3) * 6;
+  return `hsla(${h}, 62%, ${l}%, ${alpha})`;
+}
+
+// Đa giác thế giới (đỉnh GỐC) của mảnh nội bộ [type, θ, x, y, set].
+function worldPoly(prep, it) {
+  const sh = prep.shapes[it[0]], c = Math.cos(it[1]), s = Math.sin(it[1]), b = sh.base;
+  const out = new Float64Array(b.length);
+  for (let i = 0; i < b.length; i += 2) { out[i] = b[i] * c - b[i + 1] * s + it[2]; out[i + 1] = b[i] * s + b[i + 1] * c + it[3]; }
+  return out;
+}
+
+function setupCanvas(cv, cssH) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth || cv.parentElement.clientWidth;
+  const h = cssH ?? cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+let drawCache = [];
+function currentPolys() {
+  // Ưu tiên nghiệm đã xuất (đúng toạ độ được kiểm tra), sau đó bố cục tốt nhất đang chạy.
+  if (state.solution) {
+    const idx = new Map(state.prep.shapes.map((s) => [s.id, s.index]));
+    return state.solution.placements.map((p, i) => {
+      const f = new Float64Array(p.vertices.length * 2);
+      p.vertices.forEach(([x, y], k) => { f[2 * k] = x; f[2 * k + 1] = y; });
+      return { f, set: p.set_id, type: idx.get(p.id) ?? 0, id: p.id, rot: p.rotation, i };
+    });
+  }
+  if (state.bestItems) return state.bestItems.map((it, i) => ({ f: worldPoly(state.prep, it), set: it[4], type: it[0], id: state.prep.shapes[it[0]].id, rot: (it[1] * 180) / Math.PI, i }));
+  return [];
+}
+
+function fabricView(w, h) {
+  const L = state.prep?.L ?? 6000, W = state.prep?.W ?? 1500;
+  const pad = 26;
+  const base = Math.min((w - pad - 8) / L, (h - pad - 20) / W);
+  const v = state.view ?? { zoom: 1, cx: L / 2, cy: W / 2 };
+  const sc = base * v.zoom;
+  // toạ độ màn hình: x = ox + X*sc ; y = oy - Y*sc
+  const ox = pad + (w - pad - 8) / 2 - v.cx * sc;
+  const oy = 20 + (h - pad - 20) / 2 + v.cy * sc;
+  return { sc, ox, oy, L, W, base };
+}
+
+function drawFabric() {
+  const cv = $('fabric');
+  const { ctx, w, h } = setupCanvas(cv, 330);
+  ctx.clearRect(0, 0, w, h);
+  if (!state.prep) return;
+  const V = fabricView(w, h);
+  const X = (x) => V.ox + x * V.sc, Y = (y) => V.oy - y * V.sc;
+  ctx.fillStyle = '#fbfbf8';
+  ctx.strokeStyle = '#9aa6b5';
+  ctx.lineWidth = 1;
+  ctx.fillRect(X(0), Y(V.W), V.L * V.sc, V.W * V.sc);
+  ctx.strokeRect(X(0), Y(V.W), V.L * V.sc, V.W * V.sc);
+  // lưới 500 mm
+  ctx.strokeStyle = '#edf0f3';
+  ctx.beginPath();
+  for (let x = 500; x < V.L; x += 500) { ctx.moveTo(X(x), Y(0)); ctx.lineTo(X(x), Y(V.W)); }
+  for (let y = 500; y < V.W; y += 500) { ctx.moveTo(X(0), Y(y)); ctx.lineTo(X(V.L), Y(y)); }
+  ctx.stroke();
+  ctx.fillStyle = '#8592a3';
+  ctx.font = '10px system-ui';
+  ctx.textAlign = 'center';
+  for (let x = 0; x <= V.L; x += 1000) ctx.fillText(`${x}`, X(x), Math.min(h - 6, Y(0) + 14));
+  ctx.textAlign = 'right';
+  for (let y = 0; y <= V.W; y += 500) ctx.fillText(`${y}`, X(0) - 4, Y(y) + 3);
+  // mảnh
+  drawCache = currentPolys();
+  const bad = new Set();
+  if (state.check) for (const v of state.check.violations) { bad.add(v.a); bad.add(v.b); }
+  ctx.lineJoin = 'round';
+  for (const p of drawCache) {
+    ctx.beginPath();
+    for (let i = 0; i < p.f.length; i += 2) (i ? ctx.lineTo : ctx.moveTo).call(ctx, X(p.f[i]), Y(p.f[i + 1]));
+    ctx.closePath();
+    ctx.fillStyle = bad.has(p.i) ? 'rgba(198,40,40,.75)' : colorFor(p.set, p.type, 0.9);
+    ctx.fill();
+    ctx.strokeStyle = bad.has(p.i) ? '#7f0000' : 'rgba(24,35,55,.55)';
+    ctx.lineWidth = bad.has(p.i) ? 1.6 : 0.6;
+    ctx.stroke();
+  }
+  // vạch đã dùng
+  if (drawCache.length) {
+    let used = 0;
+    for (const p of drawCache) for (let i = 0; i < p.f.length; i += 2) if (p.f[i] > used) used = p.f[i];
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = '#174bc6';
+    ctx.beginPath(); ctx.moveTo(X(used), Y(0) + 4); ctx.lineTo(X(used), Y(V.W) - 4); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#174bc6';
+    ctx.textAlign = 'left';
+    ctx.textAlign = 'right';
+    ctx.fillText(`dùng ${fmt(used, 0)} mm · dư ${fmt(V.L - used, 0)} mm`, Math.max(160, X(used)), Y(V.W) - 6);
+    $('fabric-caption').textContent = `${drawCache.length} mảnh · phóng ${fmt(state.view?.zoom ?? 1, 1)}×`;
+  } else $('fabric-caption').textContent = 'chưa có bố cục';
+}
+
+// Phóng to / kéo / tooltip trên tấm vải
+(function fabricInteractions() {
+  const cv = $('fabric'), tip = $('tip');
+  let drag = null;
+  const toWorld = (ev) => {
+    const r = cv.getBoundingClientRect();
+    const V = fabricView(r.width, r.height);
+    return [(ev.clientX - r.left - V.ox) / V.sc, (V.oy - (ev.clientY - r.top)) / V.sc, V];
+  };
+  cv.addEventListener('wheel', (ev) => {
+    if (!state.prep) return;
+    ev.preventDefault();
+    const [wx, wy] = toWorld(ev);
+    const v = state.view ?? { zoom: 1, cx: state.prep.L / 2, cy: state.prep.W / 2 };
+    const z = Math.min(400, Math.max(1, v.zoom * (ev.deltaY < 0 ? 1.25 : 0.8)));
+    const k = v.zoom / z;
+    state.view = { zoom: z, cx: wx + (v.cx - wx) * k, cy: wy + (v.cy - wy) * k };
+    if (z === 1) state.view = null;
+    drawFabric();
+  }, { passive: false });
+  cv.addEventListener('pointerdown', (ev) => { drag = { x: ev.clientX, y: ev.clientY, v: { ...(state.view ?? { zoom: 1, cx: 3000, cy: 750 }) } }; cv.classList.add('dragging'); cv.setPointerCapture(ev.pointerId); });
+  cv.addEventListener('pointerup', () => { drag = null; cv.classList.remove('dragging'); });
+  cv.addEventListener('dblclick', () => { state.view = null; drawFabric(); });
+  cv.addEventListener('pointermove', (ev) => {
+    if (!state.prep) return;
+    if (drag) {
+      const r = cv.getBoundingClientRect();
+      const V = fabricView(r.width, r.height);
+      state.view = { zoom: drag.v.zoom, cx: drag.v.cx - (ev.clientX - drag.x) / V.sc, cy: drag.v.cy + (ev.clientY - drag.y) / V.sc };
+      drawFabric();
+      return;
+    }
+    const [wx, wy] = toWorld(ev);
+    const hit = drawCache.find((p) => NEST.pointInPoly(wx, wy, p.f));
+    if (!hit) { tip.hidden = true; return; }
+    const sh = state.prep.shapes[hit.type];
+    tip.hidden = false;
+    tip.innerHTML = `<b></b><br>bộ ${hit.set} · xoay ${fmt(((hit.rot % 360) + 360) % 360, 2)}°<br>${sh.nVerts} đỉnh · ${fmtInt(sh.area)} mm²<br>x ${fmt(wx, 1)} · y ${fmt(wy, 1)} mm`;
+    tip.firstChild.textContent = hit.id;
+    const r = cv.getBoundingClientRect();
+    tip.style.left = Math.min(ev.clientX - r.left + 14, r.width - 170) + 'px';
+    tip.style.top = ev.clientY - r.top + 12 + 'px';
+  });
+  cv.addEventListener('pointerleave', () => { tip.hidden = true; });
+})();
+
+function drawItemsMini(cv, items, length, cssH) {
+  const { ctx, w, h } = setupCanvas(cv, cssH);
+  ctx.clearRect(0, 0, w, h);
+  const W = state.prep.W;
+  const sc = Math.min(h / W, w / Math.max(length, 1));
+  ctx.fillStyle = '#fbfbf8';
+  ctx.fillRect(0, 0, length * sc, W * sc);
+  ctx.strokeStyle = '#c5ccd6';
+  ctx.strokeRect(0.5, 0.5, length * sc - 1, W * sc - 1);
+  for (const it of items) {
+    const f = worldPoly(state.prep, it);
+    ctx.beginPath();
+    for (let i = 0; i < f.length; i += 2) (i ? ctx.lineTo : ctx.moveTo).call(ctx, f[i] * sc, h - f[i + 1] * sc);
+    ctx.closePath();
+    ctx.fillStyle = colorFor(it[4], it[0], 0.92);
+    ctx.fill();
+  }
+}
+
+// ---------------- Thư viện khối ----------------
+function updateBlock(k, length, items, extra = {}) {
+  const prev = state.blocks.get(k) ?? { k, attempts: 0 };
+  state.blocks.set(k, { ...prev, k, length, items: items ?? prev.items, ...extra });
+  renderBlocks();
+}
+let blockRenderPending = false;
+function renderBlocks() {
+  if (blockRenderPending) return;
+  blockRenderPending = true;
+  requestAnimationFrame(() => {
+    blockRenderPending = false;
+    const list = [...state.blocks.values()].sort((a, b) => a.k - b.k);
+    if (!list.length) return;
+    const box = $('blocks');
+    if (box.querySelector('p')) box.innerHTML = '';
+    for (const b of list) {
+      let row = box.querySelector(`[data-k="${b.k}"]`);
+      if (!row) {
+        row = document.createElement('div');
+        row.className = 'block';
+        row.dataset.k = b.k;
+        row.innerHTML = `<div class="k"></div><div><canvas></canvas></div><div class="meta"></div>`;
+        const after = [...box.children].find((c) => +c.dataset.k > b.k);
+        box.insertBefore(row, after ?? null);
+      }
+      const util = (b.k * state.prep.setArea) / (b.length * state.prep.W);
+      row.dataset.focus = String(state.focusK === b.k);
+      row.querySelector('.k').innerHTML = `k = ${b.k}<small>${b.k * state.prep.piecesPerSet} mảnh</small>`;
+      row.querySelector('.meta').innerHTML = `ℓ = <b>${fmt(b.length, 0)}</b> mm<br>mật độ <b>${fmt(util * 100, 1)}%</b>${b.attempts ? `<br>${b.successes}/${b.attempts} lần co` : ''}`;
+      const cv = row.querySelector('canvas');
+      cv.style.width = Math.max(6, (b.length / state.prep.W) * 84) + 'px';
+      if (b.items) drawItemsMini(cv, b.items, b.length, 84);
+    }
+  });
+}
+
+// ---------------- Knapsack ----------------
+function drawKnap() {
+  const cv = $('knap');
+  const { ctx, w, h } = setupCanvas(cv, 64);
+  ctx.clearRect(0, 0, w, h);
+  const L = state.prep?.L ?? 6000;
+  const sc = (w - 2) / L;
+  ctx.fillStyle = '#f2f4f7';
+  ctx.fillRect(1, 14, L * sc, 30);
+  ctx.strokeStyle = '#c5ccd6';
+  ctx.strokeRect(1.5, 14.5, L * sc - 1, 29);
+  ctx.font = '10px system-ui';
+  if (!state.knap) {
+    ctx.fillStyle = '#8592a3';
+    ctx.fillText('chưa có — knapsack chạy sau thư viện khối (BKR)', 8, 33);
+    return;
+  }
+  const { segs, length } = state.knap;
+  let x = 0;
+  segs.forEach((s, i) => {
+    const len = s.len - (i > 0 ? s.gain : 0);
+    ctx.fillStyle = colorFor(i + 1, i, 0.85);
+    ctx.fillRect(1 + x * sc, 14, Math.max(1, len * sc - 2), 30);
+    ctx.fillStyle = '#182337';
+    ctx.textAlign = 'center';
+    if (len * sc > 26) ctx.fillText(`k=${s.k}${s.rot ? '↻' : ''}`, 1 + (x + len / 2) * sc, 33);
+    x += len;
+  });
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#56657a';
+  ctx.fillText(`0`, 1, 10);
+  ctx.textAlign = 'right';
+  ctx.fillText(`${L} mm`, w - 1, 10);
+  ctx.textAlign = 'left';
+  ctx.fillText(`dài ${fmt(length, 1)} mm · dư ${fmt(L - length, 1)} mm cho refine · ↻ = khối xoay 180°`, 1, 58);
+}
+
+// ---------------- Biểu đồ n theo thời gian (bậc thang, một trục) ----------------
+let tlGeom = null;
+function drawTimeline() {
+  const cv = $('timeline');
+  const { ctx, w, h } = setupCanvas(cv, 200);
+  ctx.clearRect(0, 0, w, h);
+  const T = (Number($('time').value) || 30);
+  const pts = state.timeline;
+  const nMax = state.nMax || 1;
+  const yMax = Math.max(nMax, ...pts.map((p) => p[1]), 1);
+  const yMin = 0;
+  const L = 34, R = 10, Tp = 10, B = 22;
+  const X = (t) => L + (t / T) * (w - L - R), Y = (n) => h - B - ((n - yMin) / (yMax - yMin)) * (h - B - Tp);
+  tlGeom = { X, Y, T, L, R, w, h };
+  ctx.font = '10px system-ui';
+  ctx.strokeStyle = '#edf0f3';
+  ctx.fillStyle = '#8592a3';
+  ctx.lineWidth = 1;
+  const step = Math.max(1, Math.ceil(yMax / 5));
+  ctx.textAlign = 'right';
+  for (let n = 0; n <= yMax; n += step) { ctx.beginPath(); ctx.moveTo(L, Y(n)); ctx.lineTo(w - R, Y(n)); ctx.stroke(); ctx.fillText(n, L - 5, Y(n) + 3); }
+  ctx.textAlign = 'center';
+  const ts = T <= 30 ? 5 : T <= 60 ? 10 : 20;
+  for (let t = 0; t <= T; t += ts) ctx.fillText(`${t}s`, X(t), h - 6);
+  // n_max
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = '#8592a3';
+  ctx.beginPath(); ctx.moveTo(L, Y(nMax)); ctx.lineTo(w - R, Y(nMax)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.textAlign = 'right';
+  ctx.fillText(`n_max ${nMax}`, w - R, Y(nMax) - 4);
+  if (!pts.length) return;
+  // bậc thang
+  ctx.strokeStyle = '#257de0';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(X(pts[0][0]), Y(pts[0][1]));
+  for (let i = 1; i < pts.length; i++) { ctx.lineTo(X(pts[i][0]), Y(pts[i - 1][1])); ctx.lineTo(X(pts[i][0]), Y(pts[i][1])); }
+  const tEnd = state.run ? (performance.now() - state.startedAt) / 1000 : pts.tEnd ?? pts[pts.length - 1][0];
+  ctx.lineTo(X(Math.min(T, tEnd)), Y(pts[pts.length - 1][1]));
+  ctx.stroke();
+  // nhãn trực tiếp giá trị cuối
+  const last = pts[pts.length - 1];
+  ctx.fillStyle = '#182337';
+  ctx.textAlign = 'left';
+  ctx.font = '600 11px system-ui';
+  ctx.fillText(`n = ${last[1]}`, Math.min(X(Math.min(T, tEnd)) + 4, w - 48), Y(last[1]) - 5);
+  // marker refine
+  for (const m of state.refineMarks) {
+    ctx.beginPath();
+    ctx.arc(X(m.t), Y(m.n), 4, 0, Math.PI * 2);
+    if (m.ok) { ctx.fillStyle = '#0a7d29'; ctx.fill(); }
+    else { ctx.strokeStyle = '#c62828'; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.lineWidth = 2;
+  }
+}
+(function timelineHover() {
+  const cv = $('timeline'), tip = $('tip2');
+  cv.addEventListener('pointermove', (ev) => {
+    if (!tlGeom || !state.timeline.length) return;
+    const r = cv.getBoundingClientRect();
+    const t = ((ev.clientX - r.left - tlGeom.L) / (tlGeom.w - tlGeom.L - tlGeom.R)) * tlGeom.T;
+    if (t < 0) { tip.hidden = true; return; }
+    let cur = null;
+    for (const p of state.timeline) if (p[0] <= t) cur = p;
+    if (!cur) { tip.hidden = true; return; }
+    const marks = state.refineMarks.filter((m) => Math.abs(m.t - t) < tlGeom.T / 60);
+    tip.hidden = false;
+    tip.textContent = `t = ${fmt(t, 1)} s · n = ${cur[1]} (từ ${cur[2]}, lúc ${fmt(cur[0], 2)} s)` + (marks.length ? ` · refine ${marks.map((m) => (m.ok ? '✓' : '✗')).join(' ')}` : '');
+    tip.style.left = Math.min(ev.clientX - r.left + 10, r.width - 260) + 'px';
+    tip.style.top = Math.max(0, ev.clientY - r.top - 34) + 'px';
+  });
+  cv.addEventListener('pointerleave', () => { tip.hidden = true; });
+})();
+
+// ---------------- Thư viện mảnh ----------------
+function renderGallery() {
+  const p = state.prep;
+  $('gallery-caption').textContent = `${p.shapes.length} loại · ${p.piecesPerSet} mảnh/bộ · A_bộ ${fmtInt(p.setArea)} mm²`;
+  $('gallery').replaceChildren(...p.shapes.map((s) => {
+    const d = document.createElement('div');
+    d.className = 'piece';
+    d.innerHTML = `<canvas></canvas><b></b><div></div>`;
+    d.querySelector('b').textContent = `${s.id} ×${s.quantity}`;
+    d.querySelector('div').textContent = `${s.nVerts} đỉnh · ${fmtInt(s.area)} mm² · hẹp ${fmt(s.minWidth, 1)}`;
+    requestAnimationFrame(() => {
+      const cv = d.querySelector('canvas');
+      const { ctx, w, h } = setupCanvas(cv, 70);
+      const b = s.base;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (let i = 0; i < b.length; i += 2) { x0 = Math.min(x0, b[i]); x1 = Math.max(x1, b[i]); y0 = Math.min(y0, b[i + 1]); y1 = Math.max(y1, b[i + 1]); }
+      const sc = Math.min((w - 8) / (x1 - x0), (h - 8) / (y1 - y0));
+      const ox = (w - (x1 - x0) * sc) / 2, oy = (h - (y1 - y0) * sc) / 2;
+      ctx.beginPath();
+      for (let i = 0; i < b.length; i += 2) (i ? ctx.lineTo : ctx.moveTo).call(ctx, ox + (b[i] - x0) * sc, h - oy - (b[i + 1] - y0) * sc);
+      ctx.closePath();
+      state.colorBy = state.colorBy;
+      ctx.fillStyle = `hsla(${(s.index * 67 + 200) % 360}, 62%, 62%, .9)`;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(24,35,55,.6)';
+      ctx.stroke();
+      // poles (đường tròn nội tiếp dùng đo chồng lấn)
+      ctx.strokeStyle = 'rgba(255,255,255,.8)';
+      for (let i = 0; i < s.poles.length; i += 3) {
+        ctx.beginPath();
+        ctx.arc(ox + (s.poles[i] - x0) * sc, h - oy - (s.poles[i + 1] - y0) * sc, s.poles[i + 2] * sc, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    });
+    return d;
+  }));
+}
+
+// ---------------- Chạy ----------------
+function readParams(algo = state.algo) {
+  const rot = $('rotations').value;
+  return {
+    algo, timeLimit: Number($('time').value), threads: Number($('threads').value), seed: Number($('seed').value) || 1,
+    controller: $('controller').value, dock: $('dock').checked, dockRotate: $('dockRotate').checked, refine: $('refine').checked,
+    maxK: Number($('maxK').value) || 8, blockFrac: Number($('blockFrac').value) || 0.55, simplify: Number($('simplify').value),
+    utilStop: Number($('utilStop').value) || 0.95, rotations: rot ? rot.split(',').map(Number) : null, emitLayouts: true,
+  };
+}
+
+function setRunning(on) {
+  ['run', 'compare', 'batch', 'open-files', 'open-dir', 'open-solution'].forEach((id) => ($(id).disabled = on));
+  $('stop').disabled = !on;
+  document.querySelectorAll('#algo button').forEach((b) => (b.disabled = on));
+}
+
+let ticker = null;
+function startTicker() {
+  stopTicker();
+  ticker = setInterval(() => {
+    if (!state.run) return;
+    const t = (performance.now() - state.startedAt) / 1000;
+    $('k-time').textContent = fmt(t, 1) + ' s';
+    drawTimeline();
+  }, 250);
+}
+function stopTicker() { if (ticker) clearInterval(ticker); ticker = null; }
+
+function handleEvent(ev) {
+  const t = (ev.t ?? 0) / 1000;
+  if (ev.type === 'start') {
+    state.nMax = ev.nMax;
+    setStep(0, 'done', `n_max = ${ev.nMax} · ${ev.piecesPerSet} mảnh/bộ`);
+    setStep(1, 'active');
+    log(`Cận diện tích: n_max = ${ev.nMax} (không khe: ${ev.nMaxArea})`);
+  } else if (ev.type === 'best') {
+    if (ev.items) state.bestItems = ev.items;
+    state.timeline.push([t, ev.n, ev.stage]);
+    showKpis(ev.n);
+    $('k-ttb').textContent = `nghiệm cuối lúc ${fmt(t, 2)} s`;
+    log(`★ n = ${ev.n} (${ev.stage})`);
+    drawFabric();
+    drawTimeline();
+  } else if (ev.type === 'stage') {
+    if (ev.stage === 'blocks-init' || ev.stage === 'blocks') {
+      for (const b of ev.blocks ?? []) updateBlock(b.k, b.length, null, { attempts: b.attempts, successes: b.successes });
+      if (ev.layout) { state.focusK = ev.layout.k; updateBlock(ev.layout.k, ev.layout.length, ev.layout.items); }
+      setStep(1, 'active', `${ev.blocks?.length ?? 0} khối · ước lượng n = ${ev.estimate ?? '—'}`);
+    } else if (ev.stage === 'assembled') {
+      state.focusK = null;
+      renderBlocks();
+      const blocks = state.blocks;
+      const segs = ev.sequence.map((s, i) => ({ k: parseInt(s, 10), rot: s.endsWith('R'), len: blocks.get(parseInt(s, 10))?.length ?? 0, gain: i > 0 ? ev.joins[i - 1] ?? 0 : 0 }));
+      state.knap = { segs, length: ev.length };
+      $('knap-caption').textContent = `${ev.sequence.join(' + ')} → n₀ = ${ev.n}`;
+      setStep(2, 'done', `TB ghép ${fmt(ev.joins.length ? ev.joins.reduce((a, b) => a + b, 0) / ev.joins.length : 0, 2)} mm/mối`);
+      setStep(3, 'done', `n₀ = ${ev.n}, dài ${fmt(ev.length, 0)} mm`);
+      setStep(4, 'active');
+      log(`Knapsack: ${ev.sequence.join(' + ')} → n₀ = ${ev.n}, dài ${fmt(ev.length, 1)} mm; ghép khít: ${ev.joins.map((j) => fmt(j, 1)).join(', ') || '—'} mm`);
+      drawKnap();
+    } else if (ev.stage === 'refine') {
+      state.refineMarks.push({ t, n: ev.ok ? ev.n : ev.n + 0.0, ok: ev.ok });
+      if (ev.layout?.items) { state.bestItems = ev.layout.items; drawFabric(); }
+      setStep(4, 'active', `${ev.attempts} lần thử · cửa sổ ${fmt(ev.window, 0)} mm`);
+      log(`Refine n+1: ${ev.ok ? 'thành công' : 'thất bại'} (${ev.mode}), cửa sổ ${fmt(ev.window, 0)} mm`);
+      drawTimeline();
+    } else if (ev.stage === 'full-lbf') {
+      setStep(1, 'done', `LBF xếp được ${ev.n} bộ`);
+      setStep(4, 'active');
+    }
+  } else if (ev.type === 'done') {
+    const reasons = { time: 'hết giờ', nMax: 'đạt n_max', util: 'ngưỡng sử dụng', stall: 'hết tiến triển', model: 'mô hình T3', done: 'xong', infeasible: 'mảnh quá khổ' };
+    setStep(5, 'done', `dừng: ${reasons[ev.stopReason] ?? ev.stopReason}`);
+  }
+}
+
+function showKpis(n) {
+  const p = state.prep;
+  $('k-n').textContent = n;
+  $('k-util').textContent = fmt((100 * n * p.setArea) / (p.L * p.W), 2) + '%';
+  $('k-wa').textContent = fmtInt(p.L * p.W - n * p.setArea);
+  $('k-pieces').textContent = `${n * p.piecesPerSet} mảnh trên tấm`;
+}
+
+function runChecker(sol) {
+  const t0 = performance.now();
+  const text = NEST.stringifySolution(sol);
+  const back = JSON.parse(text);
+  const chk = NEST.checkSolution(state.current.json, back);
+  state.solution = back;
+  state.check = chk;
+  state.solutionText = text;
+  const ms = performance.now() - t0;
+  $('k-check').innerHTML = chk.valid ? (chk.strictValid ? '<span class="badge ok">✓ HỢP LỆ</span>' : '<span class="badge warn">✓ hợp lệ · sát ngưỡng</span>')
+    : `<span class="badge bad">✗ ${chk.violationCount} vi phạm khe · ${chk.errors.length} lỗi</span>`;
+  $('k-gap').textContent = `khe nhỏ nhất ${chk.minGap == null ? '—' : fmt(chk.minGap, 6)} mm · ${chk.pairsChecked} cặp · ${fmt(ms, 0)} ms`;
+  setStep(6, 'done', chk.valid ? `hợp lệ · ${chk.nValid} bộ` : `${chk.badSets.length} bộ bị loại`);
+  log(`Checker: ${chk.valid ? 'hợp lệ' : 'LỖI'} · n hợp lệ ${chk.nValid} · khe nhỏ nhất ${chk.minGap?.toFixed(6)} mm`);
+  return chk;
+}
+
+async function runOne() {
+  if (!state.current || state.run) return;
+  resetRunView();
+  clearSteps();
+  const params = readParams();
+  state.startedAt = performance.now();
+  setRunning(true);
+  setStatus(`Đang chạy ${params.algo} · ${params.timeLimit} s · ${params.threads} luồng…`);
+  startTicker();
+  const job = runSolve(state.current.json, params, {
+    onEvent: handleEvent,
+    onBlockProgress: (p) => { state.focusK = p.k; updateBlock(p.k, p.bestLength, p.best); },
+  });
+  state.run = job;
+  let res = null;
+  try { res = await job.promise; } catch (err) { setStatus('Lỗi: ' + err.message); }
+  state.run = null;
+  stopTicker();
+  setRunning(false);
+  const wall = (performance.now() - state.startedAt) / 1000;
+  state.timeline.tEnd = wall;
+  if (res) {
+    $('k-time').textContent = fmt(res.totalTime / 1000, 2) + ' s';
+    $('k-ttb').textContent = `nghiệm cuối lúc ${fmt(res.timeToBest / 1000, 2)} s`;
+    $('k-stop').textContent = { time: 'Hết giờ', nMax: 'Đạt n_max', util: 'Ngưỡng sử dụng', stall: 'Hết tiến triển', model: 'Mô hình T3', done: 'Xong', infeasible: 'Mảnh quá khổ' }[res.stopReason] ?? res.stopReason;
+    state.bestItems = res.items;
+    const chk = runChecker(res.solution);
+    showKpis(chk.nValid);
+    $('export').disabled = false;
+    setStatus(`Xong: n = ${res.n}/${res.nMax} · ${fmt(res.totalTime / 1000, 2)} s · ${chk.valid ? 'checker hợp lệ' : 'checker LỖI'}`);
+  } else if (state.bestItems) {
+    // Dừng tay: vẫn xuất & kiểm tra bố cục tốt nhất đã nhận
+    const n = state.timeline.length ? state.timeline[state.timeline.length - 1][1] : 0;
+    const sol = NEST.buildSolution(state.prep, state.bestItems, n, { algo: params.algo, stopped: true });
+    const chk = runChecker(sol);
+    showKpis(chk.nValid);
+    $('k-stop').textContent = 'Dừng tay';
+    $('export').disabled = false;
+    setStatus(`Đã dừng: giữ bố cục tốt nhất n = ${n}`);
+  }
+  drawFabric();
+  drawTimeline();
+}
+
+// ---------------- So sánh 3 thuật toán ----------------
+async function runCompare() {
+  if (!state.current || state.run) return;
+  const card = $('compare-card');
+  card.hidden = false;
+  const algos = [['baseline', 'Baseline BBox'], ['full', 'GLS toàn tấm'], ['bkr', 'BKR ★']];
+  const rows = [];
+  resetRunView();
+  $('compare-body').innerHTML = '';
+  $('compare-thumbs').innerHTML = '';
+  $('compare-caption').textContent = `${state.current.name} · ${$('time').value} s mỗi thuật toán`;
+  setRunning(true);
+  for (const [algo, label] of algos) {
+    setStatus(`So sánh: đang chạy ${label}…`);
+    state.startedAt = performance.now();
+    const job = runSolve(state.current.json, { ...readParams(algo), emitLayouts: false });
+    state.run = job;
+    let r = null;
+    try { r = await job.promise; } catch (err) { setStatus('Lỗi: ' + err.message); }
+    state.run = null;
+    if (!r) break;
+    const chk = NEST.checkSolution(state.current.json, JSON.parse(NEST.stringifySolution(r.solution)));
+    rows.push({ algo, label, r, chk });
+    renderCompare(rows);
+  }
+  setRunning(false);
+  if (rows.length) {
+    // Hiện nghiệm đứng đầu lên tấm vải chính
+    const best = rows.slice().sort((a, b) => (a.chk.WA - b.chk.WA) || (a.r.totalTime - b.r.totalTime))[0];
+    state.bestItems = best.r.items;
+    state.timeline = best.r.timeline.map(([t, n, s]) => [t / 1000, n, s]);
+    state.timeline.tEnd = best.r.totalTime / 1000;
+    const chk = runChecker(best.r.solution);
+    showKpis(chk.nValid);
+    $('k-time').textContent = fmt(best.r.totalTime / 1000, 2) + ' s';
+    $('k-ttb').textContent = `nghiệm cuối lúc ${fmt(best.r.timeToBest / 1000, 2)} s`;
+    $('k-stop').textContent = best.label;
+    $('export').disabled = false;
+    drawFabric();
+    drawTimeline();
+  }
+  setStatus('So sánh xong. Xếp hạng theo luật thi: WA nhỏ hơn trước, bằng thì thời gian chạy ngắn hơn. Tấm vải đang hiện nghiệm hạng #1.');
+}
+function renderCompare(rows) {
+  const ranked = rows.slice().sort((a, b) => (a.chk.WA - b.chk.WA) || (a.r.totalTime - b.r.totalTime));
+  const p = state.prep;
+  $('compare-body').replaceChildren(...rows.map((x) => {
+    const tr = document.createElement('tr');
+    const rank = ranked.indexOf(x) + 1;
+    if (rank === 1) tr.className = 'win';
+    const cells = [x.label, x.chk.nValid, p.nMax, fmt(x.chk.utilization * 100, 2) + '%', fmtInt(x.chk.WA), fmt(x.r.totalTime / 1000, 2), fmt(x.r.timeToBest / 1000, 2),
+      x.chk.valid ? '✓ hợp lệ' : `✗ ${x.chk.violationCount}`, `#${rank}`];
+    cells.forEach((c) => { const td = document.createElement('td'); td.textContent = c; tr.append(td); });
+    return tr;
+  }));
+  $('compare-thumbs').replaceChildren(...rows.map((x) => {
+    const fig = document.createElement('figure');
+    const cv = document.createElement('canvas');
+    fig.append(cv);
+    const cap = document.createElement('figcaption');
+    cap.textContent = `${x.label}: n = ${x.chk.nValid}, ${fmt(x.chk.utilization * 100, 1)}%`;
+    fig.append(cap);
+    requestAnimationFrame(() => { cv.style.aspectRatio = '4 / 1'; drawItemsMini(cv, x.r.items, p.L, cv.clientWidth / 4); });
+    return fig;
+  }));
+}
+
+// ---------------- Hàng loạt ----------------
+let batchRows = [];
+async function runBatch() {
+  if (state.run) return;
+  const q = $('filter').value.trim().toLowerCase();
+  const list = state.entries.filter((e) => e.name.toLowerCase().includes(q));
+  if (!list.length) return;
+  const params = { ...readParams(), emitLayouts: false };
+  const conc = Math.max(1, params.threads);
+  const ok = confirm(`Chạy ${params.algo} trên ${list.length} file (theo bộ lọc hiện tại), ${params.timeLimit} s/file, ${conc} file song song?\nƯớc tính ≈ ${fmt((list.length * params.timeLimit) / conc / 60, 1)} phút.`);
+  if (!ok) return;
+  $('batch-card').hidden = false;
+  $('batch-body').innerHTML = '';
+  $('batch-csv').disabled = true;
+  batchRows = [];
+  setRunning(true);
+  let next = 0, done = 0;
+  const jobs = new Set();
+  state.run = { cancel: () => { for (const j of jobs) j.cancel(); next = list.length; } };
+  const t0 = performance.now();
+  async function workerLoop() {
+    while (next < list.length) {
+      const e = list[next++];
+      const job = runSolve(e.json, { ...params, threads: 1 });
+      jobs.add(job);
+      let r = null;
+      try { r = await job.promise; } catch { r = null; }
+      jobs.delete(job);
+      if (!r) continue;
+      const chk = NEST.checkSolution(e.json, JSON.parse(NEST.stringifySolution(r.solution)));
+      batchRows.push({ file: e.name, n: chk.nValid, nMax: r.nMax, util: chk.utilization, WA: chk.WA, time: r.totalTime / 1000, valid: chk.valid });
+      done++;
+      renderBatch(list.length, (performance.now() - t0) / 1000);
+    }
+  }
+  await Promise.all(Array.from({ length: conc }, workerLoop));
+  state.run = null;
+  setRunning(false);
+  $('batch-csv').disabled = !batchRows.length;
+  setStatus(`Hàng loạt xong: ${done}/${list.length} file.`);
+}
+function renderBatch(total, elapsed) {
+  const rows = batchRows.slice().sort((a, b) => a.file.localeCompare(b.file));
+  $('batch-body').replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr');
+    [r.file, r.n, r.nMax, fmt(r.util * 100, 2) + '%', fmtInt(r.WA), fmt(r.time, 2), r.valid ? '✓' : '✗'].forEach((c) => { const td = document.createElement('td'); td.textContent = c; tr.append(td); });
+    return tr;
+  }));
+  const sumN = rows.reduce((s, r) => s + r.n, 0), sumMax = rows.reduce((s, r) => s + r.nMax, 0);
+  const sumWA = rows.reduce((s, r) => s + r.WA, 0), sumT = rows.reduce((s, r) => s + r.time, 0);
+  $('batch-caption').textContent = `${rows.length}/${total} file · ${fmt(elapsed, 0)} s`;
+  $('batch-summary').innerHTML = `Σ n = <b>${sumN}</b> / Σ n_max ${sumMax} (${fmt((100 * sumN) / Math.max(1, sumMax), 1)}%) · Σ WA = <b>${fmt(sumWA / 1e6, 3)} m²</b> · Σ thời gian ${fmt(sumT, 1)} s · hợp lệ ${rows.filter((r) => r.valid).length}/${rows.length}`;
+}
+$('batch-csv').onclick = () => {
+  const head = 'file,n,nMax,util,WA,time,valid';
+  const csv = [head, ...batchRows.map((r) => [r.file, r.n, r.nMax, r.util.toFixed(6), r.WA.toFixed(3), r.time.toFixed(3), r.valid].join(','))].join('\n');
+  download(new Blob([csv], { type: 'text/csv' }), 'batch_results.csv');
+};
+
+// ---------------- File I/O ----------------
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+async function importFiles(files) {
+  const json = [...files].filter((f) => /\.json$/i.test(f.name));
+  let first = null, bad = 0;
+  for (const f of json) {
+    try {
+      const data = JSON.parse(await f.text());
+      if (!Array.isArray(data.pieces)) { bad++; continue; }
+      const e = addEntry(f.webkitRelativePath || f.name, data, 'đã mở');
+      first ??= e;
+    } catch { bad++; }
+  }
+  renderFiles();
+  if (first) selectEntry(first);
+  setStatus(`Đã mở ${json.length - bad} đề${bad ? `, bỏ qua ${bad} file không phải đề` : ''}.`);
+}
+$('open-files').onclick = () => $('file-input').click();
+$('open-dir').onclick = () => $('dir-input').click();
+$('file-input').onchange = (e) => importFiles(e.target.files);
+$('dir-input').onchange = (e) => importFiles(e.target.files);
+$('open-solution').onclick = () => { if (!state.current) { setStatus('Chọn đề trước khi kiểm tra nghiệm.'); return; } $('sol-input').click(); };
+$('sol-input').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const sol = JSON.parse(await f.text());
+    resetRunView();
+    const chk = NEST.checkSolution(state.current.json, sol);
+    state.solution = sol;
+    state.check = chk;
+    showKpis(chk.nValid);
+    $('k-check').innerHTML = chk.valid ? '<span class="badge ok">✓ HỢP LỆ</span>' : `<span class="badge bad">✗ ${chk.violationCount} vi phạm · ${chk.errors.length} lỗi</span>`;
+    $('k-gap').textContent = `khe nhỏ nhất ${chk.minGap == null ? '—' : fmt(chk.minGap, 6)} mm`;
+    setStatus(`Kiểm tra ${f.name} với đề ${state.current.name}: ${chk.valid ? 'hợp lệ' : 'có lỗi'} · ${chk.nValid} bộ hợp lệ / ${chk.nDeclared} khai báo` +
+      (chk.errors.length ? ` · lỗi đầu: ${JSON.stringify(chk.errors[0])}` : ''));
+    drawFabric();
+  } catch (err) { setStatus('File nghiệm không đọc được: ' + err.message); }
+  e.target.value = '';
+};
+$('export').onclick = () => {
+  if (!state.solutionText) return;
+  download(new Blob([state.solutionText], { type: 'application/json' }), (state.current.name.split('/').pop()).replace(/\.json$/i, `_${state.algo}_n${state.check?.nValid ?? ''}.json`));
+};
+
+// ---------------- Điều khiển ----------------
+for (let i = 1; i <= Math.max(1, Math.min(16, navigator.hardwareConcurrency || 4)); i++) {
+  const o = document.createElement('option');
+  o.value = i; o.textContent = i;
+  $('threads').append(o);
+}
+$('threads').value = String(Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 1)));
+$('time').oninput = () => { $('time-out').textContent = $('time').value + ' s'; drawTimeline(); };
+document.querySelectorAll('#algo button').forEach((b) => b.onclick = () => {
+  state.algo = b.dataset.v;
+  document.querySelectorAll('#algo button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  clearSteps();
+});
+document.querySelectorAll('#colorby button').forEach((b) => b.onclick = () => {
+  state.colorBy = b.dataset.v;
+  document.querySelectorAll('#colorby button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  drawFabric();
+  renderBlocks();
+});
+$('filter').oninput = renderFiles;
+$('run').onclick = runOne;
+$('stop').onclick = () => state.run?.cancel();
+$('compare').onclick = runCompare;
+$('batch').onclick = runBatch;
+window.addEventListener('resize', () => { drawFabric(); drawKnap(); drawTimeline(); });
+
+renderFiles();
+renderPipeline();
+if (state.entries.length) selectEntry(state.entries[0]);
+</script>
+</body>
+</html>
