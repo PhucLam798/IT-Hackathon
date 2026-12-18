@@ -1,3 +1,13 @@
 node_modules/
 results/phase1/e1_solutions/
 results/phase2/solutions_*/
+visualize_results/.venv/
+__pycache__/
+# bản nháp và file cá nhân: không đăng
+*.docx
+.~lock.*
+# log chạy và kết quả trung gian
+results/*.log
+results/phase2/*_500f_*
+results/phase2/benchmark_bkr_v1_*
+results/phase4/t1_portfolio_runs.json

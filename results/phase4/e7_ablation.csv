@@ -1,0 +1,321 @@
+file,config,n,nMax,util,time,valid,selected,ood
+"set_000004.json","A Quy tắc",13,17,0.7501643932495553,110.401698384,true,"",false
+"set_000029.json","A Quy tắc",10,13,0.7534957002261111,110.401461934,true,"",false
+"set_000054.json","A Quy tắc",21,27,0.7614300754106668,110.40489266899999,true,"",false
+"set_000079.json","A Quy tắc",13,16,0.7723188114286667,110.40324449100001,true,"",false
+"set_000104.json","A Quy tắc",28,36,0.7454046163573333,110.402297425,true,"",false
+"set_000129.json","A Quy tắc",20,26,0.7540664875066664,110.401766498,true,"",false
+"set_000154.json","A Quy tắc",17,22,0.7400260772390554,110.40264351399999,true,"",false
+"set_000179.json","A Quy tắc",13,17,0.7417232942340002,110.401842024,true,"",false
+"set_000204.json","A Quy tắc",20,25,0.7766641987855557,110.403543604,true,"",false
+"set_000229.json","A Quy tắc",26,32,0.7812757369776666,110.40331593500001,true,"",false
+"set_000254.json","A Quy tắc",14,18,0.7517858817046665,110.40189729800001,true,"",false
+"set_000279.json","A Quy tắc",19,23,0.801653054216389,110.402015718,true,"",false
+"set_000304.json","A Quy tắc",15,19,0.7741074889441667,110.401674819,true,"",false
+"set_000329.json","A Quy tắc",34,42,0.7865996248862223,110.40188006499999,true,"",false
+"set_000354.json","A Quy tắc",11,14,0.7578136730841109,110.40222471700001,true,"",false
+"set_000379.json","A Quy tắc",6,8,0.7013506208553333,110.401599436,true,"",false
+"set_000404.json","A Quy tắc",35,42,0.8040904906611109,110.40347668400001,true,"",false
+"set_000429.json","A Quy tắc",25,31,0.7873088296833334,110.403396338,true,"",false
+"set_000454.json","A Quy tắc",18,23,0.7608131498199999,110.401852034,true,"",false
+"set_000479.json","A Quy tắc",26,33,0.7707945749977776,110.40315846099999,true,"",false
+"set_000504.json","A Quy tắc",23,28,0.7937809362893888,110.418188936,true,"",false
+"set_000529.json","A Quy tắc",20,25,0.76371589844,110.45271282199998,true,"",false
+"set_000554.json","A Quy tắc",18,23,0.756446374724,110.401140044,true,"",false
+"set_000579.json","A Quy tắc",22,29,0.7283515300929999,110.40278671800002,true,"",false
+"set_000604.json","A Quy tắc",18,23,0.7595270809439999,110.402230775,true,"",false
+"set_000629.json","A Quy tắc",13,16,0.7529828219044444,110.40111045399998,true,"",false
+"set_000654.json","A Quy tắc",13,17,0.7428386315545,110.402287105,true,"",false
+"set_000679.json","A Quy tắc",8,10,0.7570235253902226,110.40252679799998,true,"",false
+"set_000704.json","A Quy tắc",28,34,0.8025691017757777,110.40252566800001,true,"",false
+"set_000729.json","A Quy tắc",24,30,0.7769745903053333,110.40331762900003,true,"",false
+"set_000754.json","A Quy tắc",7,9,0.7261331229432775,110.40098006499998,true,"",false
+"set_000779.json","A Quy tắc",11,14,0.7525119089674996,110.401854188,true,"",false
+"set_000804.json","A Quy tắc",25,32,0.7664309347513887,110.40285561300003,true,"",false
+"set_000829.json","A Quy tắc",33,42,0.7694435482359999,110.40333750699996,true,"",false
+"set_000854.json","A Quy tắc",6,8,0.6717036484666667,110.40149204000004,true,"",false
+"set_000879.json","A Quy tắc",18,22,0.7771843340570003,110.40215356499999,true,"",false
+"set_000904.json","A Quy tắc",16,20,0.7813885365724446,110.40135721799999,true,"",false
+"set_000929.json","A Quy tắc",8,10,0.7881592752857779,110.40113689000002,true,"",false
+"set_000954.json","A Quy tắc",11,14,0.7255425305406666,110.40197058699997,true,"",false
+"set_000979.json","A Quy tắc",18,23,0.7426607667459999,110.40186830800003,true,"",false
+"circles_00.json","A Quy tắc",11,15,0.6876411354518602,110.41446486200002,true,"",true
+"circles_01.json","A Quy tắc",7,9,0.7438840522210174,110.40875704200002,true,"",true
+"circles_02.json","A Quy tắc",5,7,0.6936798418955413,110.40154506099998,true,"",true
+"circles_03.json","A Quy tắc",16,22,0.6961814933978769,110.40340908499999,true,"",true
+"circles_04.json","A Quy tắc",13,17,0.7504568743487111,110.40092472799995,true,"",true
+"circles_05.json","A Quy tắc",5,6,0.7236650699653839,110.40084154099995,true,"",true
+"concave256_00.json","A Quy tắc",7,10,0.6578762444840367,110.40336422599998,true,"",true
+"concave256_01.json","A Quy tắc",12,16,0.738719405907414,110.40316660599998,true,"",true
+"concave256_02.json","A Quy tắc",4,6,0.5871343116700622,110.40098452200002,true,"",true
+"concave256_03.json","A Quy tắc",6,8,0.7043317456188523,110.40243686999997,true,"",true
+"concave256_04.json","A Quy tắc",11,15,0.6959176628044342,110.40287639799999,true,"",true
+"concave256_05.json","A Quy tắc",9,12,0.7259428527152633,110.40421536100004,true,"",true
+"mixed_00.json","A Quy tắc",11,14,0.7284888832240556,110.40508909099998,true,"",true
+"mixed_01.json","A Quy tắc",15,20,0.7013850557583332,110.40206301600003,true,"",true
+"mixed_02.json","A Quy tắc",5,7,0.6602656229169748,110.40194812500005,true,"",true
+"mixed_03.json","A Quy tắc",6,9,0.6507553510873864,110.40168876399996,true,"",true
+"mixed_04.json","A Quy tắc",5,7,0.7008508514182326,110.40140050800005,true,"",true
+"mixed_05.json","A Quy tắc",7,10,0.6875542644191666,110.40165410699998,true,"",true
+"types30_00.json","A Quy tắc",18,26,0.642481068689,110.40591615099996,true,"",true
+"types30_01.json","A Quy tắc",12,16,0.7015269117440001,110.40481420100004,true,"",true
+"types30_02.json","A Quy tắc",15,20,0.7246026002666668,110.40379788199998,true,"",true
+"types30_03.json","A Quy tắc",12,16,0.692168515816,110.40198755900003,true,"",true
+"types30_04.json","A Quy tắc",10,14,0.6846603444916664,110.40366813599994,true,"",true
+"types30_05.json","A Quy tắc",8,10,0.7202164625742221,110.40293036700005,true,"",true
+"set_000004.json","B +T1 chung",13,17,0.7501643932495553,110.401572301,true,"",false
+"set_000029.json","B +T1 chung",10,13,0.7534957002261111,110.40135063,true,"",false
+"set_000054.json","B +T1 chung",22,27,0.7976886504302223,110.40252832200005,true,"",false
+"set_000079.json","B +T1 chung",13,16,0.7723188114286667,110.400973641,true,"",false
+"set_000104.json","B +T1 chung",29,36,0.7720262097986667,110.40229731100005,true,"",false
+"set_000129.json","B +T1 chung",21,26,0.7917698118819998,110.40159605199995,true,"",false
+"set_000154.json","B +T1 chung",19,22,0.8270879686789443,110.40179876300006,true,"",false
+"set_000179.json","B +T1 chung",13,17,0.7417232942340002,110.40444426799996,true,"",false
+"set_000204.json","B +T1 chung",20,25,0.7766641987855557,110.40219981499995,true,"",false
+"set_000229.json","B +T1 chung",27,32,0.8113248037845,110.40212697800004,true,"",false
+"set_000254.json","B +T1 chung",14,18,0.7517858817046665,110.40095476200001,true,"",false
+"set_000279.json","B +T1 chung",19,23,0.801653054216389,110.40170282999996,true,"",false
+"set_000304.json","B +T1 chung",15,19,0.7741074889441667,110.401324212,true,"",false
+"set_000329.json","B +T1 chung",34,42,0.7865996248862223,110.40135355200002,true,"",false
+"set_000354.json","B +T1 chung",11,14,0.7578136730841109,110.40129523699999,true,"",false
+"set_000379.json","B +T1 chung",6,8,0.7013506208553333,110.40058967599994,true,"",false
+"set_000404.json","B +T1 chung",36,42,0.8270645046799998,110.40222578799992,true,"",false
+"set_000429.json","B +T1 chung",26,31,0.8188011828706667,110.40100819800003,true,"",false
+"set_000454.json","B +T1 chung",18,23,0.7608131498199999,110.40131232600007,true,"",false
+"set_000479.json","B +T1 chung",26,33,0.7707945749977776,110.40187858400004,true,"",false
+"set_000504.json","B +T1 chung",24,28,0.8282931509106666,110.40192551199999,true,"",false
+"set_000529.json","B +T1 chung",21,25,0.801901693362,110.40286713499995,true,"",false
+"set_000554.json","B +T1 chung",19,23,0.7984711733197778,110.40127508000005,true,"",false
+"set_000579.json","B +T1 chung",23,29,0.7614584178245,110.40300826000004,true,"",false
+"set_000604.json","B +T1 chung",18,23,0.7595270809439999,110.40210901799996,true,"",false
+"set_000629.json","B +T1 chung",13,16,0.7529828219044444,110.40196465800004,true,"",false
+"set_000654.json","B +T1 chung",14,17,0.799980064751,110.40122110099998,true,"",false
+"set_000679.json","B +T1 chung",8,10,0.7570235253902226,110.40088774200005,true,"",false
+"set_000704.json","B +T1 chung",29,34,0.8312322839820555,110.40142603600002,true,"",false
+"set_000729.json","B +T1 chung",25,30,0.8093485315680555,110.40670304099994,true,"",false
+"set_000754.json","B +T1 chung",7,9,0.7261331229432775,110.40071930200001,true,"",false
+"set_000779.json","B +T1 chung",11,14,0.7525119089674996,110.40108350599999,true,"",false
+"set_000804.json","B +T1 chung",26,32,0.7970881721414442,110.40959815700003,true,"",false
+"set_000829.json","B +T1 chung",34,42,0.7927600193946666,110.40131207799993,true,"",false
+"set_000854.json","B +T1 chung",6,8,0.6717036484666667,110.40053465399996,true,"",false
+"set_000879.json","B +T1 chung",19,22,0.8203612415046113,110.40205658000009,true,"",false
+"set_000904.json","B +T1 chung",16,20,0.7813885365724446,110.40272203199996,true,"",false
+"set_000929.json","B +T1 chung",8,10,0.7881592752857779,110.40221159199997,true,"",false
+"set_000954.json","B +T1 chung",11,14,0.7255425305406666,110.40112739799999,true,"",false
+"set_000979.json","B +T1 chung",18,23,0.7426607667459999,110.40116703800007,true,"",false
+"circles_00.json","B +T1 chung",11,15,0.6876411354518602,110.40153006000001,true,"",true
+"circles_01.json","B +T1 chung",7,9,0.7438840522210174,110.41179043099994,true,"",true
+"circles_02.json","B +T1 chung",5,7,0.6936798418955413,110.40530949100014,true,"",true
+"circles_03.json","B +T1 chung",16,22,0.6961814933978769,110.40195078899991,true,"",true
+"circles_04.json","B +T1 chung",12,17,0.6927294224757333,110.40082981899987,true,"",true
+"circles_05.json","B +T1 chung",5,6,0.7236650699653839,110.40090479699988,true,"",true
+"concave256_00.json","B +T1 chung",6,10,0.5638939238434599,110.40115794600011,true,"",true
+"concave256_01.json","B +T1 chung",11,16,0.6771594554151296,110.40090693800012,true,"",true
+"concave256_02.json","B +T1 chung",4,6,0.5871343116700622,110.40080145500018,true,"",true
+"concave256_03.json","B +T1 chung",6,8,0.7043317456188523,110.40051708500017,true,"",true
+"concave256_04.json","B +T1 chung",11,15,0.6959176628044342,110.40123417999992,true,"",true
+"concave256_05.json","B +T1 chung",8,12,0.6452825357469006,110.40054221599992,true,"",true
+"mixed_00.json","B +T1 chung",11,14,0.7284888832240556,110.40081007899995,true,"",true
+"mixed_01.json","B +T1 chung",14,20,0.6546260520411111,110.4037304760001,true,"",true
+"mixed_02.json","B +T1 chung",5,7,0.6602656229169748,110.40135647800005,true,"",true
+"mixed_03.json","B +T1 chung",6,9,0.6507553510873864,110.40148834400019,true,"",true
+"mixed_04.json","B +T1 chung",4,7,0.560680681134586,110.400418818,true,"",true
+"mixed_05.json","B +T1 chung",7,10,0.6875542644191666,110.40173390499992,true,"",true
+"types30_00.json","B +T1 chung",18,26,0.642481068689,110.40373487099981,true,"",true
+"types30_01.json","B +T1 chung",12,16,0.7015269117440001,110.40236899899995,true,"",true
+"types30_02.json","B +T1 chung",14,20,0.676295760248889,110.40296093700012,true,"",true
+"types30_03.json","B +T1 chung",11,16,0.6344878061646667,110.40418453199999,true,"",true
+"types30_04.json","B +T1 chung",10,14,0.6846603444916664,110.40337388199987,true,"",true
+"types30_05.json","B +T1 chung",8,10,0.7202164625742221,110.40272723499989,true,"",true
+"set_000004.json","C +T1 từng mẫu",13,17,0.7501643932495553,110.40196697099996,true,"T1-chung",false
+"set_000029.json","C +T1 từng mẫu",10,13,0.7534957002261111,110.40136991799996,true,"K2-nhieu-thoi-gian",false
+"set_000054.json","C +T1 từng mẫu",22,27,0.7976886504302223,110.40232082200004,true,"K2-nhieu-thoi-gian",false
+"set_000079.json","C +T1 từng mẫu",13,16,0.7723188114286667,110.401264493,true,"K2-nhieu-thoi-gian",false
+"set_000104.json","C +T1 từng mẫu",29,36,0.7720262097986667,110.40240455399989,true,"K2-nhieu-thoi-gian",false
+"set_000129.json","C +T1 từng mẫu",21,26,0.7917698118819998,110.40292628899985,true,"T1-chung",false
+"set_000154.json","C +T1 từng mẫu",19,22,0.8270879686789443,110.40440858099983,true,"K2-nhieu-thoi-gian",false
+"set_000179.json","C +T1 từng mẫu",14,17,0.7987789322520001,110.404234588,true,"K2-nhieu-thoi-gian",false
+"set_000204.json","C +T1 từng mẫu",21,25,0.8154974087248335,110.40559130900004,true,"K2-nhieu-thoi-gian",false
+"set_000229.json","C +T1 từng mẫu",28,32,0.8413738705913333,110.40290664499999,true,"K2-nhieu-thoi-gian",false
+"set_000254.json","C +T1 từng mẫu",14,18,0.7517858817046665,110.40089870400006,true,"T1-chung",false
+"set_000279.json","C +T1 từng mẫu",19,23,0.801653054216389,110.40560340999998,true,"T1-chung",false
+"set_000304.json","C +T1 từng mẫu",16,19,0.8257146548737779,110.4017934150002,true,"K2-nhieu-thoi-gian",false
+"set_000329.json","C +T1 từng mẫu",34,42,0.7865996248862223,110.40234780199988,true,"T1-chung",false
+"set_000354.json","C +T1 từng mẫu",12,14,0.8267058251826663,110.41708418200002,true,"K2-nhieu-thoi-gian",false
+"set_000379.json","C +T1 từng mẫu",6,8,0.7013506208553333,110.40395140999998,true,"K2-nhieu-thoi-gian",false
+"set_000404.json","C +T1 từng mẫu",36,42,0.8270645046799998,110.40165958800004,true,"T1-chung",false
+"set_000429.json","C +T1 từng mẫu",26,31,0.8188011828706667,110.40148723000009,true,"K2-nhieu-thoi-gian",false
+"set_000454.json","C +T1 từng mẫu",19,23,0.8030805470322222,110.40225539600011,true,"K2-nhieu-thoi-gian",false
+"set_000479.json","C +T1 từng mẫu",26,33,0.7707945749977776,110.40188971599983,true,"T1-chung",false
+"set_000504.json","C +T1 từng mẫu",23,28,0.7937809362893888,110.40169988500001,true,"K2-nhieu-thoi-gian",false
+"set_000529.json","C +T1 từng mẫu",21,25,0.801901693362,110.40213696500007,true,"K2-nhieu-thoi-gian",false
+"set_000554.json","C +T1 từng mẫu",19,23,0.7984711733197778,110.40347376599978,true,"K2-nhieu-thoi-gian",false
+"set_000579.json","C +T1 từng mẫu",23,29,0.7614584178245,110.4018613799999,true,"K2-nhieu-thoi-gian",false
+"set_000604.json","C +T1 từng mẫu",19,23,0.8017230298853333,110.40196482700016,true,"K2-nhieu-thoi-gian",false
+"set_000629.json","C +T1 từng mẫu",13,16,0.7529828219044444,110.40473904499994,true,"K2-nhieu-thoi-gian",false
+"set_000654.json","C +T1 từng mẫu",14,17,0.799980064751,110.40199166900013,true,"T1-chung",false
+"set_000679.json","C +T1 từng mẫu",8,10,0.7570235253902226,110.40581940899999,true,"da-giac-goc",false
+"set_000704.json","C +T1 từng mẫu",28,34,0.8025691017757777,110.402600446,true,"T1-chung",false
+"set_000729.json","C +T1 từng mẫu",25,30,0.8093485315680555,110.40280851799994,true,"T1-chung",false
+"set_000754.json","C +T1 từng mẫu",7,9,0.7261331229432775,110.40064231400005,true,"K4-nhieu-thoi-gian",false
+"set_000779.json","C +T1 từng mẫu",11,14,0.7525119089674996,110.40134558800003,true,"K2-nhieu-thoi-gian",false
+"set_000804.json","C +T1 từng mẫu",25,32,0.7664309347513887,110.40166586099984,true,"T1-chung",false
+"set_000829.json","C +T1 từng mẫu",34,42,0.7927600193946666,110.40246267100005,true,"T1-chung",false
+"set_000854.json","C +T1 từng mẫu",7,8,0.7836542565444446,110.40134388800011,true,"K2-nhieu-thoi-gian",false
+"set_000879.json","C +T1 từng mẫu",18,22,0.7771843340570003,110.40152741900016,true,"K2-nhieu-thoi-gian",false
+"set_000904.json","C +T1 từng mẫu",16,20,0.7813885365724446,110.40112037699996,true,"K2-nhieu-thoi-gian",false
+"set_000929.json","C +T1 từng mẫu",8,10,0.7881592752857779,110.41231230300014,true,"K2-nhieu-thoi-gian",false
+"set_000954.json","C +T1 từng mẫu",11,14,0.7255425305406666,110.40131010700017,true,"K2-nhieu-thoi-gian",false
+"set_000979.json","C +T1 từng mẫu",18,23,0.7426607667459999,110.40123254700005,true,"K2-nhieu-thoi-gian",false
+"circles_00.json","C +T1 từng mẫu",11,15,0.6876411354518602,110.40134545999999,true,"K2-nhieu-thoi-gian",true
+"circles_01.json","C +T1 từng mẫu",6,9,0.6376149019037292,110.40069962600013,true,"K2-nhieu-thoi-gian",true
+"circles_02.json","C +T1 từng mẫu",5,7,0.6936798418955413,110.4171988789998,true,"K2-nhieu-thoi-gian",true
+"circles_03.json","C +T1 từng mẫu",16,22,0.6961814933978769,110.40182361299986,true,"K2-nhieu-thoi-gian",true
+"circles_04.json","C +T1 từng mẫu",12,17,0.6927294224757333,110.40113562200008,true,"K4-nhieu-thoi-gian",true
+"circles_05.json","C +T1 từng mẫu",5,6,0.7236650699653839,110.45955206499994,true,"K2-nhieu-thoi-gian",true
+"concave256_00.json","C +T1 từng mẫu",7,10,0.6578762444840367,110.40375277600019,true,"K2-nhieu-thoi-gian",true
+"concave256_01.json","C +T1 từng mẫu",12,16,0.738719405907414,110.40105272700009,true,"K4-nhieu-thoi-gian",true
+"concave256_02.json","C +T1 từng mẫu",4,6,0.5871343116700622,110.40035586800008,true,"K4-nhieu-thoi-gian",true
+"concave256_03.json","C +T1 từng mẫu",6,8,0.7043317456188523,110.40255458900006,true,"K2-nhieu-thoi-gian",true
+"concave256_04.json","C +T1 từng mẫu",11,15,0.6959176628044342,110.40105787299993,true,"K4-nhieu-thoi-gian",true
+"concave256_05.json","C +T1 từng mẫu",9,12,0.7259428527152633,110.417105858,true,"K4-nhieu-thoi-gian",true
+"mixed_00.json","C +T1 từng mẫu",11,14,0.7284888832240556,110.40069602299994,true,"K4-nhieu-thoi-gian",true
+"mixed_01.json","C +T1 từng mẫu",14,20,0.6546260520411111,110.40254726700019,true,"K2-nhieu-thoi-gian",true
+"mixed_02.json","C +T1 từng mẫu",5,7,0.6602656229169748,110.40102911300002,true,"K2-nhieu-thoi-gian",true
+"mixed_03.json","C +T1 từng mẫu",6,9,0.6507553510873864,110.4013721429999,true,"K2-nhieu-thoi-gian",true
+"mixed_04.json","C +T1 từng mẫu",4,7,0.560680681134586,110.40148822099995,true,"K2-nhieu-thoi-gian",true
+"mixed_05.json","C +T1 từng mẫu",6,10,0.5893322266449998,110.40162956500006,true,"K2-nhieu-thoi-gian",true
+"types30_00.json","C +T1 từng mẫu",18,26,0.642481068689,110.404800544,true,"K2-nhieu-thoi-gian",true
+"types30_01.json","C +T1 từng mẫu",12,16,0.7015269117440001,110.40296432100004,true,"K2-nhieu-thoi-gian",true
+"types30_02.json","C +T1 từng mẫu",14,20,0.676295760248889,110.40225287700002,true,"K2-nhieu-thoi-gian",true
+"types30_03.json","C +T1 từng mẫu",11,16,0.6344878061646667,110.40158107399986,true,"K2-nhieu-thoi-gian",true
+"types30_04.json","C +T1 từng mẫu",10,14,0.6846603444916664,110.40293253200012,true,"K2-nhieu-thoi-gian",true
+"types30_05.json","C +T1 từng mẫu",8,10,0.7202164625742221,110.4021085460002,true,"K2-nhieu-thoi-gian",true
+"set_000004.json","D +T2 contextual",13,17,0.7501643932495553,110.4016415540001,true,"T1-chung",false
+"set_000029.json","D +T2 contextual",10,13,0.7534957002261111,110.40214658499998,true,"K2-nhieu-thoi-gian",false
+"set_000054.json","D +T2 contextual",22,27,0.7976886504302223,110.40206618199987,true,"K2-nhieu-thoi-gian",false
+"set_000079.json","D +T2 contextual",13,16,0.7723188114286667,110.40140773699991,true,"K2-nhieu-thoi-gian",false
+"set_000104.json","D +T2 contextual",28,36,0.7454046163573333,110.40161196999996,true,"K2-nhieu-thoi-gian",false
+"set_000129.json","D +T2 contextual",21,26,0.7917698118819998,110.40186550299987,true,"T1-chung",false
+"set_000154.json","D +T2 contextual",18,22,0.7835570229589998,110.4014013220002,true,"K2-nhieu-thoi-gian",false
+"set_000179.json","D +T2 contextual",13,17,0.7417232942340002,110.40113339300011,true,"K2-nhieu-thoi-gian",false
+"set_000204.json","D +T2 contextual",20,25,0.7766641987855557,110.40251179100014,true,"K2-nhieu-thoi-gian",false
+"set_000229.json","D +T2 contextual",27,32,0.8113248037845,110.4018038929999,true,"K2-nhieu-thoi-gian",false
+"set_000254.json","D +T2 contextual",14,18,0.7517858817046665,110.40076019000006,true,"T1-chung",false
+"set_000279.json","D +T2 contextual",19,23,0.801653054216389,110.4015733680001,true,"T1-chung",false
+"set_000304.json","D +T2 contextual",16,19,0.8257146548737779,110.40217768099997,true,"K2-nhieu-thoi-gian",false
+"set_000329.json","D +T2 contextual",34,42,0.7865996248862223,110.40174354000017,true,"T1-chung",false
+"set_000354.json","D +T2 contextual",12,14,0.8267058251826663,110.40126471999986,true,"K2-nhieu-thoi-gian",false
+"set_000379.json","D +T2 contextual",6,8,0.7013506208553333,110.40070864999993,true,"K2-nhieu-thoi-gian",false
+"set_000404.json","D +T2 contextual",35,42,0.8040904906611109,110.401481593,true,"T1-chung",false
+"set_000429.json","D +T2 contextual",26,31,0.8188011828706667,110.40230249600019,true,"K2-nhieu-thoi-gian",false
+"set_000454.json","D +T2 contextual",19,23,0.8030805470322222,110.40131329399999,true,"K2-nhieu-thoi-gian",false
+"set_000479.json","D +T2 contextual",26,33,0.7707945749977776,110.4014590710001,true,"T1-chung",false
+"set_000504.json","D +T2 contextual",23,28,0.7937809362893888,110.40150235700001,true,"K2-nhieu-thoi-gian",false
+"set_000529.json","D +T2 contextual",21,25,0.801901693362,110.40154589599976,true,"K2-nhieu-thoi-gian",false
+"set_000554.json","D +T2 contextual",19,23,0.7984711733197778,110.4011771110003,true,"K2-nhieu-thoi-gian",false
+"set_000579.json","D +T2 contextual",23,29,0.7614584178245,110.40216807899996,true,"K2-nhieu-thoi-gian",false
+"set_000604.json","D +T2 contextual",19,23,0.8017230298853333,110.4015528500001,true,"K2-nhieu-thoi-gian",false
+"set_000629.json","D +T2 contextual",13,16,0.7529828219044444,110.40155183300003,true,"K2-nhieu-thoi-gian",false
+"set_000654.json","D +T2 contextual",14,17,0.799980064751,110.40422159099998,true,"T1-chung",false
+"set_000679.json","D +T2 contextual",8,10,0.7570235253902226,110.40254090999998,true,"da-giac-goc",false
+"set_000704.json","D +T2 contextual",28,34,0.8025691017757777,110.40222336599976,true,"T1-chung",false
+"set_000729.json","D +T2 contextual",25,30,0.8093485315680555,110.40200784699991,true,"T1-chung",false
+"set_000754.json","D +T2 contextual",7,9,0.7261331229432775,110.40161308400008,true,"K4-nhieu-thoi-gian",false
+"set_000779.json","D +T2 contextual",11,14,0.7525119089674996,110.40146647699969,true,"K2-nhieu-thoi-gian",false
+"set_000804.json","D +T2 contextual",25,32,0.7664309347513887,110.40318796199979,true,"T1-chung",false
+"set_000829.json","D +T2 contextual",34,42,0.7927600193946666,110.4023011119999,true,"T1-chung",false
+"set_000854.json","D +T2 contextual",7,8,0.7836542565444446,110.40102779900003,true,"K2-nhieu-thoi-gian",false
+"set_000879.json","D +T2 contextual",18,22,0.7771843340570003,110.40151805000008,true,"K2-nhieu-thoi-gian",false
+"set_000904.json","D +T2 contextual",16,20,0.7813885365724446,110.40132620300027,true,"K2-nhieu-thoi-gian",false
+"set_000929.json","D +T2 contextual",8,10,0.7881592752857779,110.4016035509999,true,"K2-nhieu-thoi-gian",false
+"set_000954.json","D +T2 contextual",12,14,0.7915009424080001,110.40106518100016,true,"K2-nhieu-thoi-gian",false
+"set_000979.json","D +T2 contextual",18,23,0.7426607667459999,110.40097699900018,true,"K2-nhieu-thoi-gian",false
+"circles_00.json","D +T2 contextual",11,15,0.6876411354518602,110.40118121200008,true,"K2-nhieu-thoi-gian",true
+"circles_01.json","D +T2 contextual",7,9,0.7438840522210174,110.40083051900007,true,"K2-nhieu-thoi-gian",true
+"circles_02.json","D +T2 contextual",5,7,0.6936798418955413,110.40349008399993,true,"K2-nhieu-thoi-gian",true
+"circles_03.json","D +T2 contextual",16,22,0.6961814933978769,110.40137718900014,true,"K2-nhieu-thoi-gian",true
+"circles_04.json","D +T2 contextual",12,17,0.6927294224757333,110.40097349500004,true,"K4-nhieu-thoi-gian",true
+"circles_05.json","D +T2 contextual",5,6,0.7236650699653839,110.40144997099974,true,"K2-nhieu-thoi-gian",true
+"concave256_00.json","D +T2 contextual",7,10,0.6578762444840367,110.40111597299995,true,"K2-nhieu-thoi-gian",true
+"concave256_01.json","D +T2 contextual",12,16,0.738719405907414,110.40118299499993,true,"K4-nhieu-thoi-gian",true
+"concave256_02.json","D +T2 contextual",4,6,0.5871343116700622,110.40089980400028,true,"K4-nhieu-thoi-gian",true
+"concave256_03.json","D +T2 contextual",6,8,0.7043317456188523,110.40160322900023,true,"K2-nhieu-thoi-gian",true
+"concave256_04.json","D +T2 contextual",11,15,0.6959176628044342,110.40105844100006,true,"K4-nhieu-thoi-gian",true
+"concave256_05.json","D +T2 contextual",9,12,0.7259428527152633,110.40191157700028,true,"K4-nhieu-thoi-gian",true
+"mixed_00.json","D +T2 contextual",11,14,0.7284888832240556,110.40091755399993,true,"K4-nhieu-thoi-gian",true
+"mixed_01.json","D +T2 contextual",15,20,0.7013850557583332,110.40275261800038,true,"K2-nhieu-thoi-gian",true
+"mixed_02.json","D +T2 contextual",5,7,0.6602656229169748,110.40354736500001,true,"K2-nhieu-thoi-gian",true
+"mixed_03.json","D +T2 contextual",6,9,0.6507553510873864,110.40123657999979,true,"K2-nhieu-thoi-gian",true
+"mixed_04.json","D +T2 contextual",4,7,0.560680681134586,110.40059384900006,true,"K2-nhieu-thoi-gian",true
+"mixed_05.json","D +T2 contextual",6,10,0.5893322266449998,110.40141935899993,true,"K2-nhieu-thoi-gian",true
+"types30_00.json","D +T2 contextual",18,26,0.642481068689,110.405770761,true,"K2-nhieu-thoi-gian",true
+"types30_01.json","D +T2 contextual",12,16,0.7015269117440001,110.40244277500035,true,"K2-nhieu-thoi-gian",true
+"types30_02.json","D +T2 contextual",15,20,0.7246026002666668,110.4034640949997,true,"K2-nhieu-thoi-gian",true
+"types30_03.json","D +T2 contextual",11,16,0.6344878061646667,110.40251843200019,true,"K2-nhieu-thoi-gian",true
+"types30_04.json","D +T2 contextual",10,14,0.6846603444916664,110.40123555299965,true,"K2-nhieu-thoi-gian",true
+"types30_05.json","D +T2 contextual",8,10,0.7202164625742221,110.40191484400025,true,"K2-nhieu-thoi-gian",true
+"set_000004.json","E +Refine v2 (D&R)",14,17,0.8078693465764442,110.40208941900032,true,"T1-chung",false
+"set_000029.json","E +Refine v2 (D&R)",10,13,0.7534957002261111,110.40226443600002,true,"K2-nhieu-thoi-gian",false
+"set_000054.json","E +Refine v2 (D&R)",22,27,0.7976886504302223,110.40163324500016,true,"K2-nhieu-thoi-gian",false
+"set_000079.json","E +Refine v2 (D&R)",14,16,0.8317279507693334,110.40140995600028,true,"K2-nhieu-thoi-gian",false
+"set_000104.json","E +Refine v2 (D&R)",28,36,0.7454046163573333,110.40254032299994,true,"K2-nhieu-thoi-gian",false
+"set_000129.json","E +Refine v2 (D&R)",21,26,0.7917698118819998,110.40142955400003,true,"T1-chung",false
+"set_000154.json","E +Refine v2 (D&R)",18,22,0.7835570229589998,110.40120600899961,true,"K2-nhieu-thoi-gian",false
+"set_000179.json","E +Refine v2 (D&R)",13,17,0.7417232942340002,110.40181404799968,true,"K2-nhieu-thoi-gian",false
+"set_000204.json","E +Refine v2 (D&R)",20,25,0.7766641987855557,110.40199182900041,true,"K2-nhieu-thoi-gian",false
+"set_000229.json","E +Refine v2 (D&R)",27,32,0.8113248037845,110.40190225000028,true,"K2-nhieu-thoi-gian",false
+"set_000254.json","E +Refine v2 (D&R)",14,18,0.7517858817046665,110.40123914700001,true,"T1-chung",false
+"set_000279.json","E +Refine v2 (D&R)",19,23,0.801653054216389,110.4016923039998,true,"T1-chung",false
+"set_000304.json","E +Refine v2 (D&R)",15,19,0.7741074889441667,110.40235841599991,true,"K2-nhieu-thoi-gian",false
+"set_000329.json","E +Refine v2 (D&R)",34,42,0.7865996248862223,110.40157872099988,true,"T1-chung",false
+"set_000354.json","E +Refine v2 (D&R)",12,14,0.8267058251826663,110.40512098100037,true,"K2-nhieu-thoi-gian",false
+"set_000379.json","E +Refine v2 (D&R)",6,8,0.7013506208553333,110.40864393300004,true,"K2-nhieu-thoi-gian",false
+"set_000404.json","E +Refine v2 (D&R)",36,42,0.8270645046799998,110.40124005699995,true,"T1-chung",false
+"set_000429.json","E +Refine v2 (D&R)",26,31,0.8188011828706667,110.40309713699995,true,"K2-nhieu-thoi-gian",false
+"set_000454.json","E +Refine v2 (D&R)",18,23,0.7608131498199999,110.40092703199991,true,"K2-nhieu-thoi-gian",false
+"set_000479.json","E +Refine v2 (D&R)",26,33,0.7707945749977776,110.40157598800026,true,"T1-chung",false
+"set_000504.json","E +Refine v2 (D&R)",23,28,0.7937809362893888,110.40174113299977,true,"K2-nhieu-thoi-gian",false
+"set_000529.json","E +Refine v2 (D&R)",21,25,0.801901693362,110.40286083200016,true,"K2-nhieu-thoi-gian",false
+"set_000554.json","E +Refine v2 (D&R)",19,23,0.7984711733197778,110.40216760100006,true,"K2-nhieu-thoi-gian",false
+"set_000579.json","E +Refine v2 (D&R)",23,29,0.7614584178245,110.40184819699964,true,"K2-nhieu-thoi-gian",false
+"set_000604.json","E +Refine v2 (D&R)",19,23,0.8017230298853333,110.40255081299972,true,"K2-nhieu-thoi-gian",false
+"set_000629.json","E +Refine v2 (D&R)",13,16,0.7529828219044444,110.40147788299993,true,"K2-nhieu-thoi-gian",false
+"set_000654.json","E +Refine v2 (D&R)",14,17,0.799980064751,110.40140538199991,true,"T1-chung",false
+"set_000679.json","E +Refine v2 (D&R)",8,10,0.7570235253902226,110.40105825700006,true,"da-giac-goc",false
+"set_000704.json","E +Refine v2 (D&R)",28,34,0.8025691017757777,110.40262254599995,true,"T1-chung",false
+"set_000729.json","E +Refine v2 (D&R)",25,30,0.8093485315680555,110.4022560060001,true,"T1-chung",false
+"set_000754.json","E +Refine v2 (D&R)",7,9,0.7261331229432775,110.40076491900021,true,"K4-nhieu-thoi-gian",false
+"set_000779.json","E +Refine v2 (D&R)",11,14,0.7525119089674996,110.4020764299999,true,"K2-nhieu-thoi-gian",false
+"set_000804.json","E +Refine v2 (D&R)",26,32,0.7970881721414442,110.40155892700004,true,"T1-chung",false
+"set_000829.json","E +Refine v2 (D&R)",34,42,0.7927600193946666,110.40163555500004,true,"T1-chung",false
+"set_000854.json","E +Refine v2 (D&R)",7,8,0.7836542565444446,110.40125579199986,true,"K2-nhieu-thoi-gian",false
+"set_000879.json","E +Refine v2 (D&R)",18,22,0.7771843340570003,110.40210091100028,true,"K2-nhieu-thoi-gian",false
+"set_000904.json","E +Refine v2 (D&R)",17,20,0.8302253201082224,110.40180642799986,true,"K2-nhieu-thoi-gian",false
+"set_000929.json","E +Refine v2 (D&R)",8,10,0.7881592752857779,110.40118020100007,true,"K2-nhieu-thoi-gian",false
+"set_000954.json","E +Refine v2 (D&R)",11,14,0.7255425305406666,110.40139817100018,true,"K2-nhieu-thoi-gian",false
+"set_000979.json","E +Refine v2 (D&R)",18,23,0.7426607667459999,110.40137361899995,true,"K2-nhieu-thoi-gian",false
+"circles_00.json","E +Refine v2 (D&R)",11,15,0.6876411354518602,110.4015359179997,true,"K2-nhieu-thoi-gian",true
+"circles_01.json","E +Refine v2 (D&R)",6,9,0.6376149019037292,110.40123024099972,true,"K2-nhieu-thoi-gian",true
+"circles_02.json","E +Refine v2 (D&R)",5,7,0.6936798418955413,110.40175494700019,true,"K2-nhieu-thoi-gian",true
+"circles_03.json","E +Refine v2 (D&R)",16,22,0.6961814933978769,110.4184791869996,true,"K2-nhieu-thoi-gian",true
+"circles_04.json","E +Refine v2 (D&R)",12,17,0.6927294224757333,110.40074499600009,true,"K4-nhieu-thoi-gian",true
+"circles_05.json","E +Refine v2 (D&R)",5,6,0.7236650699653839,110.42961202599993,true,"K2-nhieu-thoi-gian",true
+"concave256_00.json","E +Refine v2 (D&R)",7,10,0.6578762444840367,110.40104285699967,true,"K2-nhieu-thoi-gian",true
+"concave256_01.json","E +Refine v2 (D&R)",12,16,0.738719405907414,110.40110663500009,true,"K4-nhieu-thoi-gian",true
+"concave256_02.json","E +Refine v2 (D&R)",4,6,0.5871343116700622,110.40137004700024,true,"K4-nhieu-thoi-gian",true
+"concave256_03.json","E +Refine v2 (D&R)",6,8,0.7043317456188523,110.40125765200006,true,"K2-nhieu-thoi-gian",true
+"concave256_04.json","E +Refine v2 (D&R)",11,15,0.6959176628044342,110.40118933099974,true,"K4-nhieu-thoi-gian",true
+"concave256_05.json","E +Refine v2 (D&R)",9,12,0.7259428527152633,110.401450985,true,"K4-nhieu-thoi-gian",true
+"mixed_00.json","E +Refine v2 (D&R)",11,14,0.7284888832240556,110.401065864,true,"K4-nhieu-thoi-gian",true
+"mixed_01.json","E +Refine v2 (D&R)",15,20,0.7013850557583332,110.40307309499988,true,"K2-nhieu-thoi-gian",true
+"mixed_02.json","E +Refine v2 (D&R)",5,7,0.6602656229169748,110.40235810100008,true,"K2-nhieu-thoi-gian",true
+"mixed_03.json","E +Refine v2 (D&R)",6,9,0.6507553510873864,110.40222268200014,true,"K2-nhieu-thoi-gian",true
+"mixed_04.json","E +Refine v2 (D&R)",4,7,0.560680681134586,110.40115192200011,true,"K2-nhieu-thoi-gian",true
+"mixed_05.json","E +Refine v2 (D&R)",6,10,0.5893322266449998,110.40167084799987,true,"K2-nhieu-thoi-gian",true
+"types30_00.json","E +Refine v2 (D&R)",18,26,0.642481068689,110.4029324459997,true,"K2-nhieu-thoi-gian",true
+"types30_01.json","E +Refine v2 (D&R)",12,16,0.7015269117440001,110.40120961300005,true,"K2-nhieu-thoi-gian",true
+"types30_02.json","E +Refine v2 (D&R)",14,20,0.676295760248889,110.40245838599978,true,"K2-nhieu-thoi-gian",true
+"types30_03.json","E +Refine v2 (D&R)",11,16,0.6344878061646667,110.40097561299987,true,"K2-nhieu-thoi-gian",true
+"types30_04.json","E +Refine v2 (D&R)",10,14,0.6846603444916664,110.40174060200015,true,"K2-nhieu-thoi-gian",true
+"types30_05.json","E +Refine v2 (D&R)",8,10,0.7202164625742221,110.40059325599996,true,"K2-nhieu-thoi-gian",true

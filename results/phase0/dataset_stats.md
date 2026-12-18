@@ -1,6 +1,6 @@
 # Phase 0 — Số liệu dataset (1000 file)
 
-Đo bằng engine JS của repo (core/geometry.js, core/problem.js), 22.8 s.
+Đo bằng engine JS của repo (core/geometry.js, core/problem.js), 36.7 s.
 
 | Chỉ số | Min | Trung vị | P90 | Max | Báo cáo Bản 2 (min · trung vị · P90 · max) |
 |---|---|---|---|---|---|

@@ -7,7 +7,8 @@ import { Layout } from './layout.js';
 import { rotateBlock, dockTable, knapsack, assemble, tryAddSet } from './blocks.js';
 import { solveBaseline } from './baseline.js';
 import { buildSolution } from './io.js';
-import { UCB1, staticFeatures, featureVector, gbdtPredict } from './controller.js';
+import { UCB1, LinUCB, staticFeatures, featureVector, gbdtPredict, selectConfig } from './controller.js';
+import { shrinkPass, appendBlock, addSetWindow, sparseWindow } from './improve.js';
 
 export const DEFAULT_PARAMS = {
   algo: 'bkr',
@@ -17,14 +18,20 @@ export const DEFAULT_PARAMS = {
   maxK: 8,                // số bộ tối đa trong một khối
   maxBlockPieces: 250,    // giới hạn số mảnh / khối
   blockFrac: 0.55,        // tỉ lệ thời gian cho thư viện khối
-  controller: 'rule',     // 'rule' | 'bandit'
+  controller: 'rule',     // 'rule' | 'bandit' (UCB1) | 'linucb' (contextual bandit)
   banditC: 0.6,
+  linAlpha: 0.5,          // hệ số khám phá LinUCB
   slice: 'auto',          // giây mỗi lượt cấp thời gian cho một khối ('auto' ≈ 6 lượt / khối)
   dock: true,
   dockRotate: true,
   refine: true,
   refineWindow: 900,
   refineSlice: 6,         // giây tối đa mỗi lần thử n+1
+  refineMode: 'v1',       // 'v1': chỉ cửa sổ cuối tấm · 'v2': tối ưu biên + nối khối + Destroy & Repair do LinUCB chọn
+  opSlice: 3,             // v2: giây tối đa cho một thao tác
+  opAlpha: 0.4,           // v2: hệ số khám phá LinUCB chọn thao tác
+  opPrior: null,          // v2: prior LinUCB học offline (JSON {A, b})
+  selector: null,         // T1 theo từng mẫu: mô hình kNN chọn cấu hình (JSON)
   utilStop: 0.95,         // dừng khi tỉ lệ sử dụng cần cho n+1 vượt ngưỡng
   stallSec: 1e9,          // dừng khi không cải thiện sau X giây (mặc định tắt)
   blockStallSec: 1e9,     // kết thúc sớm thư viện khối khi ước lượng knapsack không tăng sau X giây
@@ -85,16 +92,27 @@ export function runBlockJob(problemJson, job, onProgress = null) {
  * Luôn trả về Promise.
  */
 export async function solve(problemJson, userParams = {}, onEvent = () => {}, env = {}) {
-  const P = resolveParams(userParams);
+  let P = resolveParams(userParams);
   const t0 = now();
   const T = P.timeLimit * 1000;
   const deadline = t0 + T * P.safety;
   const rng = makeRng(P.seed);
-  const prob = prepFor(problemJson, P);
+  let prob = prepFor(problemJson, P);
   const stat = staticFeatures(prob);
+  let selected = null;
+  if (P.selector && P.algo === 'bkr') {
+    // T1 theo từng mẫu: kNN trên đặc trưng tĩnh chọn cấu hình, chỉ ghi đè tham số tìm kiếm (không đổi thời gian, seed, luồng).
+    selected = selectConfig(P.selector, stat);
+    const keep = { timeLimit: P.timeLimit, seed: P.seed, threads: P.threads, algo: P.algo, emitLayouts: P.emitLayouts, safety: P.safety };
+    const cp = selected.params || {};
+    const merged = { ...userParams, ...cp, ...keep, selector: null, search: { ...(userParams.search || {}), ...(cp.search || {}) } };
+    const geomChanged = (merged.simplify ?? 0) !== (P.simplify ?? 0);
+    P = resolveParams(merged);
+    if (geomChanged) prob = prepFor(problemJson, P);
+  }
   const res = {
     algo: P.algo, n: 0, nMax: prob.nMax, nMaxArea: prob.nMaxArea, items: [], timeToBest: 0, timeline: [],
-    stats: { prepMs: now() - t0 }, decisions: [], stopReason: 'time',
+    stats: { prepMs: now() - t0, selected: selected ? selected.name : undefined }, decisions: [], stopReason: 'time',
   };
   let sheet = null;
   let packers = [];
@@ -144,11 +162,14 @@ export async function solve(problemJson, userParams = {}, onEvent = () => {}, en
   // ---------------- BKR ----------------
   const K = Math.max(1, Math.min(P.maxK, prob.nMax, Math.floor(P.maxBlockPieces / prob.piecesPerSet) || 1));
   blockInfo = () => packers.map(({ k, sp }) => ({ k, length: sp.bestLength, util: (k * prob.setArea) / (sp.bestLength * prob.W), attempts: sp.attempts, successes: sp.successes, timeSpent: sp.timeSpent }));
+  let lastKs = { n: 0, sequence: [] }, lastVars = [];
   const estimate = () => {
     const vars = packers.filter((p) => p.sp.bestLength <= prob.L).map(({ k, sp }) => ({ k, len: sp.bestLength }));
     if (!vars.length) return 0;
     const gain = vars.map(() => new Float64Array(vars.length));
-    return knapsack(vars, gain, prob.L, prob.searchGap, prob.nMax).n;
+    lastVars = vars;
+    lastKs = knapsack(vars, gain, prob.L, prob.searchGap, prob.nMax);
+    return lastKs.n;
   };
   const tBlockEnd = t0 + T * P.blockFrac;
 
@@ -177,12 +198,22 @@ export async function solve(problemJson, userParams = {}, onEvent = () => {}, en
     stage('blocks-init', { blocks: blockInfo(), estimate: estimate() });
     // Chia thời gian cho các khối: quy tắc (tỉ lệ theo k) hoặc bandit UCB1 (T2).
     const bandit = new UCB1(packers.map((p) => p.k), P.banditC);
+    // T2 contextual: một mô hình tuyến tính dùng chung cho mọi khối; ngữ cảnh mô tả trạng thái từng khối.
+    const lin = new LinUCB(packers.length, 6, { alpha: P.linAlpha, shared: true });
+    const lastR = new Float64Array(packers.length);
+    const armCtx = () => {
+      estimate();
+      const inSeq = new Set(lastKs.sequence.map((i) => lastVars[i]?.k));
+      const el = Math.max(1e-3, (now() - t0) / 1000);
+      return packers.map((p, i) => [1, p.k / K, Math.min(1, (p.k * prob.setArea) / (p.sp.bestLength * prob.W)), lastR[i], p.sp.timeSpent / el, inSeq.has(p.k) ? 1 : 0]);
+    };
     let lastEmit = now();
     let lastEst = estimate(), lastEstChange = now();
     const sliceSec = P.slice === 'auto' ? Math.min(2, Math.max(0.15, (T * P.blockFrac) / 1000 / (Math.max(1, packers.length) * 6))) : P.slice;
     while (now() < tBlockEnd && packers.length) {
-      let a;
+      let a, ctx = null;
       if (P.controller === 'bandit') a = bandit.pick();
+      else if (P.controller === 'linucb') { ctx = armCtx(); a = lin.pick(ctx); }
       else {
         a = 0;
         let bv = Infinity;
@@ -196,7 +227,9 @@ export async function solve(problemJson, userParams = {}, onEvent = () => {}, en
       const dt = (now() - ts) / 1000;
       p.sp.timeSpent += dt;
       // phần thưởng: % chiều dài giảm / giây (khối nào còn co được thì được ưu tiên)
-      bandit.update(a, Math.min(1, ((before - p.sp.bestLength) / before) * 100 / Math.max(dt, 1e-3)));
+      const reward = Math.min(1, ((before - p.sp.bestLength) / before) * 100 / Math.max(dt, 1e-3));
+      bandit.update(a, reward);
+      if (ctx) { lin.update(a, ctx[a], reward); lastR[a] = reward; }
       if (now() - lastEmit > 400) {
         lastEmit = now();
         stage('blocks', { blocks: blockInfo(), estimate: estimate(), focus: p.k, layout: P.emitLayouts ? { k: p.k, items: p.sp.best, length: p.sp.bestLength } : undefined });
@@ -206,7 +239,7 @@ export async function solve(problemJson, userParams = {}, onEvent = () => {}, en
       if (est >= prob.nMax) break;
       if ((now() - lastEstChange) / 1000 > P.blockStallSec) { res.stats.blockStop = 'stall'; break; }
     }
-    res.stats.bandit = P.controller === 'bandit' ? { pulls: Array.from(bandit.n) } : undefined;
+    res.stats.bandit = P.controller === 'bandit' ? { pulls: Array.from(bandit.n) } : P.controller === 'linucb' ? { pulls: lin.pulls.slice(), ks: packers.map((p) => p.k) } : undefined;
   }
   bestBlockUtil = Math.max(0, ...blockInfo().map((b) => b.util));
 
@@ -240,7 +273,8 @@ export async function solve(problemJson, userParams = {}, onEvent = () => {}, en
     sheet = new Layout(prob, { length: prob.L, cap: prob.L });
     for (const [t, th, x, y, s] of res.items) sheet.addItem(t, th, x, y, s);
   }
-  refineLoop(res.n, P.refineWindow);
+  if (P.refineMode === 'v2') refineLoopV2(res.n, variants, asm.seams || []);
+  else refineLoop(res.n, P.refineWindow);
   return finish();
 
   // ---------------- helpers ----------------
@@ -281,6 +315,75 @@ export async function solve(problemJson, userParams = {}, onEvent = () => {}, en
         window = Math.min(prob.L, window * 1.5);
       }
       stage('refine', { n, ok: r.ok, mode: r.mode, window, attempts: refineStats.attempts, layout: P.emitLayouts && r.ok ? { items: sheet.snapshot() } : undefined });
+    }
+    if (n >= prob.nMax) res.stopReason = 'nMax';
+  }
+
+  // Refine v2: mỗi lượt LinUCB chọn một thao tác theo ngữ cảnh; nối khối dựng sẵn ngay khi phần dư đủ.
+  function refineLoopV2(n0, variants, seams0) {
+    const OPS = ['shrink', 'tail', 'dr-tail', 'win', 'dr-win'];
+    const ops = { counts: {}, success: {}, log: [] };
+    for (const o of OPS) { ops.counts[o] = 0; ops.success[o] = 0; }
+    res.stats.ops = ops;
+    let n = n0;
+    const meanR = prob.shapes.reduce((s, sh) => s + sh.radius * sh.quantity, 0) / prob.piecesPerSet;
+    const halfWin = Math.min(320, Math.max(100, 2.5 * meanR));
+    const dens = Math.max(0.5, bestBlockUtil || 0.75);
+    const setLen = prob.setArea / (prob.W * dens);
+    const win = Math.min(prob.L, Math.max(4 * halfWin, 3 * setLen));
+    const lin = new LinUCB(OPS.length, 5, { alpha: P.opAlpha, prior: P.opPrior });
+    let seams = seams0.slice();
+    let fails = 0;
+    const tryAppend = () => {
+      const k = appendBlock(sheet, prob, variants, n, prob.nMax - n);
+      if (k > 0) {
+        n += k;
+        lastImprove = now();
+        record(n, sheet.snapshot(), 'append');
+        refineStats.successes++;
+        return true;
+      }
+      return false;
+    };
+    tryAppend();
+    while (P.refine && now() < deadline && n < prob.nMax) {
+      const tNow = now();
+      const utilNext = ((n + 1) * prob.setArea) / (prob.L * prob.W);
+      if (utilNext > P.utilStop) { res.stopReason = 'util'; break; }
+      if ((tNow - lastImprove) / 1000 > P.stallSec) { res.stopReason = 'stall'; break; }
+      const used = sheet.usedLength();
+      const sw = sparseWindow(sheet, win, rng);
+      const ctx = [1, Math.min(2, (prob.L - used) / setLen), Math.max(-0.2, Math.min(0.3, utilNext - bestBlockUtil)) * 5, fails / (fails + 5), sw ? sw.dens : 1];
+      const allowed = OPS.map((o) => !(o.endsWith('win') && !sw));
+      const a = lin.pick(ctx, allowed);
+      const op = OPS[a];
+      const sliceEnd = Math.min(deadline, now() + P.opSlice * 1000);
+      let reward = 0, ok = false;
+      refineStats.attempts++;
+      ops.counts[op]++;
+      if (op === 'shrink') {
+        const gained = shrinkPass(sheet, rng, P.search, sliceEnd, { seams, halfWin });
+        reward = Math.min(1, gained / Math.max(1, setLen * 0.25));
+        if (gained > 0) { ops.success[op]++; seams = seams.map((x) => x); }
+        if (tryAppend()) { reward = 1; ok = true; }
+      } else {
+        const tail = op === 'tail' || op === 'dr-tail';
+        const x0 = tail ? Math.max(0, used - win) : sw.x0;
+        const x1 = tail ? prob.L : sw.x1;
+        const r = addSetWindow(sheet, prob, n + 1, rng, P.search, sliceEnd, { x0, x1, types: order, destroy: op.startsWith('dr') });
+        if (r.ok) {
+          ok = true; reward = 1; n++;
+          ops.success[op]++;
+          lastImprove = now();
+          record(n, sheet.snapshot(), 'refine-' + op);
+          refineStats.successes++;
+          tryAppend();
+        }
+      }
+      if (ok) fails = 0; else { fails++; refineStats.fails++; }
+      lin.update(a, ctx, reward);
+      ops.log.push({ x: ctx, a, r: reward });
+      stage('refine', { n, ok, mode: op, window: win, attempts: refineStats.attempts, layout: P.emitLayouts && ok ? { items: sheet.snapshot() } : undefined });
     }
     if (n >= prob.nMax) res.stopReason = 'nMax';
   }

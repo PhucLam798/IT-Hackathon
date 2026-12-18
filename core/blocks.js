@@ -113,10 +113,12 @@ export function assemble(prob, variants, sequence, { dock = true } = {}) {
   let setBase = 0;
   let offset = 0;
   const joins = [];
+  const seams = [];
   for (const vi of sequence) {
     const V = variants[vi];
     let d = 0;
     if (sheet.items.length) {
+      seams.push(sheet.usedLength());
       const mx = minX(V.snap, prob, sheet);
       const start = sheet.usedLength() + prob.searchGap - mx + 1e-6;
       d = dock ? dockOffset(sheet, V.snap, start) : start;
@@ -130,7 +132,7 @@ export function assemble(prob, variants, sequence, { dock = true } = {}) {
   }
   void offset;
   const len = sheet.usedLength();
-  return { sheet, n: setBase, length: len, joins, valid: len <= prob.L + 1e-9 };
+  return { sheet, n: setBase, length: len, joins, seams, valid: len <= prob.L + 1e-9 };
 }
 
 /**

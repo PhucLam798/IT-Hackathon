@@ -1527,10 +1527,12 @@ function assemble(prob, variants, sequence, { dock = true } = {}) {
   let setBase = 0;
   let offset = 0;
   const joins = [];
+  const seams = [];
   for (const vi of sequence) {
     const V = variants[vi];
     let d = 0;
     if (sheet.items.length) {
+      seams.push(sheet.usedLength());
       const mx = minX(V.snap, prob, sheet);
       const start = sheet.usedLength() + prob.searchGap - mx + 1e-6;
       d = dock ? dockOffset(sheet, V.snap, start) : start;
@@ -1544,7 +1546,7 @@ function assemble(prob, variants, sequence, { dock = true } = {}) {
   }
   void offset;
   const len = sheet.usedLength();
-  return { sheet, n: setBase, length: len, joins, valid: len <= prob.L + 1e-9 };
+  return { sheet, n: setBase, length: len, joins, seams, valid: len <= prob.L + 1e-9 };
 }
 
 /**
@@ -1581,6 +1583,187 @@ function tryAddSet(sheet, prob, setId, rng, prm, deadline, { window = 900, types
   if (ok && sheet.countViolations() === 0) return { ok: true, mode: 'gls' };
   sheet.restore(snap);
   return { ok: false, mode: 'gls' };
+}
+
+// ===== core/improve.js =====
+// Cải tiến sau knapsack (refine v2):
+//  - localShrink: co tấm tại một nhát cắt (ưu tiên đường nối giữa hai khối) → tối ưu biên giữa các khối.
+//  - appendBlock: phần dư cuối tấm đủ chứa một khối đã xếp sẵn → nối thêm khối (thêm k bộ một lần).
+//  - addSetWindow: thêm 1 bộ vào một cửa sổ bất kỳ trên tấm (không chỉ cuối tấm); destroy = true là
+//    Destroy & Repair: gỡ mọi mảnh trong cửa sổ rồi xếp lại cùng bộ mới (mảnh lớn trước) và tách chồng lấn.
+//  - densityProfile: mật độ theo cửa sổ để chọn vùng thưa.
+// Mọi thao tác giữ hợp lệ tuyệt đối: thất bại → khôi phục snapshot.
+
+
+
+function minXOf(sheet, snap) {
+  let m = Infinity;
+  for (const [t, th, x, y] of snap) {
+    const c = sheet.setCandidate(t, th, x, y);
+    if (c.aabb[0] < m) m = c.aabb[0];
+  }
+  return m;
+}
+
+/**
+ * Co tấm tại nhát cắt `cut` một đoạn `delta`: mảnh có tâm bên phải nhát cắt dịch trái delta (tịnh tiến cứng),
+ * chỉ mảnh trong cửa sổ [cut − halfWin, cut + halfWin] được di chuyển để tách chồng lấn. Trả về true nếu thành công.
+ */
+function localShrink(sheet, rng, prm, deadline, { cut, delta, halfWin }) {
+  const snap = sheet.snapshot();
+  const items = sheet.items;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    if (it.x > cut) sheet.moveItem(i, it.theta, it.x - delta, it.y);
+  }
+  const lo = Math.max(0, cut - halfWin), hi = Math.min(sheet.length, cut + halfWin);
+  const movable = new Uint8Array(items.length);
+  let any = false;
+  for (let i = 0; i < items.length; i++) {
+    const a = items[i].aabb;
+    if (a[2] >= lo && a[0] <= hi) { movable[i] = 1; any = true; }
+    if (a[0] < -1e-9) { sheet.restore(snap); return false; }
+  }
+  if (!any) { sheet.restore(snap); return false; }
+  const ok = separate(sheet, rng, prm, deadline, { movable, region: [lo, hi] });
+  if (ok && sheet.countViolations() === 0) return true;
+  sheet.restore(snap);
+  return false;
+}
+
+/**
+ * Một lượt co: thử các nhát cắt (đường nối khối trước, sau đó ngẫu nhiên) với delta giảm dần, rồi nén trái.
+ * Trả về số mm chiều dài đã giảm.
+ */
+function shrinkPass(sheet, rng, prm, deadline, { seams = [], halfWin = 150, deltas = [6, 3, 1.5] } = {}) {
+  const before = sheet.usedLength();
+  const used = () => sheet.usedLength();
+  const cuts = seams.filter((s) => s > halfWin && s < used() - 1).slice();
+  for (let k = cuts.length - 1; k > 0; k--) { const r = Math.floor(rng() * (k + 1)); [cuts[k], cuts[r]] = [cuts[r], cuts[k]]; }
+  const extra = 6;
+  for (let i = 0; i < extra; i++) cuts.push(halfWin + rng() * Math.max(1, used() - 2 * halfWin));
+  for (const cut0 of cuts) {
+    if (now() > deadline) break;
+    let cut = cut0;
+    for (const delta of deltas) {
+      if (now() > deadline) break;
+      let tries = 0;
+      while (tries++ < 3 && now() < deadline && localShrink(sheet, rng, prm, deadline, { cut, delta, halfWin })) {
+        cut -= delta;
+      }
+    }
+  }
+  if (now() < deadline) compactLeft(sheet, rng, { passes: 1, deadline });
+  return Math.max(0, before - used());
+}
+
+/**
+ * Nối khối dựng sẵn (variant {k, len, snap}) vào cuối tấm nếu vừa. Chọn khối có k lớn nhất vừa phần dư.
+ * Trả về số bộ đã thêm (0 nếu không vừa).
+ */
+function appendBlock(sheet, prob, variants, setBase, maxSets) {
+  const used = sheet.usedLength();
+  const free = prob.L - used;
+  const order = variants.filter((v) => v.k <= maxSets && v.len <= free + 30).sort((a, b) => b.k - a.k || a.len - b.len);
+  for (const v of order) {
+    const mx = minXOf(sheet, v.snap);
+    const start = used + prob.searchGap - mx + 1e-6;
+    const d = sheet.items.length ? dockOffset(sheet, v.snap, start) : -mx;
+    if (d + v.len > prob.L + 1e-9) continue;
+    const count = sheet.items.length;
+    let ok = true;
+    for (const [t, th, x, y, s] of v.snap) {
+      const c = sheet.setCandidate(t, th, x + d, y);
+      if (c.aabb[2] > prob.L || c.aabb[0] < 0) { ok = false; break; }
+      sheet.addItem(t, th, x + d, y, setBase + s);
+    }
+    if (ok && sheet.countViolations() === 0) return v.k;
+    sheet.truncate(count);
+  }
+  return 0;
+}
+
+// Mật độ (tỉ lệ diện tích mảnh) của các cửa sổ rộng `win`, bước `step`, trong [0, usedLength].
+function densityProfile(sheet, win, step = 25) {
+  const L = Math.max(sheet.usedLength(), win);
+  const nb = Math.ceil(L / step) + 1;
+  const bins = new Float64Array(nb);
+  for (const it of sheet.items) {
+    const area = sheet.prob.shapes[it.type].area;
+    const x0 = it.aabb[0], x1 = Math.max(it.aabb[2], x0 + 1e-6);
+    const per = area / (x1 - x0);
+    for (let b = Math.max(0, Math.floor(x0 / step)); b <= Math.min(nb - 1, Math.floor(x1 / step)); b++) {
+      const lo = Math.max(x0, b * step), hi = Math.min(x1, (b + 1) * step);
+      if (hi > lo) bins[b] += per * (hi - lo);
+    }
+  }
+  const wb = Math.max(1, Math.round(win / step));
+  const out = [];
+  for (let b = 0; b + wb <= nb; b++) {
+    let s = 0;
+    for (let k = b; k < b + wb; k++) s += bins[k];
+    out.push({ x0: b * step, x1: (b + wb) * step, dens: s / (wb * step * sheet.W) });
+  }
+  return out;
+}
+
+// Cửa sổ thưa nhất nằm trọn trong phần đã xếp (không tính đuôi tấm), chọn ngẫu nhiên trong top-3.
+function sparseWindow(sheet, win, rng) {
+  const used = sheet.usedLength();
+  const prof = densityProfile(sheet, win).filter((w) => w.x1 <= used - win * 0.5);
+  if (!prof.length) return null;
+  prof.sort((a, b) => a.dens - b.dens);
+  const pick = prof[Math.floor(rng() * Math.min(3, prof.length))];
+  return pick;
+}
+
+/**
+ * Thêm bộ `setId` vào cửa sổ [x0, x1].
+ * destroy = false: giữ nguyên mảnh cũ, mảnh mới đặt LBF trong cửa sổ, phần còn thiếu đặt chồng rồi GLS cục bộ.
+ * destroy = true (Destroy & Repair): gỡ các mảnh nằm trọn trong cửa sổ, xếp lại chúng cùng bộ mới (lớn trước).
+ */
+function addSetWindow(sheet, prob, setId, rng, prm, deadline, { x0, x1, types, destroy = false }) {
+  const snap = sheet.snapshot();
+  let todo = types.map((t) => [t, setId]);
+  if (destroy) {
+    const keep = [], rem = [];
+    for (const row of snap) {
+      const c = sheet.setCandidate(row[0], row[1], row[2], row[3]);
+      (c.aabb[0] >= x0 && c.aabb[2] <= x1 ? rem : keep).push(row);
+    }
+    sheet.restore(keep);
+    todo = todo.concat(rem.map((r) => [r[0], r[4]]));
+  }
+  todo.sort((a, b) => prob.shapes[b[0]].hullArea - prob.shapes[a[0]].hullArea);
+  const count = sheet.items.length;
+  const failed = [];
+  for (const [t, s] of todo) {
+    const idx = lbfPlace(sheet, t, s, rng, prm, { region: [x0, x1], front: x1, samples: prm.lbfSamples });
+    if (idx < 0) failed.push([t, s]);
+  }
+  const mode = destroy ? 'dr' : 'win';
+  if (!failed.length) {
+    if (sheet.countViolations() === 0) return { ok: true, mode: mode + '-lbf' };
+    sheet.restore(snap);
+    return { ok: false, mode };
+  }
+  if (now() > deadline) { sheet.restore(snap); return { ok: false, mode }; }
+  for (const [t, s] of failed) {
+    const sh = prob.shapes[t];
+    const e = sheet.rotatedExtent(t, 0);
+    const x = x0 + (x1 - x0) * rng();
+    const y = sh.radius + (prob.W - 2 * sh.radius) * rng();
+    sheet.addItem(t, 0, Math.min(Math.max(x, x0 - e[0]), x1 - e[2]), Math.min(Math.max(y, -e[1]), prob.W - e[3]), s);
+  }
+  const movable = new Uint8Array(sheet.items.length);
+  for (let i = 0; i < sheet.items.length; i++) {
+    const a = sheet.items[i].aabb;
+    if (i >= count || (a[2] >= x0 && a[0] <= x1)) movable[i] = 1;
+  }
+  const ok = separate(sheet, rng, prm, deadline, { movable, region: [x0, x1] });
+  if (ok && sheet.countViolations() === 0) return { ok: true, mode: mode + '-gls' };
+  sheet.restore(snap);
+  return { ok: false, mode };
 }
 
 // ===== core/baseline.js =====
@@ -1929,9 +2112,129 @@ function gbdtTrain(X, y, { trees = 80, lr = 0.1, maxDepth = 3, minLeaf = 10, lam
   return model;
 }
 
+// ---------- Contextual bandit (LinUCB) ----------
+// shared = true: một mô hình θ dùng chung cho mọi cánh tay (cánh tay khác nhau qua vector ngữ cảnh), học tổng quát giữa các k.
+// shared = false: mỗi cánh tay một θ riêng (disjoint LinUCB, Li et al. 2010).
+function solveSym(A, b) {
+  // giải A·x = b (A đối xứng xác định dương, d nhỏ) bằng khử Gauss
+  const d = b.length;
+  const M = A.map((row, i) => [...row, b[i]]);
+  for (let c = 0; c < d; c++) {
+    let p = c;
+    for (let r = c + 1; r < d; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    const v = M[c][c] || 1e-12;
+    for (let k = c; k <= d; k++) M[c][k] /= v;
+    for (let r = 0; r < d; r++) {
+      if (r === c || !M[r][c]) continue;
+      const f = M[r][c];
+      for (let k = c; k <= d; k++) M[r][k] -= f * M[c][k];
+    }
+  }
+  return M.map((row) => row[d]);
+}
+
+class LinUCB {
+  constructor(nArms, d, { alpha = 0.8, lambda = 1, shared = false, prior = null } = {}) {
+    this.nArms = nArms;
+    this.d = d;
+    this.alpha = alpha;
+    this.shared = shared;
+    const m = shared ? 1 : nArms;
+    this.A = Array.from({ length: m }, () => Array.from({ length: d }, (_, i) => Array.from({ length: d }, (_, j) => (i === j ? lambda : 0))));
+    this.b = Array.from({ length: m }, () => new Array(d).fill(0));
+    if (prior && prior.A?.length === m && prior.A[0]?.length === d) {
+      for (let a = 0; a < m; a++) for (let i = 0; i < d; i++) {
+        this.b[a][i] += prior.b[a][i];
+        for (let j = 0; j < d; j++) this.A[a][i][j] += prior.A[a][i][j];
+      }
+    }
+    this.pulls = new Array(nArms).fill(0);
+    this.hasPrior = !!prior;
+  }
+  score(a, x) {
+    const m = this.shared ? 0 : a;
+    const theta = solveSym(this.A[m], this.b[m]);
+    const Ainvx = solveSym(this.A[m], x);
+    let mu = 0, v = 0;
+    for (let i = 0; i < this.d; i++) { mu += theta[i] * x[i]; v += x[i] * Ainvx[i]; }
+    return mu + this.alpha * Math.sqrt(Math.max(v, 0));
+  }
+  // xs: mảng ngữ cảnh (một vector cho mỗi cánh tay) hoặc một vector dùng chung.
+  pick(xs, allowed = null) {
+    // thử mỗi cánh tay ít nhất một lần (trừ khi đã có prior học từ trước)
+    if (!this.hasPrior) for (let a = 0; a < this.nArms; a++) if (!this.pulls[a] && (!allowed || allowed[a])) return a;
+    let best = -1, bv = -Infinity;
+    for (let a = 0; a < this.nArms; a++) {
+      if (allowed && !allowed[a]) continue;
+      const x = Array.isArray(xs[0]) ? xs[a] : xs;
+      const s = this.score(a, x);
+      if (s > bv) { bv = s; best = a; }
+    }
+    return best;
+  }
+  update(a, x, r) {
+    const m = this.shared ? 0 : a;
+    const A = this.A[m], b = this.b[m];
+    for (let i = 0; i < this.d; i++) {
+      b[i] += r * x[i];
+      for (let j = 0; j < this.d; j++) A[i][j] += x[i] * x[j];
+    }
+    this.pulls[a]++;
+  }
+}
+
+// Gộp nhật ký (ngữ cảnh, cánh tay, phần thưởng) từ nhiều lần chạy thành prior cho LinUCB (disjoint), có hệ số giảm.
+function linucbPrior(logs, nArms, d, weight = 0.25) {
+  const A = Array.from({ length: nArms }, () => Array.from({ length: d }, () => new Array(d).fill(0)));
+  const b = Array.from({ length: nArms }, () => new Array(d).fill(0));
+  for (const { x, a, r } of logs) {
+    if (a < 0 || a >= nArms || x.length !== d) continue;
+    for (let i = 0; i < d; i++) {
+      b[a][i] += weight * r * x[i];
+      for (let j = 0; j < d; j++) A[a][i][j] += weight * x[i] * x[j];
+    }
+  }
+  return { A, b };
+}
+
+// ---------- T1 theo từng mẫu: chọn cấu hình bằng kNN trên đặc trưng tĩnh ----------
+const SELECT_FEATURES = ['nMax', 'setFrac', 'piecesPerSet', 'types', 'hullFill', 'rectFill', 'meanVerts', 'smallShare'];
+
+function selectorVector(stat) {
+  return SELECT_FEATURES.map((k) => {
+    const v = stat[k] ?? 0;
+    return k === 'nMax' || k === 'piecesPerSet' || k === 'meanVerts' ? Math.log(1 + v) : v;
+  });
+}
+
+// selector = { mean, std, k, points: [[...]], scores: [[điểm từng cấu hình]], configs: [{name, params}] }
+function selectConfig(selector, stat) {
+  const x = selectorVector(stat).map((v, i) => (v - selector.mean[i]) / (selector.std[i] || 1));
+  const d = selector.points.map((p, idx) => {
+    let s = 0;
+    for (let i = 0; i < x.length; i++) s += (x[i] - p[i]) ** 2;
+    return [s, idx];
+  }).sort((a, b) => a[0] - b[0]);
+  const k = Math.min(selector.k ?? 7, d.length);
+  const nC = selector.configs.length;
+  const acc = new Array(nC).fill(0);
+  let wsum = 0;
+  for (let i = 0; i < k; i++) {
+    const w = 1 / (1 + Math.sqrt(d[i][0]));
+    wsum += w;
+    const sc = selector.scores[d[i][1]];
+    for (let c = 0; c < nC; c++) acc[c] += w * sc[c];
+  }
+  let best = selector.fallback ?? 0;
+  for (let c = 0; c < nC; c++) if (acc[c] > acc[best] + 1e-12) best = c;
+  return { index: best, name: selector.configs[best].name, params: selector.configs[best].params, scores: acc.map((v) => v / wsum) };
+}
+
 // ===== core/solver.js =====
 // Pipeline giải: 'baseline' (Phương án 0) · 'full' (GLS toàn tấm, Phương án 6) · 'bkr' (Block–Knapsack–Refine, Phương án 8).
 // Anytime: luôn giữ nghiệm hợp lệ tốt nhất; onEvent(ev) để trực quan hoá / ghi log thí nghiệm.
+
 
 
 
@@ -1949,14 +2252,20 @@ const DEFAULT_PARAMS = {
   maxK: 8,                // số bộ tối đa trong một khối
   maxBlockPieces: 250,    // giới hạn số mảnh / khối
   blockFrac: 0.55,        // tỉ lệ thời gian cho thư viện khối
-  controller: 'rule',     // 'rule' | 'bandit'
+  controller: 'rule',     // 'rule' | 'bandit' (UCB1) | 'linucb' (contextual bandit)
   banditC: 0.6,
+  linAlpha: 0.5,          // hệ số khám phá LinUCB
   slice: 'auto',          // giây mỗi lượt cấp thời gian cho một khối ('auto' ≈ 6 lượt / khối)
   dock: true,
   dockRotate: true,
   refine: true,
   refineWindow: 900,
   refineSlice: 6,         // giây tối đa mỗi lần thử n+1
+  refineMode: 'v1',       // 'v1': chỉ cửa sổ cuối tấm · 'v2': tối ưu biên + nối khối + Destroy & Repair do LinUCB chọn
+  opSlice: 3,             // v2: giây tối đa cho một thao tác
+  opAlpha: 0.4,           // v2: hệ số khám phá LinUCB chọn thao tác
+  opPrior: null,          // v2: prior LinUCB học offline (JSON {A, b})
+  selector: null,         // T1 theo từng mẫu: mô hình kNN chọn cấu hình (JSON)
   utilStop: 0.95,         // dừng khi tỉ lệ sử dụng cần cho n+1 vượt ngưỡng
   stallSec: 1e9,          // dừng khi không cải thiện sau X giây (mặc định tắt)
   blockStallSec: 1e9,     // kết thúc sớm thư viện khối khi ước lượng knapsack không tăng sau X giây
@@ -2017,16 +2326,27 @@ function runBlockJob(problemJson, job, onProgress = null) {
  * Luôn trả về Promise.
  */
 async function solve(problemJson, userParams = {}, onEvent = () => {}, env = {}) {
-  const P = resolveParams(userParams);
+  let P = resolveParams(userParams);
   const t0 = now();
   const T = P.timeLimit * 1000;
   const deadline = t0 + T * P.safety;
   const rng = makeRng(P.seed);
-  const prob = prepFor(problemJson, P);
+  let prob = prepFor(problemJson, P);
   const stat = staticFeatures(prob);
+  let selected = null;
+  if (P.selector && P.algo === 'bkr') {
+    // T1 theo từng mẫu: kNN trên đặc trưng tĩnh chọn cấu hình, chỉ ghi đè tham số tìm kiếm (không đổi thời gian, seed, luồng).
+    selected = selectConfig(P.selector, stat);
+    const keep = { timeLimit: P.timeLimit, seed: P.seed, threads: P.threads, algo: P.algo, emitLayouts: P.emitLayouts, safety: P.safety };
+    const cp = selected.params || {};
+    const merged = { ...userParams, ...cp, ...keep, selector: null, search: { ...(userParams.search || {}), ...(cp.search || {}) } };
+    const geomChanged = (merged.simplify ?? 0) !== (P.simplify ?? 0);
+    P = resolveParams(merged);
+    if (geomChanged) prob = prepFor(problemJson, P);
+  }
   const res = {
     algo: P.algo, n: 0, nMax: prob.nMax, nMaxArea: prob.nMaxArea, items: [], timeToBest: 0, timeline: [],
-    stats: { prepMs: now() - t0 }, decisions: [], stopReason: 'time',
+    stats: { prepMs: now() - t0, selected: selected ? selected.name : undefined }, decisions: [], stopReason: 'time',
   };
   let sheet = null;
   let packers = [];
@@ -2076,11 +2396,14 @@ async function solve(problemJson, userParams = {}, onEvent = () => {}, env = {})
   // ---------------- BKR ----------------
   const K = Math.max(1, Math.min(P.maxK, prob.nMax, Math.floor(P.maxBlockPieces / prob.piecesPerSet) || 1));
   blockInfo = () => packers.map(({ k, sp }) => ({ k, length: sp.bestLength, util: (k * prob.setArea) / (sp.bestLength * prob.W), attempts: sp.attempts, successes: sp.successes, timeSpent: sp.timeSpent }));
+  let lastKs = { n: 0, sequence: [] }, lastVars = [];
   const estimate = () => {
     const vars = packers.filter((p) => p.sp.bestLength <= prob.L).map(({ k, sp }) => ({ k, len: sp.bestLength }));
     if (!vars.length) return 0;
     const gain = vars.map(() => new Float64Array(vars.length));
-    return knapsack(vars, gain, prob.L, prob.searchGap, prob.nMax).n;
+    lastVars = vars;
+    lastKs = knapsack(vars, gain, prob.L, prob.searchGap, prob.nMax);
+    return lastKs.n;
   };
   const tBlockEnd = t0 + T * P.blockFrac;
 
@@ -2109,12 +2432,22 @@ async function solve(problemJson, userParams = {}, onEvent = () => {}, env = {})
     stage('blocks-init', { blocks: blockInfo(), estimate: estimate() });
     // Chia thời gian cho các khối: quy tắc (tỉ lệ theo k) hoặc bandit UCB1 (T2).
     const bandit = new UCB1(packers.map((p) => p.k), P.banditC);
+    // T2 contextual: một mô hình tuyến tính dùng chung cho mọi khối; ngữ cảnh mô tả trạng thái từng khối.
+    const lin = new LinUCB(packers.length, 6, { alpha: P.linAlpha, shared: true });
+    const lastR = new Float64Array(packers.length);
+    const armCtx = () => {
+      estimate();
+      const inSeq = new Set(lastKs.sequence.map((i) => lastVars[i]?.k));
+      const el = Math.max(1e-3, (now() - t0) / 1000);
+      return packers.map((p, i) => [1, p.k / K, Math.min(1, (p.k * prob.setArea) / (p.sp.bestLength * prob.W)), lastR[i], p.sp.timeSpent / el, inSeq.has(p.k) ? 1 : 0]);
+    };
     let lastEmit = now();
     let lastEst = estimate(), lastEstChange = now();
     const sliceSec = P.slice === 'auto' ? Math.min(2, Math.max(0.15, (T * P.blockFrac) / 1000 / (Math.max(1, packers.length) * 6))) : P.slice;
     while (now() < tBlockEnd && packers.length) {
-      let a;
+      let a, ctx = null;
       if (P.controller === 'bandit') a = bandit.pick();
+      else if (P.controller === 'linucb') { ctx = armCtx(); a = lin.pick(ctx); }
       else {
         a = 0;
         let bv = Infinity;
@@ -2128,7 +2461,9 @@ async function solve(problemJson, userParams = {}, onEvent = () => {}, env = {})
       const dt = (now() - ts) / 1000;
       p.sp.timeSpent += dt;
       // phần thưởng: % chiều dài giảm / giây (khối nào còn co được thì được ưu tiên)
-      bandit.update(a, Math.min(1, ((before - p.sp.bestLength) / before) * 100 / Math.max(dt, 1e-3)));
+      const reward = Math.min(1, ((before - p.sp.bestLength) / before) * 100 / Math.max(dt, 1e-3));
+      bandit.update(a, reward);
+      if (ctx) { lin.update(a, ctx[a], reward); lastR[a] = reward; }
       if (now() - lastEmit > 400) {
         lastEmit = now();
         stage('blocks', { blocks: blockInfo(), estimate: estimate(), focus: p.k, layout: P.emitLayouts ? { k: p.k, items: p.sp.best, length: p.sp.bestLength } : undefined });
@@ -2138,7 +2473,7 @@ async function solve(problemJson, userParams = {}, onEvent = () => {}, env = {})
       if (est >= prob.nMax) break;
       if ((now() - lastEstChange) / 1000 > P.blockStallSec) { res.stats.blockStop = 'stall'; break; }
     }
-    res.stats.bandit = P.controller === 'bandit' ? { pulls: Array.from(bandit.n) } : undefined;
+    res.stats.bandit = P.controller === 'bandit' ? { pulls: Array.from(bandit.n) } : P.controller === 'linucb' ? { pulls: lin.pulls.slice(), ks: packers.map((p) => p.k) } : undefined;
   }
   bestBlockUtil = Math.max(0, ...blockInfo().map((b) => b.util));
 
@@ -2172,7 +2507,8 @@ async function solve(problemJson, userParams = {}, onEvent = () => {}, env = {})
     sheet = new Layout(prob, { length: prob.L, cap: prob.L });
     for (const [t, th, x, y, s] of res.items) sheet.addItem(t, th, x, y, s);
   }
-  refineLoop(res.n, P.refineWindow);
+  if (P.refineMode === 'v2') refineLoopV2(res.n, variants, asm.seams || []);
+  else refineLoop(res.n, P.refineWindow);
   return finish();
 
   // ---------------- helpers ----------------
@@ -2213,6 +2549,75 @@ async function solve(problemJson, userParams = {}, onEvent = () => {}, env = {})
         window = Math.min(prob.L, window * 1.5);
       }
       stage('refine', { n, ok: r.ok, mode: r.mode, window, attempts: refineStats.attempts, layout: P.emitLayouts && r.ok ? { items: sheet.snapshot() } : undefined });
+    }
+    if (n >= prob.nMax) res.stopReason = 'nMax';
+  }
+
+  // Refine v2: mỗi lượt LinUCB chọn một thao tác theo ngữ cảnh; nối khối dựng sẵn ngay khi phần dư đủ.
+  function refineLoopV2(n0, variants, seams0) {
+    const OPS = ['shrink', 'tail', 'dr-tail', 'win', 'dr-win'];
+    const ops = { counts: {}, success: {}, log: [] };
+    for (const o of OPS) { ops.counts[o] = 0; ops.success[o] = 0; }
+    res.stats.ops = ops;
+    let n = n0;
+    const meanR = prob.shapes.reduce((s, sh) => s + sh.radius * sh.quantity, 0) / prob.piecesPerSet;
+    const halfWin = Math.min(320, Math.max(100, 2.5 * meanR));
+    const dens = Math.max(0.5, bestBlockUtil || 0.75);
+    const setLen = prob.setArea / (prob.W * dens);
+    const win = Math.min(prob.L, Math.max(4 * halfWin, 3 * setLen));
+    const lin = new LinUCB(OPS.length, 5, { alpha: P.opAlpha, prior: P.opPrior });
+    let seams = seams0.slice();
+    let fails = 0;
+    const tryAppend = () => {
+      const k = appendBlock(sheet, prob, variants, n, prob.nMax - n);
+      if (k > 0) {
+        n += k;
+        lastImprove = now();
+        record(n, sheet.snapshot(), 'append');
+        refineStats.successes++;
+        return true;
+      }
+      return false;
+    };
+    tryAppend();
+    while (P.refine && now() < deadline && n < prob.nMax) {
+      const tNow = now();
+      const utilNext = ((n + 1) * prob.setArea) / (prob.L * prob.W);
+      if (utilNext > P.utilStop) { res.stopReason = 'util'; break; }
+      if ((tNow - lastImprove) / 1000 > P.stallSec) { res.stopReason = 'stall'; break; }
+      const used = sheet.usedLength();
+      const sw = sparseWindow(sheet, win, rng);
+      const ctx = [1, Math.min(2, (prob.L - used) / setLen), Math.max(-0.2, Math.min(0.3, utilNext - bestBlockUtil)) * 5, fails / (fails + 5), sw ? sw.dens : 1];
+      const allowed = OPS.map((o) => !(o.endsWith('win') && !sw));
+      const a = lin.pick(ctx, allowed);
+      const op = OPS[a];
+      const sliceEnd = Math.min(deadline, now() + P.opSlice * 1000);
+      let reward = 0, ok = false;
+      refineStats.attempts++;
+      ops.counts[op]++;
+      if (op === 'shrink') {
+        const gained = shrinkPass(sheet, rng, P.search, sliceEnd, { seams, halfWin });
+        reward = Math.min(1, gained / Math.max(1, setLen * 0.25));
+        if (gained > 0) { ops.success[op]++; seams = seams.map((x) => x); }
+        if (tryAppend()) { reward = 1; ok = true; }
+      } else {
+        const tail = op === 'tail' || op === 'dr-tail';
+        const x0 = tail ? Math.max(0, used - win) : sw.x0;
+        const x1 = tail ? prob.L : sw.x1;
+        const r = addSetWindow(sheet, prob, n + 1, rng, P.search, sliceEnd, { x0, x1, types: order, destroy: op.startsWith('dr') });
+        if (r.ok) {
+          ok = true; reward = 1; n++;
+          ops.success[op]++;
+          lastImprove = now();
+          record(n, sheet.snapshot(), 'refine-' + op);
+          refineStats.successes++;
+          tryAppend();
+        }
+      }
+      if (ok) fails = 0; else { fails++; refineStats.fails++; }
+      lin.update(a, ctx, reward);
+      ops.log.push({ x: ctx, a, r: reward });
+      stage('refine', { n, ok, mode: op, window: win, attempts: refineStats.attempts, layout: P.emitLayouts && ok ? { items: sheet.snapshot() } : undefined });
     }
     if (n >= prob.nMax) res.stopReason = 'nMax';
   }

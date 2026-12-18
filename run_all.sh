@@ -3,6 +3,7 @@
 #   ./run_all.sh            # quick: ~15–20 phút trên máy 12 luồng, ngân sách 15–30 s/file
 #   ./run_all.sh full       # gần điều kiện thi: 120 s/file, nhiều file hơn (nhiều giờ)
 #   ./run_all.sh quick 2    # chỉ chạy phase 2
+#   P4FULL=1 ./run_all.sh   # phase 0–3 nhanh, phase 4 đầy đủ ở 120 s (≈ 5 giờ)
 # Biến môi trường THREADS=8 để giới hạn số luồng.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -37,7 +38,7 @@ if [[ "$ONLY" == "all" || "$ONLY" == "2" ]]; then
   run phase2_pipeline/e3_config_sweep.mjs $E3
   run phase2_pipeline/e4_time_to_final.mjs $E4
   run phase2_pipeline/e5_simplify.mjs $E5
-  run phase2_pipeline/benchmark.mjs $BENCH
+  # benchmark: chạy ở phase 4 trên đủ 1.000 file (BKR v1 và v2, 120 s), so cùng baseline 1.000 file
 fi
 if [[ "$ONLY" == "all" || "$ONLY" == "3" ]]; then
   node phase3_ai_controller/gen_ood.mjs
@@ -46,6 +47,10 @@ if [[ "$ONLY" == "all" || "$ONLY" == "3" ]]; then
   run phase3_ai_controller/t3_collect.mjs $T3C
   node phase3_ai_controller/t3_train.mjs
   run phase3_ai_controller/e6_ablation.mjs $E6
+fi
+if [[ "$ONLY" == "all" || "$ONLY" == "4" ]]; then
+  # Phase 4 luôn đánh giá ở 120 s khi chạy full; quick chỉ chạy thử vài phút
+  if [[ "$MODE" == "full" || -n "${P4FULL:-}" ]]; then ./phase4_bkr_v2/run_phase4.sh; else QUICK=1 ./phase4_bkr_v2/run_phase4.sh; fi
 fi
 node web/build.mjs
 echo; echo "Xong. Báo cáo: results/*/*.md · Giao diện: web/nesting_lab.html"

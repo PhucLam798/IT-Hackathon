@@ -8,6 +8,20 @@ Chương trình xếp **càng nhiều bộ rập càng tốt** lên một tấm 
 >
 > Hoặc chạy trên máy: mở file [`web/nesting_lab.html`](web/nesting_lab.html) bằng trình duyệt. Trang chạy hoàn toàn offline.
 
+## Kết quả chính
+
+Trên đủ **1.000 file** của ban tổ chức, giới hạn 120 giây, một luồng mỗi file, cùng tập cho cả hai phương án:
+
+| | Đối chứng (hộp bao) | BKR |
+|---|---|---|
+| Tổng số bộ xếp được | 14.952 | **18.177** (+21,6%) |
+| Tỉ lệ sử dụng vải, trung vị | 64,5% | **78,6%** |
+| Hợp lệ theo checker độc lập | 1.000/1.000 | 1.000/1.000 |
+
+![Đối chứng và BKR trên 1.000 file](visualize_results/figures/phase2_benchmark.png)
+
+Chi tiết từng phase xem mục 5; số liệu thô nằm trong `results/`, hình trong `visualize_results/figures/`.
+
 ## Mục lục
 
 1. [Bài toán là gì?](#1-bài-toán-là-gì)
@@ -182,11 +196,19 @@ flowchart LR
 
 ## 5. Từng phase: làm gì, làm thế nào, kết quả ra sao
 
-Dự án chia thành 4 phase, mỗi phase là một thư mục trả lời một nhóm câu hỏi. Số liệu dưới đây là kết quả **cấu hình nhanh** (15–30 giây mỗi file, 1 luồng mỗi lần chạy). Báo cáo đầy đủ nằm trong `results/phase*/`.
+Dự án chia thành 5 phase (0–4), mỗi phase là một thư mục trả lời một nhóm câu hỏi. Phase 0–3 chạy **cấu hình nhanh** (15–30 giây mỗi file, 1 luồng mỗi lần chạy). Phase 4 chạy ở **ngân sách thi đấu 120 giây** trên đủ 1.000 file, cùng tập cho đối chứng và BKR. Báo cáo đầy đủ nằm trong `results/phase*/`, hình vẽ nằm trong `visualize_results/figures/`.
+
+| Phase | Câu hỏi | Kết quả then chốt |
+|---|---|---|
+| 0 | Bài toán lớn cỡ nào? | Trung vị 411 mảnh/tấm, 72% lấp hộp bao → phải chia khối |
+| 1 | Checker và baseline ra sao, BKR có hơn GLS toàn tấm? | Checker 15/15; baseline 64,5%; BKR ≥ GLS (91 so với 85 ở nhóm lớn) |
+| 2 | Từng chi tiết pipeline có đáng không? | Giữ ghép khít, K = 2, rút gọn 18 đỉnh; dừng sớm theo quy tắc còn dừng nhầm |
+| 3 | Từng tầng AI có đáng giữ không? | T1 139/133, T2 111/106; T3 chưa có nhãn dương |
+| 4 | BKR chỉnh lại có tốt hơn đối chứng ở ngân sách 120 s, trên đủ 1.000 file? | 1.000 file: đối chứng 14.952 bộ, **BKR 18.177 bộ (+21,6%)**, 1.000/1.000 hợp lệ |
 
 ```mermaid
 flowchart LR
-    P0["<b>Phase 0</b><br/>Hiểu dữ liệu"] --> P1["<b>Phase 1</b><br/>Nền tảng + E1<br/>chốt kiến trúc"] --> P2["<b>Phase 2</b><br/>Pipeline<br/>E2–E5, benchmark"] --> P3["<b>Phase 3</b><br/>AI điều phối<br/>T1–T3, E6"]
+    P0["<b>Phase 0</b><br/>Hiểu dữ liệu"] --> P1["<b>Phase 1</b><br/>Nền tảng + E1<br/>chốt kiến trúc"] --> P2["<b>Phase 2</b><br/>Pipeline<br/>E2–E5"] --> P3["<b>Phase 3</b><br/>AI điều phối<br/>T1–T3, E6"] --> P4["<b>Phase 4</b><br/>BKR v2, E7<br/>benchmark 1.000 file"]
 ```
 
 ### Phase 0 · Đo dữ liệu — `phase0_dataset/`
@@ -223,7 +245,7 @@ flowchart LR
 | Quy mô | GLS toàn tấm | **BKR** |
 |---|---|---|
 | ~150 mảnh | 19 | 20 |
-| ~400 mảnh | 36 | 36 |
+| ~400 mảnh | 35 | 36 |
 | ~1.200 mảnh | 85 | **91** |
 
 → BKR thắng ở bài lớn, hòa ở bài nhỏ. **Chốt kiến trúc BKR.**
@@ -234,11 +256,11 @@ flowchart LR
 
 | Thí nghiệm | Đo cái gì | Kết quả | Quyết định |
 |---|---|---|---|
-| **E2** `e2_docking.mjs` | Ghép khít khối và xoay khối 180° tiết kiệm bao nhiêu mm | 1,42 mm mỗi mối (tịnh tiến), 3,53 mm (kèm xoay). Chưa file nào tăng n | Giữ (rẻ, 10–40 ms) nhưng không phải nguồn tăng n chính |
-| **E3** `e3_config_sweep.mjs` | Dùng tối đa K cỡ khối nào? Bao nhiêu % thời gian cho bước 1? | Tốt nhất K = 2, 55% thời gian (Σn 111); K = 8, 35% chỉ được 106 | Ít cỡ khối nhưng xếp kỹ hơn nhiều cỡ khối xếp vội |
-| **E4** `e4_time_to_final.mjs` | Dừng sớm tiết kiệm bao nhiêu thời gian, dừng nhầm bao nhiêu | Giảm 45% thời gian, nhưng dừng nhầm 2/8 lượt (mất 2 bộ) | Cần ngưỡng an toàn hơn (T3 sinh ra để làm việc này) |
-| **E5** `e5_simplify.mjs` | Rút gọn đa giác có làm tăng n không (không chỉ tăng tốc) | Bao trùm ≤ 18 đỉnh: va chạm nhanh gấp 2,2 lần, Σn 105 so với 102 của đa giác gốc | Dùng rút gọn 18 đỉnh |
-| **Benchmark** `benchmark.mjs` | BKR hơn baseline bao nhiêu trên 44 file (20 s/file)? | Σn **791 so với 704 (+87 bộ, +12%)**, đạt 75,7% cận trên, tỉ lệ sử dụng trung vị 72,6%, **44/44 hợp lệ** | — |
+| **E2** `e2_docking.mjs` | Ghép khít khối và xoay khối 180° tiết kiệm bao nhiêu mm | 1,18 mm mỗi mối (tịnh tiến), 3,04 mm (kèm xoay). Chỉ 1/8 file tăng n (160 → 161) | Giữ (rẻ, 10–40 ms) nhưng không phải nguồn tăng n chính |
+| **E3** `e3_config_sweep.mjs` | Dùng tối đa K cỡ khối nào? Bao nhiêu % thời gian cho bước 1? | Tốt nhất K = 2, 55% thời gian (Σn 113); K = 8, 35% chỉ được 107 | Ít cỡ khối nhưng xếp kỹ hơn nhiều cỡ khối xếp vội |
+| **E4** `e4_time_to_final.mjs` | Dừng sớm tiết kiệm bao nhiêu thời gian, dừng nhầm bao nhiêu | Giảm 49,6% thời gian (27,6 → 13,9 s), nhưng dừng nhầm 2/8 lượt (mất 2 bộ) | Cần ngưỡng an toàn hơn (T3 sinh ra để làm việc này) |
+| **E5** `e5_simplify.mjs` | Rút gọn đa giác có làm tăng n không (không chỉ tăng tốc) | Bao trùm ≤ 18 đỉnh: va chạm nhanh gấp 2,3 lần (0,82 → 0,35 µs/cặp), Σn 106 so với 105 của đa giác gốc | Dùng rút gọn 18 đỉnh |
+| **Benchmark** `benchmark.mjs` | Đối chứng và BKR trên cùng tập file | Chạy đủ 1.000 file ở phase 4 | Xem Phase 4 |
 
 ### Phase 3 · Tầng AI điều phối — `phase3_ai_controller/`
 
@@ -254,12 +276,42 @@ flowchart LR
 
 | Tầng | Kết quả | Quyết định |
 |---|---|---|
-| **T1** | Σn 139 so với 131 của tham số mặc định. Bộ tốt nhất: K = 3, 74% thời gian cho khối, rút gọn 18 đỉnh (khớp hướng của E3 và E5) | Giữ |
-| **T2** | Σn 113 so với 107 của quy tắc chia đều; thắng 5 file, thua 0 file | Giữ |
-| **T3** | 86 điểm dữ liệu nhưng **0 nhãn dương** (xem mục 8) | Chưa đánh giá được |
-| **E6** | Validation: 111 → 112 → 112. OOD: 81 → 82 → 83. **0 lỗi khe, 0 lần quá giờ**, kể cả hình tròn và 256 đỉnh | T1, T2 an toàn trên OOD |
+| **T1** | Σn 139 so với 133 của tham số mặc định. Bộ tốt nhất: K = 3, 74% thời gian cho khối, rút gọn 18 đỉnh (khớp hướng của E3 và E5) | Giữ |
+| **T2** | Σn 111 so với 106 của quy tắc chia đều; thắng 5 file, thua 0 file | Giữ |
+| **T3** | 95 điểm dữ liệu nhưng chỉ **2 nhãn dương**, AUC kiểm định 0,67, ngưỡng an toàn không cho dừng sớm lượt nào (xem mục 8) | Chưa bật |
+| **E6** | Validation: 109 → 114 (+T1) → 113 (+T2) → 114 (+T3). OOD: 83 → 83 → 81 → 82. **0 lỗi khe, 0 lần quá giờ**, kể cả hình tròn và 256 đỉnh | T1 giữ; T2 chưa tăng ở E6 (25 s) |
 
 > **Lưu ý về nhiễu:** solver cắt thời gian theo đồng hồ thật nên hai lần chạy cùng seed có thể lệch vài bộ. Chạy lại E6 thì phần tăng của T1 dao động từ +2 đến +7. Chênh lệch 1–3 bộ chưa đủ để kết luận chắc.
+
+### Phase 4 · BKR chỉnh lại và đánh giá ở 120 giây — `phase4_bkr_v2/`
+
+**Câu hỏi:** sau khi chỉnh kiến trúc (tối ưu biên khối, T1 chọn cấu hình theo từng mẫu, T2 contextual bandit, AI-guided Destroy & Repair), BKR hơn phương pháp đối chứng bao nhiêu khi chạy đủ 120 giây trên **cùng một tập 1.000 file**?
+
+**Làm thế nào:** xem [`phase4_bkr_v2/README.md`](phase4_bkr_v2/README.md). `t1_portfolio.mjs` học bộ chọn cấu hình kNN; `benchmark.mjs` chạy BKR trên đủ 1.000 file (120 s, 1 luồng mỗi file); `e7_ablation.mjs` bật từng cải tiến trên 40 file validation + 24 file OOD; `e1_scale.mjs` so GLS toàn tấm với BKR ở 120 s. Toàn bộ là JavaScript.
+
+![Kiến trúc BKR](visualize_results/figures/architecture_v2.png)
+
+**Kết quả (1.000 file, 120 s, cùng tập):**
+
+| | Đối chứng (hộp bao) | BKR |
+|---|---|---|
+| Σ số bộ (cận trên 22.126) | 14.952 (67,6%) | **18.177** (82,2%) |
+| Tỉ lệ sử dụng vải, trung vị | 64,5% | 78,6% |
+| Hợp lệ theo checker | 1.000/1.000 | 1.000/1.000 |
+| Quá 120 s | 0 | 0 |
+
+![Đối chứng và BKR trên 1.000 file](visualize_results/figures/phase2_benchmark.png)
+
+- BKR thắng đối chứng ở **999/1.000** file (hoà 1), tăng 21,6%.
+- **E7** (Σn so với quy tắc): validation +3,0% với T1 theo từng mẫu, nhưng **OOD −3,0%**. T2 contextual và tinh chỉnh mới không tăng thêm đáng kể. Rút ngắn mối ghép thành công 21/44 lượt nhưng chỉ rút vài mm; Destroy & Repair ở cửa sổ thành công 0/210 lượt.
+- **T1 theo từng mẫu** (88 file train, 60 s): kNN Σn 1.515, luôn dùng cấu hình chung tốt nhất 1.518, oracle 1.527 → bộ chọn chưa vượt cấu hình chung.
+- **E1 ở 120 s** (30 file): BKR 94/165/307 bộ so với 85/150/279 của GLS toàn tấm (≈ +10%), thắng 29/30.
+
+![E7](visualize_results/figures/phase4_e7_ablation.png)
+![E1 ở 120 s](visualize_results/figures/phase4_e1_scale.png)
+
+**Quyết định:** phân rã khối là nguồn tăng chính. T1 theo từng mẫu cần cơ chế phát hiện dữ liệu OOD rồi quay về cấu hình chung. Destroy & Repair chưa có tác dụng vì mỗi bộ thêm cần giải phóng ~160 mm chiều dài.
+
 
 ---
 
@@ -299,7 +351,9 @@ Mã thoát là 0 nếu nghiệm hợp lệ, 2 nếu checker phát hiện lỗi.
 ```bash
 ./run_all.sh              # cấu hình quick: ~18 phút trên máy 12 luồng
 ./run_all.sh quick 2      # chỉ chạy phase 2 (đổi số để chọn phase khác)
-./run_all.sh full         # gần điều kiện thi: 120 s/file, 1.000 file. Mất nhiều giờ, nên chạy qua đêm
+./run_all.sh full         # phase 0–3 ở cấu hình đầy đủ. Mất nhiều giờ, nên chạy qua đêm
+P4FULL=1 ./run_all.sh    # thêm phase 4 đủ: 1.000 file × 120 s × 2 bản + E7 + E1 mở rộng, ≈ 8 giờ
+./phase4_bkr_v2/run_phase4.sh   # chỉ chạy phase 4
 THREADS=6 ./run_all.sh    # giới hạn số luồng
 ```
 
@@ -349,11 +403,12 @@ Bốn file mẫu từ `train/` và ba file OOD (hình tròn, 256 đỉnh, 30 lo�
 
 **Hạn chế đã đo được:**
 
-- **Mật độ còn thấp.** Engine viết bằng JavaScript đạt khoảng 72–84% tỉ lệ sử dụng vải ở ngân sách ngắn, và mật độ còn tăng thêm theo thời gian chạy. Số liệu phản ánh engine hiện tại, chưa phải trần của kiến trúc. Hướng cải thiện lớn nhất là viết lại engine bằng Rust/C++.
-- **Bước refine gần như chưa thêm được bộ nào.** Ở ví dụ mục 2, muốn thêm bộ thứ 31 cần ~199 mm vải nhưng chỉ thừa 37 mm. Đề xuất: thay vì nhét bộ mới vào phần thừa, hãy *xếp lại 2–3 khối cuối cùng cùng với một bộ thêm vào*.
-- **T3 chưa huấn luyện được.** Vì refine chưa từng thành công nên không có nhãn "đạt được n+1". Mô hình hiện tại thực chất chỉ học "dừng ngay sau knapsack". `e6_ablation.mjs` tự bỏ qua T3 khi mô hình ở trạng thái này. Cần chạy `./run_all.sh full` (120 s) để có dữ liệu.
+- **Mật độ còn thấp.** Engine viết bằng JavaScript đạt khoảng 72–84% tỉ lệ sử dụng vải ở ngân sách ngắn, và mật độ còn tăng thêm theo thời gian chạy. Số liệu phản ánh engine hiện tại, chưa phải trần của kiến trúc. Hướng cải thiện hiện tại là tối ưu tiếp bản JavaScript (đã quyết định không chuyển sang Rust/C++).
+- **Bước refine gần như chưa thêm được bộ nào**, kể cả tinh chỉnh mới (Destroy & Repair 0/210 lượt ở cửa sổ). Muốn thêm một bộ cần giải phóng khoảng 160 mm chiều dài, trong khi tối ưu biên chỉ rút được vài mm.
+- **Cải tiến ở phase 4 còn nhỏ và chưa ổn định:** T1 theo từng mẫu giảm 3,0% trên OOD (E7), T2 contextual và tinh chỉnh mới không tăng thêm đáng kể.
+- **T3 chưa huấn luyện được.** Chỉ có 2/95 điểm dữ liệu có nhãn "đạt được n+1" nên ngưỡng an toàn không cho dừng sớm; T3 được giữ trong mã nhưng không bật ở BKR v2.
 - **Kết quả dao động.** Xem lưu ý ở Phase 3. Cần nhiều file và nhiều seed hơn trước khi kết luận về chênh lệch nhỏ.
-- **Chưa chạy đủ 1.000 file BKR ở 120 s.** Benchmark hiện là 44 file, 20 s.
+- **Benchmark đủ 1.000 file nhưng chỉ 1 luồng, 1 seed.** Chưa lặp lại nhiều seed, nên các chênh lệch nhỏ (dưới vài %) chưa kiểm chứng.
 
 **Giả định cần xác nhận với ban tổ chức:**
 
@@ -377,7 +432,7 @@ Bốn file mẫu từ `train/` và ba file OOD (hình tròn, 256 đỉnh, 30 lo�
 │   ├── geometry.js, simplify.js     hình học, khoảng cách, rút gọn đa giác
 │   ├── problem.js, layout.js        đọc đề, lưới không gian, phát hiện va chạm
 │   ├── search.js                    xếp tham lam (LBF), gỡ chồng lấn (GLS)
-│   ├── blocks.js                    ghép khít, knapsack, lắp tấm, refine
+│   ├── blocks.js, improve.js        ghép khít, knapsack, lắp tấm, refine; tối ưu biên, Destroy & Repair
 │   ├── solver.js, controller.js     pipeline BKR, bandit T2, mô hình dừng T3
 │   └── baseline.js, io.js, checker.js   nghiệm sàn, xuất file, kiểm tra độc lập
 ├── common/                      chạy song song, chọn file, ghi báo cáo
@@ -385,6 +440,8 @@ Bốn file mẫu từ `train/` và ba file OOD (hình tròn, 256 đỉnh, 30 lo�
 ├── phase1_foundation/           Phase 1: checker, baseline, E1
 ├── phase2_pipeline/             Phase 2: E2–E5, benchmark
 ├── phase3_ai_controller/        Phase 3: OOD, T1–T3, E6
+├── phase4_bkr_v2/               Phase 4: BKR chỉnh lại, benchmark 1.000 file, E7, E1 mở rộng
+├── visualize_results/           vẽ hình từ results/ (matplotlib), hình ở figures/
 ├── web/                         trang trực quan (template.html → nesting_lab.html)
 ├── results/                     báo cáo .md/.json/.csv do các script sinh ra
 ├── docs/images/                 hình minh hoạ trong README này

@@ -13,18 +13,18 @@
 
 | Đa giác | µs/cặp |
 |---|---|
-| Gốc | 0.98 |
-| Bao trùm ≤32 đỉnh | 0.6 |
-| Bao trùm ≤24 đỉnh | 0.52 |
-| Bao trùm ≤18 đỉnh | 0.45 |
-| Bao trùm ≤14 đỉnh | 0.4 |
+| Gốc | 0.82 |
+| Bao trùm ≤32 đỉnh | 0.49 |
+| Bao trùm ≤24 đỉnh | 0.41 |
+| Bao trùm ≤18 đỉnh | 0.35 |
+| Bao trùm ≤14 đỉnh | 0.33 |
 
 ## C. Ảnh hưởng tới tổng n (6 file validation, 20 s)
 
 | Cấu hình | Σ n | Sử dụng TB (%) | Hợp lệ (checker trên đa giác GỐC) |
 |---|---|---|---|
-| goc | 102 | 71.98 | 6/6 |
-| bao_24 | 104 | 73.34 | 6/6 |
-| bao_18 | 105 | 73.92 | 6/6 |
+| goc | 105 | 74.18 | 6/6 |
+| bao_24 | 106 | 74.58 | 6/6 |
+| bao_18 | 106 | 74.58 | 6/6 |
 
 Kết luận cần đọc theo tổng n, không chỉ tốc độ va chạm (đúng nguyên tắc E5).

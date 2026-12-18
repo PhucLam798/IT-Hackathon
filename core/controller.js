@@ -112,3 +112,122 @@ export function gbdtTrain(X, y, { trees = 80, lr = 0.1, maxDepth = 3, minLeaf = 
   }
   return model;
 }
+
+// ---------- Contextual bandit (LinUCB) ----------
+// shared = true: một mô hình θ dùng chung cho mọi cánh tay (cánh tay khác nhau qua vector ngữ cảnh), học tổng quát giữa các k.
+// shared = false: mỗi cánh tay một θ riêng (disjoint LinUCB, Li et al. 2010).
+function solveSym(A, b) {
+  // giải A·x = b (A đối xứng xác định dương, d nhỏ) bằng khử Gauss
+  const d = b.length;
+  const M = A.map((row, i) => [...row, b[i]]);
+  for (let c = 0; c < d; c++) {
+    let p = c;
+    for (let r = c + 1; r < d; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    const v = M[c][c] || 1e-12;
+    for (let k = c; k <= d; k++) M[c][k] /= v;
+    for (let r = 0; r < d; r++) {
+      if (r === c || !M[r][c]) continue;
+      const f = M[r][c];
+      for (let k = c; k <= d; k++) M[r][k] -= f * M[c][k];
+    }
+  }
+  return M.map((row) => row[d]);
+}
+
+export class LinUCB {
+  constructor(nArms, d, { alpha = 0.8, lambda = 1, shared = false, prior = null } = {}) {
+    this.nArms = nArms;
+    this.d = d;
+    this.alpha = alpha;
+    this.shared = shared;
+    const m = shared ? 1 : nArms;
+    this.A = Array.from({ length: m }, () => Array.from({ length: d }, (_, i) => Array.from({ length: d }, (_, j) => (i === j ? lambda : 0))));
+    this.b = Array.from({ length: m }, () => new Array(d).fill(0));
+    if (prior && prior.A?.length === m && prior.A[0]?.length === d) {
+      for (let a = 0; a < m; a++) for (let i = 0; i < d; i++) {
+        this.b[a][i] += prior.b[a][i];
+        for (let j = 0; j < d; j++) this.A[a][i][j] += prior.A[a][i][j];
+      }
+    }
+    this.pulls = new Array(nArms).fill(0);
+    this.hasPrior = !!prior;
+  }
+  score(a, x) {
+    const m = this.shared ? 0 : a;
+    const theta = solveSym(this.A[m], this.b[m]);
+    const Ainvx = solveSym(this.A[m], x);
+    let mu = 0, v = 0;
+    for (let i = 0; i < this.d; i++) { mu += theta[i] * x[i]; v += x[i] * Ainvx[i]; }
+    return mu + this.alpha * Math.sqrt(Math.max(v, 0));
+  }
+  // xs: mảng ngữ cảnh (một vector cho mỗi cánh tay) hoặc một vector dùng chung.
+  pick(xs, allowed = null) {
+    // thử mỗi cánh tay ít nhất một lần (trừ khi đã có prior học từ trước)
+    if (!this.hasPrior) for (let a = 0; a < this.nArms; a++) if (!this.pulls[a] && (!allowed || allowed[a])) return a;
+    let best = -1, bv = -Infinity;
+    for (let a = 0; a < this.nArms; a++) {
+      if (allowed && !allowed[a]) continue;
+      const x = Array.isArray(xs[0]) ? xs[a] : xs;
+      const s = this.score(a, x);
+      if (s > bv) { bv = s; best = a; }
+    }
+    return best;
+  }
+  update(a, x, r) {
+    const m = this.shared ? 0 : a;
+    const A = this.A[m], b = this.b[m];
+    for (let i = 0; i < this.d; i++) {
+      b[i] += r * x[i];
+      for (let j = 0; j < this.d; j++) A[i][j] += x[i] * x[j];
+    }
+    this.pulls[a]++;
+  }
+}
+
+// Gộp nhật ký (ngữ cảnh, cánh tay, phần thưởng) từ nhiều lần chạy thành prior cho LinUCB (disjoint), có hệ số giảm.
+export function linucbPrior(logs, nArms, d, weight = 0.25) {
+  const A = Array.from({ length: nArms }, () => Array.from({ length: d }, () => new Array(d).fill(0)));
+  const b = Array.from({ length: nArms }, () => new Array(d).fill(0));
+  for (const { x, a, r } of logs) {
+    if (a < 0 || a >= nArms || x.length !== d) continue;
+    for (let i = 0; i < d; i++) {
+      b[a][i] += weight * r * x[i];
+      for (let j = 0; j < d; j++) A[a][i][j] += weight * x[i] * x[j];
+    }
+  }
+  return { A, b };
+}
+
+// ---------- T1 theo từng mẫu: chọn cấu hình bằng kNN trên đặc trưng tĩnh ----------
+export const SELECT_FEATURES = ['nMax', 'setFrac', 'piecesPerSet', 'types', 'hullFill', 'rectFill', 'meanVerts', 'smallShare'];
+
+export function selectorVector(stat) {
+  return SELECT_FEATURES.map((k) => {
+    const v = stat[k] ?? 0;
+    return k === 'nMax' || k === 'piecesPerSet' || k === 'meanVerts' ? Math.log(1 + v) : v;
+  });
+}
+
+// selector = { mean, std, k, points: [[...]], scores: [[điểm từng cấu hình]], configs: [{name, params}] }
+export function selectConfig(selector, stat) {
+  const x = selectorVector(stat).map((v, i) => (v - selector.mean[i]) / (selector.std[i] || 1));
+  const d = selector.points.map((p, idx) => {
+    let s = 0;
+    for (let i = 0; i < x.length; i++) s += (x[i] - p[i]) ** 2;
+    return [s, idx];
+  }).sort((a, b) => a[0] - b[0]);
+  const k = Math.min(selector.k ?? 7, d.length);
+  const nC = selector.configs.length;
+  const acc = new Array(nC).fill(0);
+  let wsum = 0;
+  for (let i = 0; i < k; i++) {
+    const w = 1 / (1 + Math.sqrt(d[i][0]));
+    wsum += w;
+    const sc = selector.scores[d[i][1]];
+    for (let c = 0; c < nC; c++) acc[c] += w * sc[c];
+  }
+  let best = selector.fallback ?? 0;
+  for (let c = 0; c < nC; c++) if (acc[c] > acc[best] + 1e-12) best = c;
+  return { index: best, name: selector.configs[best].name, params: selector.configs[best].params, scores: acc.map((v) => v / wsum) };
+}

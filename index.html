@@ -3,17 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nesting Lab — IT Hackathon 2026</title>
-<meta http-equiv="refresh" content="0; url=web/nesting_lab.html">
-<link rel="canonical" href="web/nesting_lab.html">
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:15vh auto;padding:0 20px;color:#191919}a{color:#257de0}</style>
+<title>Xếp rập cắt vải 2D — IT Hackathon 2026</title>
+<meta name="description" content="Block-Knapsack-Refine (BKR): xếp rập cắt vải 2D, kết quả trên 1.000 file ở 120 giây và trang chạy thử Nesting Lab.">
+<style>
+:root{--ink:#191919;--mute:#5b6770;--line:#e3e8ea;--blue:#27b5d1;--dark:#0d5a74}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:920px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+h2{font-size:20px;margin:44px 0 12px}
+p{margin:0 0 12px}
+.lead{color:var(--mute);font-size:17px}
+a{color:#1a6fb5}
+.cta{display:inline-block;margin:16px 12px 0 0;padding:10px 18px;border-radius:6px;background:var(--dark);color:#fff;text-decoration:none}
+.cta.alt{background:#fff;color:var(--dark);border:1px solid var(--dark)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.kpi div{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.kpi b{display:block;font-size:26px;color:var(--dark)}
+.kpi span{color:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f4f8f9}
+td.n,th.n{text-align:right}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:8px 0}
+figcaption{color:var(--mute);font-size:14px;margin-bottom:16px}
+ul{padding-left:20px}
+footer{margin-top:48px;color:var(--mute);font-size:14px}
+</style>
 </head>
 <body>
-<h1>Nesting Lab — IT Hackathon 2026</h1>
-<p>Đang chuyển tới trang chạy thử… Nếu trình duyệt không tự chuyển, bấm vào đây:
-<a href="web/nesting_lab.html">web/nesting_lab.html</a></p>
-<p>Tài liệu: <a href="thuyet_minh_de_tai.html">Thuyết minh đề tài</a> ·
-<a href="tong_quan_it_hackathon_2026_v3.html">Tổng quan và kiến trúc</a></p>
-<script>location.replace('web/nesting_lab.html' + location.search + location.hash);</script>
+<main>
+<h1>Xếp rập cắt vải 2D bằng Block–Knapsack–Refine</h1>
+<p class="lead">IT Hackathon 2026. Xếp càng nhiều bộ rập hoàn chỉnh càng tốt lên tấm vải 6000 × 1500 mm, khe cắt ≥ 1 mm, trong 120 giây. Mã nguồn thuần JavaScript, không cần cài thêm thư viện.</p>
+<a class="cta" href="web/nesting_lab.html">Chạy thử Nesting Lab</a>
+<a class="cta alt" href="https://github.com/PhucLam798/IT-Hackathon">Mã nguồn và README</a>
+
+<h2>Kết quả trên 1.000 file, 120 giây</h2>
+<div class="kpi">
+  <div><b>18.177</b><span>bộ xếp được (đối chứng: 14.952)</span></div>
+  <div><b>+21,6%</b><span>so với phương pháp hộp bao</span></div>
+  <div><b>78,6%</b><span>tỉ lệ sử dụng vải, trung vị (đối chứng 64,5%)</span></div>
+  <div><b>1.000 / 1.000</b><span>sơ đồ hợp lệ, 0 lần quá giờ</span></div>
+</div>
+<table>
+<tr><th></th><th class="n">Đối chứng</th><th class="n">BKR</th></tr>
+<tr><td>Tổng số bộ (cận trên theo diện tích: 22.126)</td><td class="n">14.952 (67,6%)</td><td class="n">18.177 (82,2%)</td></tr>
+<tr><td>Tỉ lệ sử dụng vải, trung vị / P90</td><td class="n">64,5% / 69,2%</td><td class="n">78,6% / 82,2%</td></tr>
+<tr><td>Khoảng cách tới cận trên, trung vị</td><td class="n">7 bộ</td><td class="n">4 bộ</td></tr>
+<tr><td>Hợp lệ theo bộ kiểm tra độc lập</td><td class="n">1.000/1.000</td><td class="n">1.000/1.000</td></tr>
+</table>
+<p>Đối chứng là cách xếp đơn giản: bọc mỗi chi tiết trong hình chữ nhật bao rồi xếp theo hàng. BKR thắng đối chứng ở 999/1.000 file (hòa 1 file). Cả hai chạy một luồng cho mỗi file.</p>
+<figure><img src="visualize_results/figures/phase2_benchmark.png" alt="Đối chứng và BKR trên 1.000 file"><figcaption>Tổng số bộ, số bộ từng file và phân bố tỉ lệ sử dụng vải.</figcaption></figure>
+
+<h2>Ý tưởng</h2>
+<p>Thay vì xếp hàng trăm chi tiết cùng lúc, BKR xếp thật khít từng khối vài bộ trên dải rộng 1.500 mm, ghép các khối liền kề, chọn tổ hợp khối vừa 6.000 mm bằng quy hoạch động (knapsack), rồi tinh chỉnh. Học máy chỉ điều phối tìm kiếm (chọn cấu hình, chia thời gian, chọn thao tác tinh chỉnh), không đặt chi tiết, và mọi sơ đồ đều qua bộ kiểm tra độc lập.</p>
+<figure><img src="visualize_results/figures/architecture_v2.png" alt="Kiến trúc BKR"><figcaption>Kiến trúc BKR: bảy bước xử lý và các thành phần điều phối.</figcaption></figure>
+
+<h2>Các thí nghiệm</h2>
+<ul>
+<li><b>BKR so với tối ưu toàn tấm (GLS), 120 giây, 30 file:</b> BKR xếp 94 / 165 / 307 bộ so với 85 / 150 / 279 bộ ở ba nhóm quy mô (khoảng +10%).</li>
+<li><b>Đóng góp từng cải tiến (E7, 40 file kiểm định + 24 file OOD):</b> chọn cấu hình theo từng mẫu tăng 3,0% trên tập kiểm định nhưng giảm 3,0% trên dữ liệu OOD. Các cải tiến khác tăng thêm rất ít.</li>
+<li><b>Giới hạn đã biết:</b> bước thêm bộ ở vùng thưa chưa thành công lượt nào, mô hình dừng sớm (T3) chưa đủ dữ liệu nên không bật, và kết quả mới đo với một luồng, một seed.</li>
+</ul>
+<figure><img src="visualize_results/figures/phase4_e7_ablation.png" alt="Ablation E7"><figcaption>E7: tổng số bộ của từng cấu hình trên tập kiểm định (trái) và OOD (phải).</figcaption></figure>
+<figure><img src="visualize_results/figures/phase4_e1_scale.png" alt="E1 ở 120 giây"><figcaption>GLS toàn tấm và BKR ở 120 giây, theo ba nhóm quy mô.</figcaption></figure>
+
+<h2>Tài liệu</h2>
+<ul>
+<li><a href="web/nesting_lab.html">Nesting Lab</a>: xem từng bước xếp, so sánh thuật toán, kiểm tra sơ đồ ngay trên trình duyệt (chạy offline).</li>
+<li><a href="https://github.com/PhucLam798/IT-Hackathon#readme">README</a>: bài toán, ý tưởng, từng phase thí nghiệm, cách chạy lại.</li>
+<li><a href="https://github.com/PhucLam798/IT-Hackathon/tree/main/results">Số liệu thô</a> (.md, .csv, .json) và <a href="https://github.com/PhucLam798/IT-Hackathon/tree/main/visualize_results/figures">hình vẽ</a>.</li>
+</ul>
+<footer>Nhóm CE kẹp CS · IT Hackathon 2026</footer>
+</main>
 </body>
 </html>

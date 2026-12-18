@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../common/util.mjs';
 
-const ORDER = ['geometry', 'simplify', 'problem', 'layout', 'search', 'blocks', 'baseline', 'io', 'checker', 'controller', 'solver'];
+const ORDER = ['geometry', 'simplify', 'problem', 'layout', 'search', 'blocks', 'improve', 'baseline', 'io', 'checker', 'controller', 'solver'];
 const EXPORTS = ['solve', 'runBlockJob', 'resolveParams', 'DEFAULT_PARAMS', 'DEFAULT_SEARCH', 'prepareProblem', 'checkSolution',
   'stringifySolution', 'buildSolution', 'toPlacement', 'staticFeatures', 'rotatingCalipers', 'polyArea', 'pointInPoly', 'toFlat', 'coverSimplify'];
 

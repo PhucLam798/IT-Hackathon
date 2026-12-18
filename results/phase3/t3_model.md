@@ -1,18 +1,16 @@
 # T3 — Mô hình dừng sớm P(đạt n+1)
 
-> ⚠️ **Mô hình SUY BIẾN**: mọi nhãn đều = 0. Ở ngân sách này bước refine chưa từng thêm được bộ nào, nên "mô hình" chỉ tương đương quy tắc "dừng ngay sau knapsack". Cần chạy t3_collect với ngân sách dài hơn / nhiều file hơn. E6 sẽ bỏ qua T3 cho tới khi có nhãn cả hai lớp.
+Dữ liệu: 95 điểm quyết định (train 72 · validation 23, chia theo file). Dương: 2.
 
-Dữ liệu: 86 điểm quyết định (train 68 · validation 18, chia theo file). Dương: 0.
-
-- AUC train NaN · AUC validation **không tính được (validation thiếu nhãn dương/âm — cần thêm dữ liệu)**
-- Ngưỡng chọn: dừng khi P < **0.94** (ràng buộc dừng nhầm ≤ 1.0%)
+- AUC train NaN · AUC validation **0.667**
+- Ngưỡng chọn: dừng khi P < **0** (ràng buộc dừng nhầm ≤ 1.0%)
 
 | Chính sách (validation) | Số lượt dừng sớm | Dừng nhầm | Tỉ lệ dừng nhầm | Thời gian tiết kiệm |
 |---|---|---|---|---|
-| GBDT, P < 0.94 | 16 | 0 | 0.0% | 19.4% |
-| Quy tắc utilNext > 0.75 | 14 | 0 | 0.0% | 17.0% |
-| Quy tắc utilNext > 0.8 | 11 | 0 | 0.0% | 13.3% |
-| Quy tắc utilNext > 0.85 | 1 | 0 | 0.0% | 1.2% |
+| GBDT, P < 0 | 0 | 0 | 0.0% | 0.0% |
+| Quy tắc utilNext > 0.75 | 14 | 1 | 6.3% | 17.0% |
+| Quy tắc utilNext > 0.8 | 10 | 1 | 6.3% | 12.1% |
+| Quy tắc utilNext > 0.85 | 2 | 0 | 0.0% | 1.5% |
 | Quy tắc utilNext > 0.9 | 0 | 0 | 0.0% | 0.0% |
 
 ## Số lần đặc trưng được dùng để chia nhánh

@@ -13,22 +13,22 @@
   "WA": 2248520.4607540024,
   "valid": true,
   "strictValid": true,
-  "minGap": 1.0012615582985798,
+  "minGap": 1.0010374017070784,
   "violations": 0,
   "errors": 0,
-  "time": 27.605227136,
-  "timeToBest": 16.871908776,
+  "time": 27.604928872000002,
+  "timeToBest": 17.675494473000004,
   "stopReason": "time",
   "timeline": [
    [
-    0.111,
+    0.168,
     12,
     "baseline"
    ],
    [
-    16.872,
+    17.675,
     13,
-    "knapsack"
+    "refine-gls"
    ]
   ],
   "config": "no-stop",
@@ -37,32 +37,32 @@
  {
   "file": "set_000129.json",
   "algo": "bkr",
-  "n": 19,
-  "nValid": 19,
+  "n": 20,
+  "nValid": 20,
   "nMax": 26,
   "nMaxArea": 26,
   "piecesPerSet": 29,
-  "piecesOnSheet": 551,
+  "piecesOnSheet": 580,
   "setArea": 339329.9193779999,
-  "util": 0.7163631631313332,
-  "WA": 2552731.5318180015,
+  "util": 0.7540664875066664,
+  "WA": 2213401.612440002,
   "valid": true,
   "strictValid": true,
-  "minGap": 1.001005156921753,
+  "minGap": 1.0013538483820572,
   "violations": 0,
   "errors": 0,
-  "time": 27.605636415,
-  "timeToBest": 16.988284694999997,
+  "time": 27.603843967,
+  "timeToBest": 16.784482673000003,
   "stopReason": "time",
   "timeline": [
    [
-    0.225,
+    0.162,
     18,
     "baseline"
    ],
    [
-    16.988,
-    19,
+    16.784,
+    20,
     "knapsack"
    ]
   ],
@@ -72,32 +72,32 @@
  {
   "file": "set_000254.json",
   "algo": "bkr",
-  "n": 14,
-  "nValid": 14,
+  "n": 13,
+  "nValid": 13,
   "nMax": 18,
   "nMaxArea": 18,
   "piecesPerSet": 16,
-  "piecesOnSheet": 224,
+  "piecesOnSheet": 208,
   "setArea": 483290.92395299993,
-  "util": 0.7517858817046665,
-  "WA": 2233927.064658001,
+  "util": 0.6980868901543332,
+  "WA": 2717217.9886110006,
   "valid": true,
   "strictValid": true,
-  "minGap": 1.0017480390714388,
+  "minGap": 1.0010004053187025,
   "violations": 0,
   "errors": 0,
-  "time": 27.605153586,
-  "timeToBest": 16.676002822999997,
+  "time": 27.602432694,
+  "timeToBest": 16.65897044,
   "stopReason": "time",
   "timeline": [
    [
-    0.102,
+    0.175,
     12,
     "baseline"
    ],
    [
-    16.676,
-    14,
+    16.659,
+    13,
     "knapsack"
    ]
   ],
@@ -118,20 +118,20 @@
   "WA": 2687844.4123020004,
   "valid": true,
   "strictValid": true,
-  "minGap": 1.001115635676058,
+  "minGap": 1.0019489201630503,
   "violations": 0,
   "errors": 0,
-  "time": 27.601381058999998,
-  "timeToBest": 16.775100286,
+  "time": 27.60264703,
+  "timeToBest": 16.664454711,
   "stopReason": "time",
   "timeline": [
    [
-    0.092,
+    0.173,
     5,
     "baseline"
    ],
    [
-    16.775,
+    16.664,
     6,
     "knapsack"
    ]
@@ -153,22 +153,27 @@
   "WA": 2166581.5049869996,
   "valid": true,
   "strictValid": true,
-  "minGap": 1.0017943307073212,
+  "minGap": 1.0010010000000875,
   "violations": 0,
   "errors": 0,
-  "time": 27.625920112,
-  "timeToBest": 16.933476694,
+  "time": 27.605401886000003,
+  "timeToBest": 24.040629129,
   "stopReason": "time",
   "timeline": [
    [
-    0.101,
+    0.153,
     18,
     "baseline"
    ],
    [
-    16.933,
-    22,
+    16.824,
+    21,
     "knapsack"
+   ],
+   [
+    24.041,
+    22,
+    "refine-gls"
    ]
   ],
   "config": "no-stop",
@@ -188,20 +193,20 @@
   "WA": 2744450.40264,
   "valid": true,
   "strictValid": true,
-  "minGap": 1.0010010000000875,
+  "minGap": 1.0010009999996328,
   "violations": 0,
   "errors": 0,
-  "time": 27.601571335,
-  "timeToBest": 16.799052681000003,
+  "time": 27.603007678,
+  "timeToBest": 16.720681047000003,
   "stopReason": "time",
   "timeline": [
    [
-    0.114,
+    0.179,
     11,
     "baseline"
    ],
    [
-    16.799,
+    16.721,
     12,
     "knapsack"
    ]
@@ -223,22 +228,22 @@
   "WA": 2464801.8935105028,
   "valid": true,
   "strictValid": true,
-  "minGap": 1.0010010000000875,
+  "minGap": 1.0010793056533611,
   "violations": 0,
   "errors": 0,
-  "time": 27.602894666999997,
-  "timeToBest": 16.736025250999997,
+  "time": 27.601832864,
+  "timeToBest": 17.082537821000003,
   "stopReason": "time",
   "timeline": [
    [
-    0.063,
+    0.105,
     6,
     "baseline"
    ],
    [
-    16.736,
+    17.083,
     7,
-    "knapsack"
+    "refine-gls"
    ]
   ],
   "config": "no-stop",
@@ -261,17 +266,17 @@
   "minGap": 1.0010010000000875,
   "violations": 0,
   "errors": 0,
-  "time": 27.60239353,
-  "timeToBest": 16.832378053,
+  "time": 27.603033734,
+  "timeToBest": 16.882674102,
   "stopReason": "time",
   "timeline": [
    [
-    0.097,
+    0.183,
     14,
     "baseline"
    ],
    [
-    16.832,
+    16.883,
     16,
     "knapsack"
    ]
@@ -296,17 +301,17 @@
   "minGap": 1.0011586107617347,
   "violations": 0,
   "errors": 0,
-  "time": 18.857987891,
-  "timeToBest": 12.854783751,
+  "time": 19.187607585000002,
+  "timeToBest": 13.183346912,
   "stopReason": "stall",
   "timeline": [
    [
-    0.091,
+    0.124,
     12,
     "baseline"
    ],
    [
-    12.855,
+    13.183,
     13,
     "refine-gls"
    ]
@@ -328,20 +333,20 @@
   "WA": 2552731.5318180015,
   "valid": true,
   "strictValid": true,
-  "minGap": 1.0010048484117189,
+  "minGap": 1.0010010000005423,
   "violations": 0,
   "errors": 0,
-  "time": 15.014032041,
-  "timeToBest": 9.009397158000002,
+  "time": 15.010121838000002,
+  "timeToBest": 9.006777777000002,
   "stopReason": "stall",
   "timeline": [
    [
-    0.102,
+    0.281,
     18,
     "baseline"
    ],
    [
-    9.009,
+    9.007,
     19,
     "knapsack"
    ]
@@ -366,17 +371,17 @@
   "minGap": 1.0027461496941084,
   "violations": 0,
   "errors": 0,
-  "time": 18.743521443000002,
-  "timeToBest": 7.460595332,
+  "time": 13.496253852,
+  "timeToBest": 7.493807966,
   "stopReason": "stall",
   "timeline": [
    [
-    0.054,
+    0.099,
     12,
     "baseline"
    ],
    [
-    7.461,
+    7.494,
     13,
     "knapsack"
    ]
@@ -401,17 +406,17 @@
   "minGap": 1.0010009999996328,
   "violations": 0,
   "errors": 0,
-  "time": 13.645554487,
-  "timeToBest": 7.643899665999999,
+  "time": 13.852159461999998,
+  "timeToBest": 7.839446469,
   "stopReason": "stall",
   "timeline": [
    [
-    0.064,
+    0.08,
     5,
     "baseline"
    ],
    [
-    7.644,
+    7.839,
     6,
     "knapsack"
    ]
@@ -433,20 +438,20 @@
   "WA": 2477191.4365785,
   "valid": true,
   "strictValid": true,
-  "minGap": 1.0015609578073055,
+  "minGap": 1.0014438211926944,
   "violations": 0,
   "errors": 0,
-  "time": 16.627452874000003,
-  "timeToBest": 10.625732184,
+  "time": 16.321338238,
+  "timeToBest": 10.319033053,
   "stopReason": "stall",
   "timeline": [
    [
-    0.058,
+    0.043,
     18,
     "baseline"
    ],
    [
-    10.626,
+    10.319,
     21,
     "knapsack"
    ]
@@ -468,20 +473,20 @@
   "WA": 2744450.40264,
   "valid": true,
   "strictValid": true,
-  "minGap": 1.0015447200806153,
+  "minGap": 1.0020690671480128,
   "violations": 0,
   "errors": 0,
-  "time": 15.149333763,
-  "timeToBest": 9.147177310000004,
+  "time": 13.991965002,
+  "timeToBest": 7.990445446000002,
   "stopReason": "stall",
   "timeline": [
    [
-    0.093,
+    0.091,
     11,
     "baseline"
    ],
    [
-    9.147,
+    7.99,
     12,
     "knapsack"
    ]
@@ -506,17 +511,17 @@
   "minGap": 1.001043504016785,
   "violations": 0,
   "errors": 0,
-  "time": 13.470621035999997,
-  "timeToBest": 7.468810138000001,
+  "time": 12.87763839,
+  "timeToBest": 6.876965276000003,
   "stopReason": "stall",
   "timeline": [
    [
-    0.18,
+    0.115,
     6,
     "baseline"
    ],
    [
-    7.469,
+    6.877,
     7,
     "refine-gls"
    ]
@@ -538,20 +543,20 @@
   "WA": 2782525.327543998,
   "valid": true,
   "strictValid": true,
-  "minGap": 1.0010010000005423,
+  "minGap": 1.0010010000000875,
   "violations": 0,
   "errors": 0,
-  "time": 14.566256823,
-  "timeToBest": 8.564615776000002,
+  "time": 13.373213147000003,
+  "timeToBest": 7.371787212999996,
   "stopReason": "stall",
   "timeline": [
    [
-    0.119,
+    0.094,
     14,
     "baseline"
    ],
    [
-    8.565,
+    7.372,
     16,
     "knapsack"
    ]
