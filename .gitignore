@@ -19,3 +19,4 @@ results/phase5_extension/*.zip
 .venv/
 *.log
 .DS_Store
+.fuse_hidden*

@@ -7,7 +7,7 @@ def main():
     data=c.read_json('phase5_extension/benchmark_summary.json')
     groups=['main1','validation1','test1']
     labels=['200 mẫu gốc','29 mẫu OOD kiểm định','6 mẫu OOD kiểm tra']
-    colors=[c.GRAY,c.MID,c.DARK]
+    colors=[c.GRAY,c.MID,c.BLUE]
     fig,axes=plt.subplots(1,3,figsize=(8,2.65),layout='constrained')
     for ax,s,label in zip(axes,groups,labels):
         vals=[data[s][k]['n'] for k in 'ABC']
@@ -23,7 +23,7 @@ def main():
     arr=np.array([data[g]['C']['vs'+k] for g in groups for k in 'AB'])
     left=np.zeros(6)
     y=np.array([0,1,2.6,3.6,5.2,6.2])
-    for a,col,k in zip(arr.T,[c.DARK,c.LIGHT,c.GRAY],['Thắng','Hòa','Thua']):
+    for a,col,k in zip(arr.T,[c.BLUE,c.MID,c.GRAY],['Thắng','Hòa','Thua']):
         v=100*a/arr.sum(1)
         ax.barh(y,v,left=left,color=col,height=.75,label=k)
         left+=v
@@ -38,7 +38,7 @@ def main():
     c.save(fig,'phase5_pairs')
 
     fig,ax=plt.subplots(figsize=(8,2.8),layout='constrained')
-    for i,(color,legend) in enumerate([(c.BLUE,'Khởi tạo 1'),(c.DARK,'Khởi tạo 2')]):
+    for i,(color,legend) in enumerate([(c.GRAY,'Khởi tạo 1'),(c.BLUE,'Khởi tạo 2')]):
         for j,s in enumerate(['main','matched','validation','test']):
             if i and not j:continue
             v=data[s+str(i+1)]['C']
