@@ -1,0 +1,282 @@
+[
+ {
+  "file": "set_000001.json",
+  "c60": "T1-chung",
+  "c120": "da-giac-goc",
+  "same": false,
+  "regret": 319665.0581264999
+ },
+ {
+  "file": "set_000046.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000091.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000137.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000182.json",
+  "c60": "T1-chung",
+  "c120": "K2-nhieu-thoi-gian",
+  "same": false,
+  "regret": 373563.3511325
+ },
+ {
+  "file": "set_000227.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000273.json",
+  "c60": "K2-nhieu-thoi-gian",
+  "c120": "da-giac-goc",
+  "same": false,
+  "regret": 492890.6830249997
+ },
+ {
+  "file": "set_000318.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000363.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000410.json",
+  "c60": "K2-nhieu-thoi-gian",
+  "c120": "T1-chung",
+  "same": false,
+  "regret": 0
+ },
+ {
+  "file": "set_000455.json",
+  "c60": "T1-chung",
+  "c120": "da-giac-goc",
+  "same": false,
+  "regret": 724817.5788239995
+ },
+ {
+  "file": "set_000501.json",
+  "c60": "T1-chung",
+  "c120": "da-giac-goc",
+  "same": false,
+  "regret": 234344.46331200004
+ },
+ {
+  "file": "set_000546.json",
+  "c60": "da-giac-goc",
+  "c120": "T1-chung",
+  "same": false,
+  "regret": 0
+ },
+ {
+  "file": "set_000591.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000637.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000682.json",
+  "c60": "T1-chung",
+  "c120": "da-giac-goc",
+  "same": false,
+  "regret": 608123.8797859997
+ },
+ {
+  "file": "set_000727.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000773.json",
+  "c60": "T1-chung",
+  "c120": "K4-nhieu-thoi-gian",
+  "same": false,
+  "regret": 525339.5400769999
+ },
+ {
+  "file": "set_000818.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000863.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000910.json",
+  "c60": "K2-nhieu-thoi-gian",
+  "c120": "T1-chung",
+  "same": false,
+  "regret": 0
+ },
+ {
+  "file": "set_000955.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "disks0.json",
+  "c60": "da-giac-goc",
+  "c120": "da-giac-goc",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "disks2.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "radial0.json",
+  "c60": "da-giac-goc",
+  "c120": "da-giac-goc",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "radial2.json",
+  "c60": "da-giac-goc",
+  "c120": "da-giac-goc",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "convex0.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "convex2.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "multiscale0.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "multiscale2.json",
+  "c60": "K4-nhieu-thoi-gian",
+  "c120": "K4-nhieu-thoi-gian",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "thirty0.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "thirty2.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000003.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000083.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000163.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "set_000243.json",
+  "c60": "T1-chung",
+  "c120": "K2-nhieu-thoi-gian",
+  "same": false,
+  "regret": 0
+ },
+ {
+  "file": "circles_00.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "concave256_00.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "mixed_00.json",
+  "c60": "T1-chung",
+  "c120": "T1-chung",
+  "same": true,
+  "regret": 0
+ },
+ {
+  "file": "types30_00.json",
+  "c60": "da-giac-goc",
+  "c120": "T1-chung",
+  "same": false,
+  "regret": 0
+ }
+]

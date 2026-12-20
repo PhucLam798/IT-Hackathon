@@ -1,0 +1,35 @@
+# Phase 5 · 19/12/2026 · UTC+7
+- 16:35:40 bắt đầu. Hạn 23:35, dừng đo trước 22:35. Đã lưu SHA256 cây gốc, gồm sửa đổi có sẵn. Bước 1 kiểm tra nguồn qua GitHub API, README và license. Test chỉ kiểm tra tĩnh, kiểm tra giải mặc định gộp vào A bước 5.
+- 16:38:28 xong bước 1. python3 phase5_extension/import.py, node phase5_extension/gen.mjs, node phase5_extension/check.mjs. 30/30 qua checker 10 s, 6 test kiểm tra tĩnh. Bước 2 dự kiến ~54 phút (66×4×60 + 40×4×120)/11, còn 357 phút trước giờ viết.
+- 2026-12-19 16:39:04 collect_60 · 264 lượt còn lại, dự trù 27 phút. /mnt/D/ITHackathon/phase5_extension/collect.mjs
+- 2026-12-19 17:01:30 collect_60 xong 264, hợp lệ 264
+- 2026-12-19 17:01:34 collect_120 · 160 lượt còn lại, dự trù 33 phút. /mnt/D/ITHackathon/phase5_extension/collect.mjs
+- 2026-12-19 17:29:22 collect_120 xong 160, hợp lệ 160
+- 2026-12-19 17:29:22 Bước 2 xong. Cùng lựa chọn 28/40. Chuẩn bị bước 3.
+- 2026-12-19 17:29:26 Bước 3 · node phase5_extension/train.mjs
+- 2026-12-19 17:29:29 train_pair · 82 lượt còn lại, dự trù 11 phút. /mnt/D/ITHackathon/phase5_extension/train.mjs
+- 2026-12-19 17:36:55 train_pair xong 82, hợp lệ 82
+- 2026-12-19 17:36:55 Bước 3 xong. T1 forest, T2 991 thao tác, T3 tắt. Chuyển sang hiệu chỉnh guard.
+- 2026-12-19 17:37:21 Bước 4 · node phase5_extension/calibrate.mjs
+- 2026-12-19 17:37:21 Bước 4 xong. Khóa q=0.99, ngưỡng=2.8991091572376297, epsilon=0.01, delta=0.05, tau=25%. Sẵn sàng benchmark.
+- 2026-12-19 17:37:32 Bước 5. A/B/C + D đối chiếu C tắt guard, cùng một đợt khóa trước, không dùng test để chỉnh. Mỗi tổ hợp chạy đúng một lần.
+- 2026-12-19 17:37:32 benchmark_runs · 1240 lượt còn lại, dự trù 229 phút. /mnt/D/ITHackathon/phase5_extension/bench.mjs
+- 2026-12-19 21:06:28 benchmark_runs xong 1240, hợp lệ 1240
+- 21:07:55 xong bước 5. python3 phase5_extension/analyze.py. Đã chạy cd visualize_results && source .venv/bin/activate && python plot_all.py 5, xem cả 3 hình. 1.240/1.240 hợp lệ. Trên 40 mẫu chung dấu ΔWA C−B đổi giữa hai seed, giữ B. Bắt đầu hoàn thiện báo cáo, dành đến ít nhất 22:08.
+- 21:12:05 báo cáo. python3 phase5_extension/report.py /tmp/doc5/draft1.docx, kiểm tra --original qua validate.py, render bằng x2t ngoại tuyến. Đã xem trang 19–24. Đang đối chiếu thêm từng cặp file, nguồn dữ liệu, số liệu chính và trật tự tham chiếu.
+- 21:13:15 kiểm toán độc lập phát hiện disks3/K4 ở collect_60 có n=11 nhưng WA tương ứng 10 dù valid=true. Cách ly. Không thay đổi log cũ hay chạy lại test. Đo kiểm chứng một lượt 60 giây còn đủ 81 phút trước 22:35. Phân biệt C đã khóa và mô hình sau kiểm toán.
+- 2026-12-19 21:13:27 collect_recheck · 1 lượt còn lại, dự trù 4 phút. /mnt/D/ITHackathon/phase5_extension/recheck.mjs
+- 2026-12-19 21:14:22 collect_recheck xong 1, hợp lệ 1
+- 2026-12-19 21:14:22 Đã đối chiếu lại disks3 K4 với checker độc lập. n=11, WA=2173140.19205535.
+- 2026-12-19 21:14:28 Bước 3 · node phase5_extension/train.mjs --checked
+- 2026-12-19 21:14:30 train_pair_checked · 82 lượt còn lại, dự trù 11 phút. /mnt/D/ITHackathon/phase5_extension/train.mjs --checked
+- 2026-12-19 21:21:57 train_pair_checked xong 82, hợp lệ 82
+- 2026-12-19 21:21:57 Bước 3 xong. T1 forest, T2 991 thao tác, T3 tắt. Chuyển sang hiệu chỉnh guard.
+- 2026-12-19 21:22:03 Bước 4 · node phase5_extension/calibrate.mjs
+- 2026-12-19 21:22:03 Bước 4 xong. Khóa q=0.9, ngưỡng=2.184434315018773, epsilon=0.01, delta=0.05, tau=25%. Sẵn sàng benchmark.
+- 2026-12-19 21:22:03 Kiểm chứng sau cách ly. Chỉ C trên tập gốc, C/D trên OOD-validation, không mở lại test. Giữ nguyên A và B. Tiếp tục soát hồ sơ.
+- 2026-12-19 21:22:03 benchmark_checked · 356 lượt còn lại, dự trù 68 phút. /mnt/D/ITHackathon/phase5_extension/verify_model.mjs
+- 2026-12-19 22:23:08 benchmark_checked xong 356, hợp lệ 356
+- 2026-12-19 22:23:08 Đã kiểm chứng mô hình sau cách ly, tách riêng báo cáo. Không chạy lại OOD-test.
+- 22:23:14 python3 phase5_extension/audit.py xác nhận 1.060 diện tích, 2.536 dòng sau cách ly và 4.397 sự kiện. python3 phase5_extension/export.py xuất thêm dữ liệu kiểm toán, thống kê và mốc thời gian.
+- 22:24:41 xong hồ sơ. python3 phase5_extension/report.py và validate.py Ho_so_IT_Hackathon_2026_ext.docx --original Ho_so_IT_Hackathon_2026_final.docx đều thành công. Render ONLYOFFICE x2t ngoại tuyến 30 trang, xem các trang bổ sung, so mã băm ảnh bìa. Hình và Bảng đều liên tục 1–19. Ảnh gốc nguyên byte. Kiểm tra SHA256 cây bảo vệ khớp lúc vào. Không git add, commit hay push.

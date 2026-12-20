@@ -1,0 +1,98 @@
+[
+ {
+  "file": "terashima1.json",
+  "n": 11,
+  "minGap": 1.0010009999996328,
+  "valid": true,
+  "seed": 1,
+  "runtime": 110.40225414500013
+ },
+ {
+  "file": "terashima1.json",
+  "n": 11,
+  "minGap": 1.0010946458134926,
+  "valid": true,
+  "seed": 2,
+  "runtime": 110.40737677099928
+ },
+ {
+  "file": "terashima2.json",
+  "n": 11,
+  "minGap": 1.002293310034425,
+  "valid": true,
+  "seed": 1,
+  "runtime": 110.40289042600058
+ },
+ {
+  "file": "terashima2.json",
+  "n": 11,
+  "minGap": 1.0010009999998601,
+  "valid": true,
+  "seed": 2,
+  "runtime": 110.40633798700013
+ },
+ {
+  "file": "gardeyn.json",
+  "n": 11,
+  "minGap": 1.0010009999996328,
+  "valid": true,
+  "seed": 1,
+  "runtime": 110.42098481599986
+ },
+ {
+  "file": "gardeyn.json",
+  "n": 11,
+  "minGap": 1.0010009999996328,
+  "valid": true,
+  "seed": 2,
+  "runtime": 110.41940967099927
+ },
+ {
+  "file": "albano.json",
+  "n": 11,
+  "minGap": 1.0011982757229203,
+  "valid": true,
+  "seed": 1,
+  "runtime": 110.40588469699956
+ },
+ {
+  "file": "albano.json",
+  "n": 11,
+  "minGap": 1.0043863538134943,
+  "valid": true,
+  "seed": 2,
+  "runtime": 110.40388704499975
+ },
+ {
+  "file": "dagli.json",
+  "n": 11,
+  "minGap": 1.001351744462188,
+  "valid": true,
+  "seed": 1,
+  "runtime": 110.40446802900173
+ },
+ {
+  "file": "dagli.json",
+  "n": 11,
+  "minGap": 1.0010009999996328,
+  "valid": true,
+  "seed": 2,
+  "runtime": 110.40677065900154
+ },
+ {
+  "file": "shirts.json",
+  "n": 11,
+  "minGap": 1.0010009999996328,
+  "valid": true,
+  "seed": 1,
+  "runtime": 110.40700245700032
+ },
+ {
+  "file": "shirts.json",
+  "n": 11,
+  "minGap": 1.0015007881543498,
+  "valid": true,
+  "seed": 2,
+  "runtime": 110.40414068199881
+ }
+]

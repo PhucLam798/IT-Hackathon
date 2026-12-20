@@ -1,0 +1,20 @@
+{
+ "legacy": {
+  "count": 352,
+  "valid": 352,
+  "events": 0,
+  "medianT95": null
+ },
+ "new60": {
+  "count": 264,
+  "valid": 264,
+  "events": 530,
+  "medianT95": 48.07090536149995
+ },
+ "new120": {
+  "count": 160,
+  "valid": 160,
+  "events": 324,
+  "medianT95": 102.00419464300015
+ }
+}

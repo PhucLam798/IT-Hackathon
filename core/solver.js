@@ -126,7 +126,7 @@ export async function solve(problemJson, userParams = {}, onEvent = () => {}, en
       res.items = items;
       res.timeToBest = now() - t0;
       res.timeline.push([res.timeToBest, n, stage]);
-      onEvent({ type: 'best', n, stage, t: res.timeToBest, items: P.emitLayouts ? items : undefined });
+      onEvent({ type: 'best', n, stage, t: res.timeToBest, items: P.emitLayouts || env.captureBest ? items : undefined });
     }
   };
   onEvent({ type: 'start', nMax: prob.nMax, nMaxArea: prob.nMaxArea, setArea: prob.setArea, piecesPerSet: prob.piecesPerSet });
@@ -197,7 +197,10 @@ export async function solve(problemJson, userParams = {}, onEvent = () => {}, en
     }
     stage('blocks-init', { blocks: blockInfo(), estimate: estimate() });
     // Chia thời gian cho các khối: quy tắc (tỉ lệ theo k) hoặc bandit UCB1 (T2).
+    const measure = env.measureController && P.controller === 'bandit';
+    const initStart = measure ? now() : 0;
     const bandit = new UCB1(packers.map((p) => p.k), P.banditC);
+    if (measure) res.stats.controllerMs = now() - initStart;
     // T2 contextual: một mô hình tuyến tính dùng chung cho mọi khối; ngữ cảnh mô tả trạng thái từng khối.
     const lin = new LinUCB(packers.length, 6, { alpha: P.linAlpha, shared: true });
     const lastR = new Float64Array(packers.length);
@@ -212,7 +215,11 @@ export async function solve(problemJson, userParams = {}, onEvent = () => {}, en
     const sliceSec = P.slice === 'auto' ? Math.min(2, Math.max(0.15, (T * P.blockFrac) / 1000 / (Math.max(1, packers.length) * 6))) : P.slice;
     while (now() < tBlockEnd && packers.length) {
       let a, ctx = null;
-      if (P.controller === 'bandit') a = bandit.pick();
+      if (P.controller === 'bandit') {
+        const start = measure ? now() : 0;
+        a = bandit.pick();
+        if (measure) res.stats.controllerMs += now() - start;
+      }
       else if (P.controller === 'linucb') { ctx = armCtx(); a = lin.pick(ctx); }
       else {
         a = 0;
@@ -228,7 +235,9 @@ export async function solve(problemJson, userParams = {}, onEvent = () => {}, en
       p.sp.timeSpent += dt;
       // phần thưởng: % chiều dài giảm / giây (khối nào còn co được thì được ưu tiên)
       const reward = Math.min(1, ((before - p.sp.bestLength) / before) * 100 / Math.max(dt, 1e-3));
+      const updateStart = measure ? now() : 0;
       bandit.update(a, reward);
+      if (measure) res.stats.controllerMs += now() - updateStart;
       if (ctx) { lin.update(a, ctx[a], reward); lastR[a] = reward; }
       if (now() - lastEmit > 400) {
         lastEmit = now();

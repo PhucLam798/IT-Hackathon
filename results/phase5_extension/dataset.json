@@ -1,0 +1,332 @@
+{
+ "train": [
+  {
+   "file": "disks0.json",
+   "area": 431497.82954664377,
+   "count": 10,
+   "types": 7,
+   "maxV": 0
+  },
+  {
+   "file": "disks1.json",
+   "area": 564322.0071188515,
+   "count": 12,
+   "types": 8,
+   "maxV": 0
+  },
+  {
+   "file": "disks2.json",
+   "area": 450209.8878719728,
+   "count": 13,
+   "types": 9,
+   "maxV": 0
+  },
+  {
+   "file": "disks3.json",
+   "area": 620623.618904059,
+   "count": 15,
+   "types": 10,
+   "maxV": 0
+  },
+  {
+   "file": "disks4.json",
+   "area": 709654.489899846,
+   "count": 16,
+   "types": 11,
+   "maxV": 0
+  },
+  {
+   "file": "radial0.json",
+   "area": 191022.58232316963,
+   "count": 10,
+   "types": 7,
+   "maxV": 256
+  },
+  {
+   "file": "radial1.json",
+   "area": 284861.7445124498,
+   "count": 12,
+   "types": 8,
+   "maxV": 256
+  },
+  {
+   "file": "radial2.json",
+   "area": 254321.4048689944,
+   "count": 13,
+   "types": 9,
+   "maxV": 256
+  },
+  {
+   "file": "radial3.json",
+   "area": 261228.6070764469,
+   "count": 15,
+   "types": 10,
+   "maxV": 256
+  },
+  {
+   "file": "radial4.json",
+   "area": 291810.3616013117,
+   "count": 16,
+   "types": 11,
+   "maxV": 256
+  },
+  {
+   "file": "convex0.json",
+   "area": 308131.8391992102,
+   "count": 10,
+   "types": 7,
+   "maxV": 9
+  },
+  {
+   "file": "convex1.json",
+   "area": 374723.6624221783,
+   "count": 12,
+   "types": 8,
+   "maxV": 11
+  },
+  {
+   "file": "convex2.json",
+   "area": 378101.9397215688,
+   "count": 13,
+   "types": 9,
+   "maxV": 13
+  },
+  {
+   "file": "convex3.json",
+   "area": 474604.6863575549,
+   "count": 15,
+   "types": 10,
+   "maxV": 14
+  },
+  {
+   "file": "convex4.json",
+   "area": 482352.85306301713,
+   "count": 16,
+   "types": 11,
+   "maxV": 14
+  },
+  {
+   "file": "multiscale0.json",
+   "area": 249039.69911881853,
+   "count": 10,
+   "types": 7,
+   "maxV": 9
+  },
+  {
+   "file": "multiscale1.json",
+   "area": 277351.156309078,
+   "count": 12,
+   "types": 8,
+   "maxV": 11
+  },
+  {
+   "file": "multiscale2.json",
+   "area": 308895.0193891755,
+   "count": 13,
+   "types": 9,
+   "maxV": 13
+  },
+  {
+   "file": "multiscale3.json",
+   "area": 419185.8209256495,
+   "count": 15,
+   "types": 10,
+   "maxV": 14
+  },
+  {
+   "file": "multiscale4.json",
+   "area": 331423.43211555865,
+   "count": 16,
+   "types": 11,
+   "maxV": 14
+  },
+  {
+   "file": "thirty0.json",
+   "area": 493637.5644573708,
+   "count": 40,
+   "types": 30,
+   "maxV": 14
+  },
+  {
+   "file": "thirty1.json",
+   "area": 481496.53433947876,
+   "count": 40,
+   "types": 30,
+   "maxV": 14
+  },
+  {
+   "file": "thirty2.json",
+   "area": 553624.2024478207,
+   "count": 40,
+   "types": 30,
+   "maxV": 14
+  },
+  {
+   "file": "thirty3.json",
+   "area": 495353.300416684,
+   "count": 40,
+   "types": 30,
+   "maxV": 14
+  },
+  {
+   "file": "thirty4.json",
+   "area": 514772.5199014225,
+   "count": 40,
+   "types": 30,
+   "maxV": 14
+  }
+ ],
+ "validation": [
+  {
+   "file": "LT0.json",
+   "area": 197317.03191842226,
+   "count": 10,
+   "types": 7,
+   "maxV": 8
+  },
+  {
+   "file": "LT1.json",
+   "area": 223933.04639288908,
+   "count": 12,
+   "types": 8,
+   "maxV": 8
+  },
+  {
+   "file": "LT2.json",
+   "area": 290090.7675079202,
+   "count": 13,
+   "types": 9,
+   "maxV": 8
+  },
+  {
+   "file": "LT3.json",
+   "area": 238246.92747053193,
+   "count": 15,
+   "types": 10,
+   "maxV": 8
+  },
+  {
+   "file": "LT4.json",
+   "area": 346775.84366250836,
+   "count": 16,
+   "types": 11,
+   "maxV": 8
+  },
+  {
+   "file": "circles_00.json"
+  },
+  {
+   "file": "circles_01.json"
+  },
+  {
+   "file": "circles_02.json"
+  },
+  {
+   "file": "circles_03.json"
+  },
+  {
+   "file": "circles_04.json"
+  },
+  {
+   "file": "circles_05.json"
+  },
+  {
+   "file": "concave256_00.json"
+  },
+  {
+   "file": "concave256_01.json"
+  },
+  {
+   "file": "concave256_02.json"
+  },
+  {
+   "file": "concave256_03.json"
+  },
+  {
+   "file": "concave256_04.json"
+  },
+  {
+   "file": "concave256_05.json"
+  },
+  {
+   "file": "mixed_00.json"
+  },
+  {
+   "file": "mixed_01.json"
+  },
+  {
+   "file": "mixed_02.json"
+  },
+  {
+   "file": "mixed_03.json"
+  },
+  {
+   "file": "mixed_04.json"
+  },
+  {
+   "file": "mixed_05.json"
+  },
+  {
+   "file": "types30_00.json"
+  },
+  {
+   "file": "types30_01.json"
+  },
+  {
+   "file": "types30_02.json"
+  },
+  {
+   "file": "types30_03.json"
+  },
+  {
+   "file": "types30_04.json"
+  },
+  {
+   "file": "types30_05.json"
+  }
+ ],
+ "test": [
+  {
+   "file": "terashima1.json",
+   "area": 650000,
+   "count": 30,
+   "types": 30,
+   "maxV": 7
+  },
+  {
+   "file": "terashima2.json",
+   "area": 650000,
+   "count": 17,
+   "types": 17,
+   "maxV": 6
+  },
+  {
+   "file": "gardeyn.json",
+   "area": 649999.9999999998,
+   "count": 20,
+   "types": 10,
+   "maxV": 176
+  },
+  {
+   "file": "albano.json",
+   "area": 650000.0000000001,
+   "count": 24,
+   "types": 8,
+   "maxV": 14
+  },
+  {
+   "file": "dagli.json",
+   "area": 650000,
+   "count": 30,
+   "types": 10,
+   "maxV": 10
+  },
+  {
+   "file": "shirts.json",
+   "area": 650000,
+   "count": 34,
+   "types": 8,
+   "maxV": 10
+  }
+ ]
+}

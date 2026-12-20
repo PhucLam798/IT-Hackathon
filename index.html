@@ -68,6 +68,18 @@ footer{margin-top:48px;color:var(--mute);font-size:14px}
 <figure><img src="visualize_results/figures/phase4_e7_ablation.png" alt="Ablation E7"><figcaption>E7: tổng số bộ của từng cấu hình trên tập kiểm định (trái) và OOD (phải).</figcaption></figure>
 <figure><img src="visualize_results/figures/phase4_e1_scale.png" alt="E1 ở 120 giây"><figcaption>GLS toàn tấm và BKR ở 120 giây, theo ba nhóm quy mô.</figcaption></figure>
 
+<h2>Mở rộng giai đoạn 5: dữ liệu OOD, huấn luyện lại AI, so sánh ghép cặp</h2>
+<p>Nhóm bổ sung 36 mẫu ngoài phân phối (ESICUP, giấy phép CC0-1.0; Shirts của OR-Datasets, giấy phép MIT; cùng các họ hình tự sinh), huấn luyện lại bộ chọn cấu hình và thêm cơ chế dự phòng khi mẫu quá khác dữ liệu học. Sau đó so sánh ghép cặp ở 120 giây trên 200 file: A là BKR theo quy tắc mặc định, B là bộ tham số chính thức, C là AI mới kèm dự phòng.</p>
+<table>
+<tr><th></th><th class="n">A</th><th class="n">B (chính thức)</th><th class="n">C</th></tr>
+<tr><td>Tổng số bộ, 200 file</td><td class="n">3.586</td><td class="n">3.673</td><td class="n">3.680</td></tr>
+<tr><td>Tỉ lệ sử dụng vải, trung vị</td><td class="n">76,6%</td><td class="n">78,6%</td><td class="n">78,8%</td></tr>
+<tr><td>Sơ đồ hợp lệ</td><td class="n">200</td><td class="n">200</td><td class="n">200</td></tr>
+</table>
+<p>Kết luận: <b>B vẫn là bản chính thức (18.177 bộ trên 1.000 file)</b>. C hơn B 7 bộ ở lần chạy đầu, nhưng ở lần chạy thứ hai chênh lệch đổi dấu trên 40 file chung, C chưa được đo trên đủ 1.000 file và trên 6 file kiểm tra mới C không hơn A. Mô hình dừng sớm (T3) vẫn tắt vì tập học chỉ có 11 nhãn dương.</p>
+<figure><img src="visualize_results/figures/phase5_sets.png" alt="Tổng số bộ của A, B, C"><figcaption>Tổng số bộ của A, B, C với một giá trị khởi tạo.</figcaption></figure>
+<figure><img src="visualize_results/figures/phase5_pairs.png" alt="Thắng, hòa, thua của C"><figcaption>Số file C thắng, hòa, thua so với A và B (theo diện tích thừa WA).</figcaption></figure>
+
 <h2>Tài liệu</h2>
 <ul>
 <li><a href="web/nesting_lab.html">Nesting Lab</a>: xem từng bước xếp, so sánh thuật toán, kiểm tra sơ đồ ngay trên trình duyệt (chạy offline).</li>

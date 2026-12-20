@@ -11,3 +11,11 @@ results/*.log
 results/phase2/*_500f_*
 results/phase2/benchmark_bkr_v1_*
 results/phase4/t1_portfolio_runs.json
+# hồ sơ có thông tin cá nhân (MSSV, SĐT, địa chỉ): không đăng
+*.doc
+*.pdf
+results/phase5_extension/*.zip
+# môi trường Python, file tạm
+.venv/
+*.log
+.DS_Store

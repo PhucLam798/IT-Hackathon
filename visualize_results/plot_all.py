@@ -18,6 +18,10 @@ PHASES = {"0": phase0, "1": phase1, "2": phase2, "3": phase3, "4": phase4, "kien
 
 
 def main(argv):
+    if "5" in argv:
+        sys.path.insert(0, str(common.ROOT / "phase5_extension"))
+        import phase5
+        PHASES["5"] = phase5
     common.setup_style()
     chosen = argv or list(PHASES)
     for p in chosen:

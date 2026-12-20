@@ -1,0 +1,42 @@
+{
+ "L": 6000,
+ "W": 1500,
+ "family": "disks",
+ "pieces": [
+  {
+   "id": "piece0",
+   "quantity": 1,
+   "radius": 130.79987605451606
+  },
+  {
+   "id": "piece1",
+   "quantity": 2,
+   "radius": 127.20969725516625
+  },
+  {
+   "id": "piece2",
+   "quantity": 1,
+   "radius": 109.89759670454077
+  },
+  {
+   "id": "piece3",
+   "quantity": 2,
+   "radius": 97.23422405542806
+  },
+  {
+   "id": "piece4",
+   "quantity": 1,
+   "radius": 141.4594243420288
+  },
+  {
+   "id": "piece5",
+   "quantity": 2,
+   "radius": 109.93663268745877
+  },
+  {
+   "id": "piece6",
+   "quantity": 1,
+   "radius": 112.23681108909659
+  }
+ ]
+}
