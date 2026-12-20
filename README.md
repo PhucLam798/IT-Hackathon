@@ -196,7 +196,7 @@ flowchart LR
 
 ## 5. Từng phase: làm gì, làm thế nào, kết quả ra sao
 
-Dự án chia thành 5 phase (0–4), mỗi phase là một thư mục trả lời một nhóm câu hỏi. Phase 0–3 chạy **cấu hình nhanh** (15–30 giây mỗi file, 1 luồng mỗi lần chạy). Phase 4 chạy ở **ngân sách thi đấu 120 giây** trên đủ 1.000 file, cùng tập cho đối chứng và BKR. Báo cáo đầy đủ nằm trong `results/phase*/`, hình vẽ nằm trong `visualize_results/figures/`.
+Dự án chia thành 6 phase (0–5), mỗi phase là một thư mục trả lời một nhóm câu hỏi. Phase 0–3 chạy **cấu hình nhanh** (15–30 giây mỗi file, 1 luồng mỗi lần chạy). Phase 4 chạy ở **ngân sách thi đấu 120 giây** trên đủ 1.000 file, cùng tập cho đối chứng và BKR. Báo cáo đầy đủ nằm trong `results/phase*/`, hình vẽ nằm trong `visualize_results/figures/`.
 
 | Phase | Câu hỏi | Kết quả then chốt |
 |---|---|---|
@@ -205,6 +205,7 @@ Dự án chia thành 5 phase (0–4), mỗi phase là một thư mục trả l�
 | 2 | Từng chi tiết pipeline có đáng không? | Giữ ghép khít, K = 2, rút gọn 18 đỉnh; dừng sớm theo quy tắc còn dừng nhầm |
 | 3 | Từng tầng AI có đáng giữ không? | T1 139/133, T2 111/106; T3 chưa có nhãn dương |
 | 4 | BKR chỉnh lại có tốt hơn đối chứng ở ngân sách 120 s, trên đủ 1.000 file? | 1.000 file: đối chứng 14.952 bộ, **BKR 18.177 bộ (+21,6%)**, 1.000/1.000 hợp lệ |
+| 5 | AI huấn luyện lại trên dữ liệu OOD mở rộng, kèm cơ chế dự phòng, có đáng thay bản chính không? | Chưa: giữ bản chính phase 4. Bản AI mới hơn 7 bộ trên 200 file nhưng kết quả đổi dấu giữa hai lần chạy (xem Phase 5) |
 
 ```mermaid
 flowchart LR
@@ -312,6 +313,31 @@ flowchart LR
 
 **Quyết định:** phân rã khối là nguồn tăng chính. T1 theo từng mẫu cần cơ chế phát hiện dữ liệu OOD rồi quay về cấu hình chung. Destroy & Repair chưa có tác dụng vì mỗi bộ thêm cần giải phóng ~160 mm chiều dài.
 
+
+### Phase 5 · Mở rộng OOD, huấn luyện lại AI, so sánh ghép cặp — `phase5_extension/`
+
+**Câu hỏi:** nếu bổ sung dữ liệu ngoài phân phối và huấn luyện lại T1–T3 kèm cơ chế dự phòng (quay về cấu hình chung khi mẫu quá khác dữ liệu học), có nên thay bản chính của phase 4 không?
+
+**Làm thế nào:**
+- Thêm 36 mẫu OOD (`data/ood_ext/`): các họ hình tự sinh (hạt giống 57193), dữ liệu ESICUP (CC0-1.0) và Shirts của OR-Datasets (MIT). Nguồn, giấy phép và hệ số tỉ lệ ghi trong `data/ood_ext/manifest.json`. Đây là dữ liệu nghiên cứu, chưa xác nhận quy định cuộc thi.
+- Thu 264 lượt chạy mới ở 60 s và 160 lượt ở 120 s, huấn luyện lại T1 (rừng ngẫu nhiên), T2 (khởi tạo LinUCB từ 991 lượt chọn), T3.
+- So sánh ghép cặp ở 120 s trên 200 file không trùng tập học T1: **A** = BKR theo quy tắc mặc định, **B** = bộ tham số chính thức của phase 4, **C** = AI mới kèm dự phòng, **D** = C khi tắt dự phòng. Tổng 1.240 lượt, đều hợp lệ, thời gian chạy lớn nhất 110,6 s.
+- Kiểm toán độc lập tính lại diện tích từ tọa độ và phát hiện một dòng log lỗi (disks3, K4). Dòng này bị cách ly, đo lại, rồi huấn luyện lại mô hình (C′).
+
+**Kết quả (200 file, lần chạy 1):**
+
+| | A | B (chính thức) | C |
+|---|---|---|---|
+| Σ số bộ | 3.586 | 3.673 | 3.680 |
+| Tỉ lệ sử dụng vải, trung vị | 76,6% | 78,6% | 78,8% |
+| Hợp lệ | 200 | 200 | 200 |
+
+![Tổng số bộ của A, B, C](visualize_results/figures/phase5_sets.png)
+![C thắng, hòa, thua so với A và B](visualize_results/figures/phase5_pairs.png)
+
+**Quyết định:** **giữ B làm bản chính** (18.177 bộ trên 1.000 file). C hơn B 7 bộ ở lần chạy 1, nhưng trên 40 file chung chênh lệch đổi dấu giữa hai lần chạy, C chưa được đo trên đủ 1.000 file, và trên 6 mẫu kiểm tra mới C chỉ bằng A (66 bộ). T3 vẫn tắt vì chỉ có 11 nhãn dương trong 734 điểm. Cơ chế dự phòng giảm WA trên mẫu gốc nhưng làm tăng WA trên OOD kiểm định, nên chưa có bằng chứng nó bảo vệ điểm số ổn định. Cách đọc từng tệp kết quả: [`results/phase5_extension/NOTES.md`](results/phase5_extension/NOTES.md); nhật ký các bước: [`results/PROGRESS_ext.md`](results/PROGRESS_ext.md).
+
+Chạy lại kiểm toán (không cần chạy lại benchmark): `python3 phase5_extension/audit.py`. Chạy lại toàn bộ benchmark mất khoảng 4 giờ (`node phase5_extension/bench.mjs`).
 
 ---
 
@@ -428,6 +454,7 @@ Bốn file mẫu từ `train/` và ba file OOD (hình tròn, 256 đỉnh, 30 lo�
 ├── run_all.sh                   chạy mọi thí nghiệm
 ├── train/                       1.000 file đề (dữ liệu của ban tổ chức)
 ├── data/ood/                    24 file đề "lạ" tự sinh (hình tròn, 256 đỉnh, 30 loại…)
+├── data/ood_ext/                36 mẫu OOD bổ sung của phase 5 (kèm manifest.json: nguồn, giấy phép)
 ├── core/                        engine dùng chung cho Node và trình duyệt
 │   ├── geometry.js, simplify.js     hình học, khoảng cách, rút gọn đa giác
 │   ├── problem.js, layout.js        đọc đề, lưới không gian, phát hiện va chạm
@@ -441,6 +468,7 @@ Bốn file mẫu từ `train/` và ba file OOD (hình tròn, 256 đỉnh, 30 lo�
 ├── phase2_pipeline/             Phase 2: E2–E5, benchmark
 ├── phase3_ai_controller/        Phase 3: OOD, T1–T3, E6
 ├── phase4_bkr_v2/               Phase 4: BKR chỉnh lại, benchmark 1.000 file, E7, E1 mở rộng
+├── phase5_extension/            Phase 5: OOD mở rộng, huấn luyện lại AI, so sánh ghép cặp A/B/C/D, kiểm toán
 ├── visualize_results/           vẽ hình từ results/ (matplotlib), hình ở figures/
 ├── web/                         trang trực quan (template.html → nesting_lab.html)
 ├── results/                     báo cáo .md/.json/.csv do các script sinh ra
